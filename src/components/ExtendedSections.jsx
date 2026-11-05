@@ -464,39 +464,27 @@ export function HowItWorksPage() {
   const steps = [
     {
       step: "01",
-      title: "Create Your Account",
-      desc: "Sign up and set up your profile. The system immediately prepares your Phase 1 preparation path.",
-      tag: "One-time setup",
+      title: "Foundation",
+      desc: "Milestones 1–3 establish the foundations for your CAT preparation.",
+      tag: "Milestones 1–3",
     },
     {
       step: "02",
-      title: "Your Daily Mission Begins",
-      desc: "Log in every day and see your session for the day. No planning required. The system already knows what you need to do.",
-      tag: "Every single day",
+      title: "Intermediate",
+      desc: "Milestones 4–6 continue the structured learning journey.",
+      tag: "Milestones 4–6",
     },
     {
       step: "03",
-      title: "Follow Today's Activities",
-      desc: "Each session contains a carefully mixed set of activities: learn new concepts, practise questions, revise previous topics, and apply CAT strategy.",
-      tag: "Learn + Practise + Revise",
+      title: "Advanced",
+      desc: "Milestones 7–9 develop preparation further through the guided journey.",
+      tag: "Milestones 7–9",
     },
     {
       step: "04",
-      title: "Revision Happens Automatically",
-      desc: "You don't decide when to revise. The system schedules revision into your future sessions at exactly the right time - before you forget.",
-      tag: "Nothing falls through",
-    },
-    {
-      step: "05",
-      title: "Mocks Begin at the Right Time",
-      desc: "Mock tests are introduced when you've built the foundation to benefit from them. After every mock, you receive a targeted improvement plan - not just a score.",
-      tag: "Phase 5 onwards",
-    },
-    {
-      step: "06",
-      title: "Progress Through All 6 Phases",
-      desc: "As you complete milestones, you unlock the next phase. Each phase builds on the previous. By Phase 6, you are genuinely exam-ready.",
-      tag: "Foundation → CAT Readiness",
+      title: "CAT Readiness",
+      desc: "Milestone 10 is the final stage in the Mission CAT 2027 structure.",
+      tag: "Milestone 10",
     },
   ];
 
@@ -507,10 +495,10 @@ export function HowItWorksPage() {
           How It Works
         </motion.span>
         <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.08] mt-4 mb-6">
-          Six Steps. <span className="bg-gradient-to-r from-[#5B4DFF] to-[#9B8FFF] bg-clip-text text-transparent">Every Day Decided.</span>
+          Four learning stages. <span className="bg-gradient-to-r from-[#5B4DFF] to-[#9B8FFF] bg-clip-text text-transparent">Ten milestones.</span>
         </motion.h1>
         <motion.p variants={fadeUp} className="text-slate-500 text-base max-w-2xl mx-auto leading-relaxed">
-          From your first login to exam day - here is exactly how TestRightNow guides your preparation every single day.
+          Mission CAT 2027 is organised into four stages. Each milestone contains sessions, and each session contains activities.
         </motion.p>
       </div>
 
@@ -544,9 +532,9 @@ export function HowItWorksPage() {
 
         {/* Philosophy note */}
         <div className="mt-12 bg-[#0B0F19] rounded-3xl p-8 border border-slate-800">
-          <h4 className="text-lg font-bold text-white mb-2">The North Star</h4>
+          <h4 className="text-lg font-bold text-white mb-2">A Clear Next Step</h4>
           <p className="text-slate-400 text-sm leading-relaxed">
-            The student should never wonder &ldquo;What should I study today?&rdquo; That question should disappear forever once they join TestRightNow. Every day has a purpose. Every session has an outcome. Every activity has a reason.
+            Mission CAT 2027 is organised to help make it easier to decide what to study next, with sessions and activities arranged within a broader learning journey.
           </p>
         </div>
       </div>
@@ -1920,62 +1908,62 @@ export function KnowledgeHubPage() {
   const factualChecklists = [
     {
       category: "Quantitative Aptitude",
-      title: "Arithmetic Syllabus Checklist",
-      desc: "Verified high-ROI segments that represent ~40% of the Quant section.",
+      title: "Arithmetic Revision Checklist",
+      desc: "A practical checklist for reviewing common arithmetic topics.",
       points: [
-        "Percentages: Master fraction conversion rules.",
-        "Ratios & Proportions: Focus on mixtures & alliances.",
-        "Simple & Compound Interest: Learn key scaling multipliers.",
-        "Time, Speed, Distance: Focus on relative velocity and average pace rules.",
-        "Profit & Loss: Understand cost/sell ratios."
+        "Review percentages and their applications.",
+        "Practise ratios, proportions, and mixtures.",
+        "Revisit simple and compound interest concepts.",
+        "Work through time, speed, and distance problems.",
+        "Check your understanding of profit and loss."
       ]
     },
     {
       category: "VARC",
       title: "Reading Comprehension Analysis Roadmap",
-      desc: "Tactical milestones to process passages without getting trapped.",
+      desc: "A repeatable approach to reading passages and evaluating answers.",
       points: [
-        "Core Passage Thesis: Summarize the central idea in under 15 words.",
-        "Author Intent & Tone: Learn to categorize tones (objective, biased, critical).",
-        "Negative Inferences: Solve double-negatives systematically.",
-        "Speed Benchmarks: Aim to complete an 800-word passage in under 3.5 minutes.",
-        "Paragraph Summaries: Practice jotting down margins as you read."
+        "Identify the passage's central idea.",
+        "Consider the author's purpose and tone.",
+        "Check each answer against evidence in the passage.",
+        "Distinguish stated information from inference.",
+        "Review why each distractor is incorrect."
       ]
     },
     {
       category: "DILR",
       title: "DILR Caselet Selection Matrix",
-      desc: "Factual rules to screen caselets before starting calculations.",
+      desc: "Questions to consider when choosing and solving a set.",
       points: [
-        "Matrix arrangements: Establish baseline visual grids.",
-        "Logical grouping: Verify total constraints count.",
-        "Data parsing: Highlight negative criteria immediately.",
-        "Attempt selection: Skip sets with unclear variable groupings.",
-        "Set matching: Secure easy sub-questions first."
+        "Understand the information and conditions in the set.",
+        "Organise useful details in a table, diagram, or grid.",
+        "Track constraints and check them against your work.",
+        "Choose a set that fits your current strengths and time.",
+        "Verify each answer against all the given conditions."
       ]
     },
     {
       category: "Mock Strategy",
       title: "Mock Audit Guideline Framework",
-      desc: "Factual execution steps to analyze and patch test performance gaps.",
+      desc: "Review a mock to identify useful next steps for practice.",
       points: [
-        "Timing Log: Evaluate time spent on skipped questions.",
-        "Error Tagging: Classify incorrect answers (calculation vs conceptual).",
-        "Skipping Efficacy: Did you skip Quadrant 4 questions under 20 seconds?",
-        "Time Traps: Note questions that exceeded 120 seconds.",
-        "Score Forecasting: Adjust expected target thresholds based on slot variances."
+        "Classify mistakes as conceptual, reasoning, or calculation errors.",
+        "Review questions that took longer than expected.",
+        "Consider whether your question choices suited your strategy.",
+        "Record concepts that need another round of practice.",
+        "Set a small number of specific goals for your next study session."
       ]
     },
     {
       category: "Revision Strategy",
-      title: "Spaced Memory Decay Milestones",
-      desc: "Factual memory intervals to secure formulas and concept rules.",
+      title: "Revision Routine Checklist",
+      desc: "Build a repeatable routine for revisiting concepts and mistakes.",
       points: [
-        "Day 1: Trigger first recall test within 24 hours of learning.",
-        "Day 3: Attempt a timed worksheet targeting the learned concept.",
-        "Day 7: Re-evaluate errors using error book diagnostics.",
-        "Day 30: Schedule a comprehensive revision test slot.",
-        "Continuous: Maintain flashcards for daily transit recall."
+        "Return to previously studied concepts regularly.",
+        "Try recalling key ideas before checking your notes.",
+        "Practise with questions that combine different concepts.",
+        "Review your mistakes and note what you learned.",
+        "Adjust your routine based on what you remember and where you need practice."
       ]
     },
   ];
@@ -1988,13 +1976,13 @@ export function KnowledgeHubPage() {
     <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
       <div className="max-w-5xl mx-auto px-6 py-12 text-center">
         <motion.span variants={fadeUp} className="px-3 py-1 text-xs font-semibold text-purple-600 bg-purple-50 rounded-full uppercase tracking-wider">
-          Factual Resource Center
+          Study Planning Resources
         </motion.span>
         <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.08] mt-4 mb-6">
           CAT Preparation <span className="text-[#5B4DFF]">Knowledge Hub</span>
         </motion.h1>
         <motion.p variants={fadeUp} className="text-slate-500 text-base max-w-2xl mx-auto leading-relaxed">
-          Clean, SEO-ready preparation checklists, syllabus maps, and factual execution frameworks compiled directly from verified study sciences.
+          Practical checklists to help organise CAT preparation, practice, and revision.
         </motion.p>
       </div>
 
@@ -2041,8 +2029,8 @@ export function KnowledgeHubPage() {
           ) : (
             <div className="col-span-2 text-center py-12 bg-white rounded-2xl border border-slate-200/50">
               <BookOpenCheck className="mx-auto text-slate-300 mb-2" size={32} />
-              <p className="text-slate-500 text-sm font-semibold">No verified guides in this category yet.</p>
-              <p className="text-slate-400 text-xs mt-1">Factual preparation frameworks are continuously verified and added here.</p>
+              <p className="text-slate-500 text-sm font-semibold">No resources in this category yet.</p>
+              <p className="text-slate-400 text-xs mt-1">Choose another category to browse available checklists.</p>
             </div>
           )}
         </div>
@@ -2058,15 +2046,15 @@ export function FAQPage() {
   const faqs = [
     {
       q: "I already watch YouTube. Why do I need TESTRIGHTNOW?",
-      a: "YouTube gives content. TESTRIGHTNOW gives a complete preparation system. The student never has to decide what to study next.",
+      a: "TESTRIGHTNOW provides a structured learning journey that organises study sessions and activities. You can review the student app to see how it fits your preparation routine.",
     },
     {
       q: "Can I prepare without joining expensive coaching?",
-      a: "Yes. The platform is designed specifically for students and working professionals who prefer disciplined self-preparation instead of classroom coaching.",
+      a: "TESTRIGHTNOW offers a structured self-preparation platform for students and working professionals. Review the student app to decide whether it suits your preparation needs.",
     },
     {
       q: "I'm a complete beginner. Can I still start?",
-      a: "Yes. The six-phase guided journey starts from fundamentals and gradually progresses to CAT-level preparation.",
+      a: "Mission CAT 2027 is organised into four learning stages and ten milestones, beginning with foundation milestones.",
     },
     {
       q: "I work full-time. Will I get enough time?",
@@ -2081,8 +2069,8 @@ export function FAQPage() {
       a: "No. TESTRIGHTNOW is a structured preparation system that combines learning, practice, revision, previous-year questions and mock-based improvement into one guided daily journey.",
     },
     {
-      q: "Why is the complete program only ₹1000?",
-      a: "Because quality CAT preparation should be affordable. Our goal is to make structured preparation accessible to students and working professionals instead of charging coaching-level prices.",
+      q: "Can I start for free?",
+      a: "Yes. CAT Explorer is the free starting point. CAT Focuser is a paid upgrade; current access details are available in the student app.",
     },
     {
       q: "What if I don't know where to begin?",
@@ -2100,7 +2088,7 @@ export function FAQPage() {
           Frequently Asked <span className="text-[#5B4DFF]">Questions</span>
         </motion.h1>
         <motion.p variants={fadeUp} className="text-slate-500 text-base leading-relaxed">
-          Find factually accurate, non-exaggerated details regarding our curriculum progression, active tracking, and adaptive preparation engines.
+          Find clear information about the learning journey, platform access and getting started.
         </motion.p>
       </div>
 
@@ -2240,104 +2228,66 @@ export function AboutPage() {
 
 // --- PAGE: /colleges ---
 export function CollegesPage() {
-  const [targetCollege, setTargetCollege] = useState("");
-
-  const colleges = [
-    { name: "IIM Ahmedabad", catScoreWeight: "65%", acadsWeight: "30%", interviewWeight: "50%", criteria: ["10th/12th Marks", "Undergrad Score", "Analytical Written Test"] },
-    { name: "IIM Bangalore", catScoreWeight: "55%", acadsWeight: "35%", interviewWeight: "40%", criteria: ["Work Experience", "10th/12th Marks", "SOP evaluation"] },
-    { name: "IIM Calcutta", catScoreWeight: "56%", acadsWeight: "44%", interviewWeight: "48%", criteria: ["10th/12th Marks", "Gender Diversity", "Academic Diversity"] },
-    { name: "IIM Lucknow", catScoreWeight: "60%", acadsWeight: "20%", interviewWeight: "40%", criteria: ["Work Experience", "Academic Diversity", "12th Marks"] },
-    { name: "IIM Kozhikode", catScoreWeight: "45%", acadsWeight: "25%", interviewWeight: "44%", criteria: ["10th/12th Marks", "Gender Diversity", "Undergrad evaluation"] },
-    { name: "FMS Delhi", catScoreWeight: "60%", acadsWeight: "10%", interviewWeight: "30%", criteria: ["Analytical Ability", "10th/12th Marks", "Extempore speaking"] },
-    { name: "SPJIMR Mumbai", catScoreWeight: "Profile-based", acadsWeight: "Profile-based", interviewWeight: "50%", criteria: ["Extra-curriculars", "Work Experience", "Psychometric Test"] },
-    { name: "MDI Gurgaon", catScoreWeight: "60%", acadsWeight: "20%", interviewWeight: "30%", criteria: ["Work Experience", "Academic Diversity", "10th/12th Marks"] },
-    { name: "IIFT Delhi", catScoreWeight: "73%", acadsWeight: "15%", interviewWeight: "40%", criteria: ["10th/12th Marks", "Gender Diversity", "Extempore speaking"] },
-    { name: "IMT Ghaziabad", catScoreWeight: "Admissions Criteria", acadsWeight: "Acads evaluation", interviewWeight: "45%", criteria: ["Undergrad Marks", "Work Experience", "Critical Thinking Test"] },
+  const admissionFactors = [
+    {
+      title: "Eligibility",
+      description: "Check each programme's current academic and application requirements.",
+    },
+    {
+      title: "CAT requirements",
+      description: "Review the current CAT score, section, and cutoff requirements for each programme.",
+    },
+    {
+      title: "Applicant profile",
+      description: "Schools may consider academic history, work experience, diversity, or other profile factors.",
+    },
+    {
+      title: "Selection process",
+      description: "Check whether the process includes written assessments, discussions, interviews, or other stages.",
+    },
   ];
 
   return (
     <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
       <div className="max-w-5xl mx-auto px-6 py-12 text-center">
         <motion.span variants={fadeUp} className="px-3 py-1 text-xs font-semibold text-purple-600 bg-purple-50 rounded-full uppercase tracking-wider">
-          Factual Admission Parameters
+          Admissions Guidance
         </motion.span>
         <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.08] mt-4 mb-6">
-          MBA Colleges &amp; <span className="text-[#5B4DFF]">Admissions Criteria</span>
+          Plan for MBA <span className="text-[#5B4DFF]">Admissions</span>
         </motion.h1>
         <motion.p variants={fadeUp} className="text-slate-500 text-base max-w-2xl mx-auto leading-relaxed">
-          Verifiable facts only. Explore the baseline parameters, work-experience guidelines, and CAT score weightages for India's premier business institutions.
+          Admission requirements and selection criteria vary by institution and application cycle. Use this checklist to guide your research, then confirm current details with each institution.
         </motion.p>
       </div>
 
-      <div className="max-w-6xl mx-auto px-6 pb-20 space-y-12">
-        {/* Target College Calculator */}
-        <motion.div variants={fadeUp} className="bg-white rounded-3xl p-8 border border-slate-200/60 shadow-sm max-w-2xl mx-auto space-y-4 text-center">
-          <h3 className="text-lg font-bold text-slate-950">Select Your Target College</h3>
-          <p className="text-xs text-slate-500 max-w-md mx-auto">
-            Choose your benchmark target below. The curriculum algorithms dynamically configure core targets and daily worksheets to prioritize specific section percentiles.
+      <div className="max-w-5xl mx-auto px-6 pb-20 space-y-8">
+        <motion.div variants={fadeUp} className="rounded-3xl border border-indigo-100 bg-indigo-50/70 p-6 sm:p-8 text-center">
+          <h2 className="text-lg font-bold text-slate-950">Always verify the current admission policy</h2>
+          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            Cutoffs, score weightings, eligibility rules, and deadlines can change between application cycles. Rely on each institution's official admissions information for decisions.
           </p>
-          <div className="flex flex-wrap justify-center gap-2 pt-2">
-            {colleges.map((c, i) => (
-              <button
-                key={i}
-                onClick={() => setTargetCollege(c.name)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-200 ${
-                  targetCollege === c.name
-                    ? "bg-[#5B4DFF] text-white shadow-sm"
-                    : "bg-slate-50 text-slate-600 border border-slate-200/80 hover:bg-slate-100"
-                }`}
-              >
-                {c.name}
-              </button>
-            ))}
-          </div>
-          {targetCollege && (
-            <div className="p-4 bg-purple-50 border border-purple-100 rounded-xl mt-4">
-              <span className="text-xs font-black text-[#5B4DFF] block uppercase">Saved Target: {targetCollege}</span>
-              <p className="text-[11px] text-slate-500 mt-1">Our platform daily sections will prioritize milestones to align with the core target percentiles of {targetCollege}.</p>
-            </div>
-          )}
         </motion.div>
 
-        {/* Factual College Grid */}
-        <motion.div variants={fadeUp} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {colleges.map((col, idx) => (
-            <div key={idx} className="bg-white border border-slate-200/60 p-6 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.01)] flex flex-col justify-between">
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-slate-900 leading-snug">{col.name}</h3>
-                
-                <div className="grid grid-cols-2 gap-4 py-4 mt-2 border-y border-slate-100">
-                  <div>
-                    <span className="text-[9px] text-slate-400 block font-semibold">CAT Score Weight</span>
-                    <span className="text-xs font-bold text-[#5B4DFF]">{col.catScoreWeight}</span>
-                  </div>
-                  <div>
-                    <span className="text-[9px] text-slate-400 block font-semibold">Interview Weight</span>
-                    <span className="text-xs font-bold text-[#5B4DFF]">{col.interviewWeight}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 space-y-2">
-                <span className="text-[9px] font-extrabold uppercase text-slate-400 block">Core Evaluation Parameters</span>
-                <div className="flex flex-wrap gap-1.5">
-                  {col.criteria.map((c, i) => (
-                    <span key={i} className="px-2 py-0.5 text-[9px] font-bold text-slate-600 bg-slate-50 border border-slate-200/60 rounded">
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
+        <motion.div variants={fadeUp} className="grid gap-5 sm:grid-cols-2">
+          {admissionFactors.map((factor) => (
+            <div key={factor.title} className="rounded-2xl border border-slate-200/60 bg-white p-6 shadow-sm">
+              <h3 className="text-base font-bold text-slate-900">{factor.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">{factor.description}</p>
             </div>
           ))}
         </motion.div>
+
+        <p className="text-center text-sm leading-relaxed text-slate-500">
+          This general checklist is not an admissions predictor. Meeting listed requirements does not guarantee selection.
+        </p>
       </div>
     </motion.div>
   );
 }
 
 // --- COMMON FINAL PREMIUM CTA ---
-export function FinalPremiumCTA({ onNavigate, onOpenPricing }) {
+export function FinalPremiumCTA({ onNavigate, onStartFree }) {
   return (
     <section className="px-6 lg:px-8 py-20 bg-white border-t border-slate-100 overflow-hidden">
       <div className="max-w-7xl mx-auto">
@@ -2351,29 +2301,29 @@ export function FinalPremiumCTA({ onNavigate, onOpenPricing }) {
                 Start Today
               </span>
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight tracking-tight">
-                Your IIM Dream Doesn&apos;t Need More Motivation.
+                Your CAT preparation can start
                 <br />
                 <span className="bg-gradient-to-r from-[#A5B4FC] to-white bg-clip-text text-transparent">
-                  It Needs a Plan.
+                  with one clear step.
                 </span>
               </h2>
               <p className="text-indigo-200 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
-                Stop spending time deciding what to study. Start following a system that decides for you - every single day, from today until CAT.
+                Build consistency. Follow a structured journey. Know what to work on every day.
               </p>
             </div>
 
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
               <button
-                onClick={onOpenPricing}
+                onClick={onStartFree}
                 className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-white text-[#5B4DFF] text-sm font-bold shadow-lg hover:scale-[1.03] transition-all flex items-center justify-center gap-2 group cursor-pointer"
               >
-                Start Your CAT Journey <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                START FREE <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
               </button>
               <button
                 onClick={() => onNavigate("guided-learning")}
                 className="w-full sm:w-auto h-14 px-8 rounded-2xl bg-transparent border border-white/20 text-white text-sm font-bold hover:bg-white/10 hover:border-white/40 transition-all cursor-pointer"
               >
-                Explore Guided Learning
+                Explore the learning experience
               </button>
               <button
                 onClick={() => onNavigate("strategy")}

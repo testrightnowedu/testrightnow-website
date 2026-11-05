@@ -111,7 +111,9 @@ function initTracker() {
         analyticsConfig = parsed.config;
       }
     }
-  } catch(e) {}
+  } catch (error) {
+    console.warn("[Analytics] Cached configuration is invalid and will be ignored.", error);
+  }
   
   async function loadRemoteConfig() {
     try {
@@ -157,9 +159,7 @@ function initTracker() {
   }
 
   // Determine origin (marketing vs app)
-  const isApp = window.location.hostname.includes("app.testrightnow.com") || 
-                window.location.port === "5173" || // Local development port for student web
-                window.location.port === "5174";
+  const isApp = window.location.hostname === "app.testrightnow.com";
   const origin = isApp ? "app" : "marketing";
 
   // Attribution priority: 1. UTM, 2. Referrer, 3. Direct
@@ -190,7 +190,7 @@ function initTracker() {
   // Session state in memory
   let cachedLocation = JSON.parse(localStorage.getItem("tr_location") || "null");
   let userId = localStorage.getItem("tr_user_id") || null;
-  let email = localStorage.getItem("tr_user_email") || null;
+  localStorage.removeItem("tr_user_email");
   let visitorType = localStorage.getItem("tr_visitor_type") || "anonymous";
   let isPaidUser = localStorage.getItem("tr_is_paid") === "true";
 
@@ -248,10 +248,8 @@ function initTracker() {
   onAuthStateChanged(auth, async (user) => {
     if (user) {
       userId = user.uid;
-      email = user.email;
       visitorType = "student";
       localStorage.setItem("tr_user_id", userId);
-      localStorage.setItem("tr_user_email", email);
       localStorage.setItem("tr_visitor_type", visitorType);
 
       // Check paid status
@@ -267,9 +265,9 @@ function initTracker() {
           const isNewSignup = (Date.now() - createdTime < 15 * 60 * 1000); // Signed up in last 15m
           
           if (isNewSignup) {
-            logEvent("signup_complete", { method: "firebase_auth", email });
+            logEvent("signup_completed", { method: "firebase_auth" });
           } else {
-            logEvent("login", { email });
+            logEvent("login", { method: "firebase_auth" });
           }
         }
       } catch (e) {
@@ -315,7 +313,6 @@ function initTracker() {
       sessionId,
       visitorId,
       userId,
-      email,
       visitorType,
       source,
       utmSource,
@@ -388,7 +385,7 @@ function initTracker() {
     if (isMeaningful && !isLanding) {
       if (page.includes("/pricing")) logEvent("pricing_view");
       else if (page.includes("/payment") || page.includes("premium")) logEvent("payment_page_view");
-      else if (page.includes("/signup")) logEvent("signup_start");
+      else if (page.includes("/signup")) logEvent("signup_started");
       else if (page.includes("/practice") || page.includes("/test") || page.includes("/exam") || page.includes("/mock")) logEvent("mock_test_start");
       else if (page.includes("/dashboard")) logEvent("dashboard_first_open");
     }
@@ -424,10 +421,6 @@ function initTracker() {
 
   function handlePageExit() {
     updateSessionActivity(true);
-  }
-
-  function sendHeartbeat() {
-    updateSessionActivity();
   }
 
   // --- Utilities ---
