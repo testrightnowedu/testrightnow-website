@@ -63,11 +63,13 @@ export default function HeroDeviceShowcase({ className = "" }) {
 
     if (isVisible) {
       if (macVideoRef.current && !macVideoError) {
+        macVideoRef.current.muted = true;
         macVideoRef.current.play().catch(() => {
           // Autoplay policy or video not yet present
         });
       }
       if (phoneVideoRef.current && !phoneVideoError) {
+        phoneVideoRef.current.muted = true;
         phoneVideoRef.current.play().catch(() => {
           // Autoplay policy or video not yet present
         });
@@ -93,16 +95,18 @@ export default function HeroDeviceShowcase({ className = "" }) {
             {!prefersReducedMotion && !macVideoError && (
               <video
                 ref={macVideoRef}
-                src="/videos/mock-test-demo.mp4"
                 poster={mockTestScreenshot}
                 muted
+                defaultMuted
                 loop
                 playsInline
                 preload="metadata"
                 onError={() => setMacVideoError(true)}
                 className="w-full h-full object-contain block select-none bg-white"
                 aria-label="Genuine screen recording of student answering question in TESTRIGHTNOW mock-test interface"
-              />
+              >
+                <source src="/videos/mock-test-demo.mp4" type="video/mp4" />
+              </video>
             )}
             {(prefersReducedMotion || macVideoError) && (
               <img
@@ -136,16 +140,18 @@ export default function HeroDeviceShowcase({ className = "" }) {
               {!prefersReducedMotion && !phoneVideoError && (
                 <video
                   ref={phoneVideoRef}
-                  src="/videos/guided-learning-mobile-demo.mp4"
                   poster={mobileScreenshot1}
                   muted
+                  defaultMuted
                   loop
                   playsInline
                   preload="metadata"
                   onError={() => setPhoneVideoError(true)}
                   className="w-full h-auto block select-none bg-slate-950"
                   aria-label="Genuine screen recording of Guided Learning on mobile student app"
-                />
+                >
+                  <source src="/videos/guided-learning-mobile-demo.mp4" type="video/mp4" />
+                </video>
               )}
               {(prefersReducedMotion || phoneVideoError) && (
                 <img
@@ -173,3 +179,4 @@ export default function HeroDeviceShowcase({ className = "" }) {
     </div>
   );
 }
+

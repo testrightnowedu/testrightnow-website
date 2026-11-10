@@ -54,3 +54,4 @@ When real recordings are added to this directory, the website will automatically
 If video playback is not supported by the visitor's browser, network conditions prevent video loading, or the user has enabled `prefers-reduced-motion`, the site automatically falls back to:
 - **MacBook:** `src/assets/mock-test-screen.png`
 - **Android Phone:** `src/assets/product/mobile-screen-1.jpg`
+
