@@ -40,6 +40,7 @@ import guidedLearningScreenshot from "./assets/product/previews/guided-learning-
 import milestoneScreenshot from "./assets/product/previews/milestone-expanded-web.png";
 import sessionActivitiesScreenshot from "./assets/product/previews/session-activities-web.png";
 import mobileScreenshot1 from "./assets/product/mobile-screen-1.jpg";
+import mockTestScreenshot from "./assets/mock-test-screen.png";
 
 function App() {
   const [mounted, setMounted] = useState(false);
@@ -392,42 +393,59 @@ function HeroSection({ onStartFree }) {
           </div>
 
           {/* Right Hero Visual: Real Desktop + Mobile Screenshots */}
-          <div className="relative mx-auto w-full max-w-[620px] lg:max-w-none">
-            {/* Desktop Mockup Frame */}
-            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
-              {/* Browser chrome header */}
-              <div className="flex h-9 items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+          <div className="relative mx-auto w-full max-w-[620px] lg:max-w-none pt-2 pb-6 sm:pb-8">
+            <div className="relative mx-auto max-w-[580px] lg:max-w-[620px]">
+              {/* Realistic MacBook Pro Frame */}
+              <div className="relative mx-auto rounded-t-[16px] sm:rounded-t-[20px] border-[8px] sm:border-[12px] border-[#1C1F26] bg-[#1C1F26] shadow-[0_20px_50px_rgba(15,23,42,0.18)] overflow-hidden">
+                {/* MacBook Top Bezel with Camera */}
+                <div className="h-3.5 sm:h-4 bg-[#1C1F26] flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-slate-800 border border-slate-700/80" />
                 </div>
-                <div className="text-[11px] font-medium text-slate-500 bg-white border border-slate-200/60 rounded-md px-3 py-0.5">
-                  app.testrightnow.com/dashboard
+                {/* Genuine Mock-Test Screenshot (Preserving exact natural aspect ratio 1024/485) */}
+                <div className="relative w-full bg-white overflow-hidden aspect-[1024/485]">
+                  <img
+                    src={mockTestScreenshot}
+                    alt="Actual TESTRIGHTNOW mock-test interface showing Question 3 on Number System LCM & HCF Practice, timer, answer options, question navigation palette and test controls."
+                    loading="eager"
+                    className="w-full h-full object-contain block select-none"
+                  />
                 </div>
-                <div className="w-10" />
               </div>
-              {/* Desktop Screenshot */}
-              <img
-                src={dashboardScreenshot}
-                alt="Actual TESTRIGHTNOW student app dashboard showing active learning mission, streak, and progress tracking."
-                loading="eager"
-                className="w-full h-auto block"
-              />
+              {/* MacBook Bottom Base / Lip */}
+              <div className="relative mx-auto w-[102%] -mt-[1px] h-2.5 sm:h-3.5 bg-gradient-to-b from-[#C8CED8] via-[#B4BAC6] to-[#989FAE] rounded-b-xl shadow-md border-t border-slate-400/40 flex items-start justify-center">
+                <div className="w-16 sm:w-24 h-1 sm:h-1.5 bg-[#7B818F] rounded-b-md mx-auto" />
+              </div>
+
+              {/* Overlapping Genuine Android Student App Phone Frame */}
+              <div className="absolute -bottom-5 right-0 sm:-bottom-7 sm:-right-3 w-[125px] sm:w-[170px] lg:w-[195px] z-20">
+                <div className="rounded-[22px] sm:rounded-[30px] border-[4px] sm:border-[6px] border-slate-900 bg-slate-900 shadow-[0_20px_50px_rgba(0,0,0,0.38)] overflow-hidden relative">
+                  {/* Phone Notch */}
+                  <div className="bg-slate-900 pt-1 pb-0.5 flex justify-center items-center">
+                    <div className="w-8 sm:w-11 h-1.5 rounded-full bg-slate-800 flex items-center justify-center gap-1">
+                      <div className="w-1 h-1 rounded-full bg-slate-700" />
+                      <div className="w-4 h-0.5 rounded-full bg-slate-700" />
+                    </div>
+                  </div>
+                  {/* Genuine Android Mobile App Screenshot */}
+                  <img
+                    src={mobileScreenshot1}
+                    alt="TESTRIGHTNOW mobile Android student application showing guided learning journey."
+                    loading="eager"
+                    className="w-full h-auto block select-none"
+                  />
+                  {/* Bottom Navigation Pill */}
+                  <div className="h-2 sm:h-2.5 bg-slate-900 flex justify-center items-center">
+                    <div className="w-10 sm:w-14 h-0.5 rounded-full bg-slate-700" />
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Overlapping Mobile App Screenshot */}
-            <div className="hidden sm:block absolute -bottom-8 -right-4 w-[170px] lg:w-[190px] rounded-[24px] border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_rgba(0,0,0,0.3)] overflow-hidden">
-              <div className="relative bg-slate-900 pt-1 pb-1">
-                <div className="mx-auto h-3 w-16 rounded-full bg-slate-800" />
-              </div>
-              <img
-                src={mobileScreenshot1}
-                alt="TESTRIGHTNOW mobile web experience showing guided learning on smartphone."
-                loading="eager"
-                className="w-full h-auto block"
-              />
-            </div>
+            {/* Intended Device Message */}
+            <p className="text-center text-xs sm:text-[13px] font-semibold text-slate-500 mt-7 sm:mt-8 flex items-center justify-center gap-2">
+              <span className="inline-block w-2 h-2 rounded-full bg-[#5B4DFF]" aria-hidden="true" />
+              Prepare, practise and track your progress &ndash; across devices.
+            </p>
           </div>
         </div>
       </div>
@@ -746,40 +764,30 @@ function ProductDemoSection({ onStartFree }) {
               <div className="relative mx-auto max-w-5xl pt-4 pb-8 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-6">
                 {/* Realistic MacBook Pro Frame */}
                 <div className="w-full lg:w-[72%]">
-                  <div className="relative mx-auto rounded-t-[18px] sm:rounded-t-[22px] border-[10px] sm:border-[14px] border-slate-900 bg-slate-900 shadow-[0_25px_60px_rgba(0,0,0,0.18)] overflow-hidden">
+                  <div className="relative mx-auto rounded-t-[18px] sm:rounded-t-[22px] border-[10px] sm:border-[14px] border-[#1C1F26] bg-[#1C1F26] shadow-[0_25px_60px_rgba(0,0,0,0.18)] overflow-hidden">
                     {/* MacBook Top Bezel with Camera */}
-                    <div className="h-4 bg-slate-900 flex items-center justify-center">
-                      <div className="w-2 h-2 rounded-full bg-slate-700 border border-slate-800" />
+                    <div className="h-4 bg-[#1C1F26] flex items-center justify-center">
+                      <div className="w-1.5 h-1.5 rounded-full bg-slate-800 border border-slate-700/80" />
                     </div>
-                    {/* Browser Chrome Header */}
-                    <div className="flex h-8 items-center justify-between border-b border-slate-100 bg-slate-50 px-3">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-rose-400" />
-                        <span className="h-2 w-2 rounded-full bg-amber-400" />
-                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                      </div>
-                      <span className="text-[10px] font-medium text-slate-500 bg-white border border-slate-200/60 rounded px-2.5 py-0.5">
-                        app.testrightnow.com · Account: CAT Aspirant
-                      </span>
-                      <div className="w-6" />
+                    {/* Genuine Mock-Test Screenshot (Preserving exact 1024/485 proportions without distortion) */}
+                    <div className="relative w-full bg-white overflow-hidden aspect-[1024/485]">
+                      <img
+                        src={mockTestScreenshot}
+                        alt="TESTRIGHTNOW mock-test interface showing Question 3, timer, options, question palette and controls"
+                        className="w-full h-full object-contain block select-none"
+                        loading="lazy"
+                      />
                     </div>
-                    {/* Genuine Desktop Screenshot */}
-                    <img
-                      src={dashboardScreenshot}
-                      alt="TESTRIGHTNOW student dashboard inside MacBook laptop frame"
-                      className="w-full h-auto block"
-                      loading="lazy"
-                    />
                   </div>
                   {/* MacBook Bottom Base / Notch */}
-                  <div className="relative mx-auto w-[104%] h-3 sm:h-4 bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 rounded-b-xl shadow-md">
-                    <div className="w-20 sm:w-28 h-1.5 bg-slate-600 rounded-b-md mx-auto" />
+                  <div className="relative mx-auto w-[102%] h-3 sm:h-4 bg-gradient-to-b from-[#C8CED8] via-[#B4BAC6] to-[#989FAE] rounded-b-xl shadow-md border-t border-slate-400/40 flex items-start justify-center">
+                    <div className="w-20 sm:w-28 h-1.5 bg-[#7B818F] rounded-b-md mx-auto" />
                   </div>
                 </div>
 
                 {/* Realistic Android Smartphone Frame */}
-                <div className="w-[200px] sm:w-[220px] lg:w-[24%] shrink-0 lg:-ml-12 lg:mt-12 z-20">
-                  <div className="rounded-[32px] sm:rounded-[36px] border-[6px] sm:border-[8px] border-slate-900 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.35)] overflow-hidden relative">
+                <div className="w-[180px] sm:w-[210px] lg:w-[24%] shrink-0 lg:-ml-12 lg:mt-12 z-20">
+                  <div className="rounded-[30px] sm:rounded-[36px] border-[6px] sm:border-[8px] border-slate-900 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.35)] overflow-hidden relative">
                     {/* Top Phone Notch / Speaker */}
                     <div className="bg-slate-900 pt-1.5 pb-1 flex justify-center items-center">
                       <div className="w-12 h-2.5 rounded-full bg-slate-800 flex items-center justify-center">
@@ -802,8 +810,9 @@ function ProductDemoSection({ onStartFree }) {
                 </div>
               </div>
 
-              <p className="text-center text-xs text-slate-400 pt-2">
-                {current.caption}
+              <p className="text-center text-xs sm:text-sm font-semibold text-slate-500 pt-2 flex items-center justify-center gap-2">
+                <span className="inline-block w-2 h-2 rounded-full bg-[#5B4DFF]" aria-hidden="true" />
+                Prepare, practise and track your progress &ndash; across devices.
               </p>
             </div>
           ) : (
