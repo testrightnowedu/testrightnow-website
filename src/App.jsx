@@ -890,155 +890,76 @@ function ProductDemoSection({ onStartFree }) {
 }
 
 /* ══════════════════════════════════════════════
-   SECTION 6 – PRICING AND FINAL CTA
+   SECTION 6 – PRICING PRESENTATION
    "Don't take our word for it. Try it first."
 ══════════════════════════════════════════════ */
 function PricingAndFinalCTA({ onStartFree, onNavigate }) {
   return (
-    <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-white border-t border-slate-100">
+    <section className="py-20 lg:py-28 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] border-t border-slate-100">
       <div className="max-w-[1240px] mx-auto">
-        {/* Trust-First Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
-          <span className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
-            Trust-First Preparation
-          </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
+        {/* Header */}
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+          <h2 className="text-3xl sm:text-4xl lg:text-[40px] font-extrabold text-slate-950 tracking-tight leading-tight">
             Don&apos;t take our word for it. <span className="text-[#5B4DFF]">Try it first.</span>
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Explore TESTRIGHTNOW without paying anything. Experience the learning journey, understand how it works and decide whether it fits your preparation.
           </p>
-          <p className="mt-2 text-slate-500 text-sm leading-relaxed max-w-xl mx-auto">
+          <p className="mt-2 text-slate-500 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto">
             If it works for you, we&apos;re here when you&apos;re ready to go further. If it doesn&apos;t, there&apos;s absolutely no pressure to pay.
           </p>
         </div>
 
-        {/* Two Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-14">
-          {/* Plan 1: CAT Explorer */}
-          <div className="rounded-3xl border border-slate-200/80 bg-[#F8FAFC] p-8 sm:p-10 flex flex-col justify-between shadow-sm">
-            <div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">
-                Free Starting Plan
-              </span>
-              <h3 className="text-2xl font-black text-slate-900 mt-4">CAT Explorer</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
-                Start learning right now. Explore the platform interface, roadmap, and initial foundation milestones at zero cost.
-              </p>
-              <div className="mb-6 pb-6 border-b border-slate-200/60">
-                <span className="text-4xl font-black text-slate-950">₹0</span>
-                <span className="text-xs text-slate-400 ml-2 font-medium">Free forever · No card needed</span>
+        {/* Unified Pricing Block */}
+        <div className="max-w-2xl mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm p-8 sm:p-10">
+          {/* Two Simple Columns */}
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+            {/* Plan 1: CAT Explorer */}
+            <div className="text-center pb-8 md:pb-0 md:pr-8 flex flex-col items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 tracking-tight">CAT Explorer</h3>
+                <div className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight my-3">
+                  ₹0
+                </div>
+                <p className="text-sm text-slate-500 font-medium">Start exploring.</p>
               </div>
-              <ul className="space-y-3 mb-8 text-sm text-slate-700">
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-emerald-500 shrink-0" />
-                  <span>Access to Foundation Milestones 1–3</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-emerald-500 shrink-0" />
-                  <span>Daily preparation guidance overview</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-emerald-500 shrink-0" />
-                  <span>Core concept activities &amp; sample practice</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-emerald-500 shrink-0" />
-                  <span>Mobile web and desktop access</span>
-                </li>
-              </ul>
-            </div>
-            <button
-              onClick={onStartFree}
-              className="w-full h-12 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-900 text-sm font-bold transition-all"
-            >
-              Start Exploring
-            </button>
-          </div>
-
-          {/* Plan 2: CAT Focuser */}
-          <div className="rounded-3xl border-2 border-[#5B4DFF] bg-white p-8 sm:p-10 flex flex-col justify-between shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-[#5B4DFF] text-white text-[10px] font-black uppercase px-4 py-1.5 rounded-bl-xl tracking-wider">
-              No-Pressure Upgrade
-            </div>
-            <div>
-              <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-[#5B4DFF]">
-                Full Access Upgrade
-              </span>
-              <h3 className="text-2xl font-black text-slate-900 mt-4">CAT Focuser</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
-                Complete access to all 10 milestones across 4 stages, all session activities, deliberate practice sets, and diagnostics.
-              </p>
-              <div className="mb-6 pb-6 border-b border-slate-100">
-                <span className="text-4xl font-black text-[#5B4DFF]">₹1,000</span>
-                <span className="text-xs text-slate-500 ml-2 font-medium">One-time payment</span>
-              </div>
-              <ul className="space-y-3 mb-8 text-sm text-slate-700">
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
-                  <span><strong>All 10 Milestones</strong> across all 4 learning stages</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
-                  <span>Full Session hierarchy &amp; concept readings</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
-                  <span>Deliberate practice sets &amp; milestone tests</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
-                  <span>Automated revision schedule &amp; performance analysis</span>
-                </li>
-                <li className="flex items-center gap-3">
-                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
-                  <span>No monthly subscriptions or hidden charges</span>
-                </li>
-              </ul>
-            </div>
-            <button
-              onClick={onStartFree}
-              className="w-full h-12 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.3)] transition-all flex items-center justify-center gap-2"
-            >
-              Upgrade When You&apos;re Ready <ArrowRight size={16} />
-            </button>
-          </div>
-        </div>
-
-        {/* Additional Trust Message Box */}
-        <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-6 text-center max-w-3xl mx-auto mb-14 text-sm text-slate-700 leading-relaxed">
-          <p className="font-bold text-slate-900 mb-1">
-            No payment required to get started.
-          </p>
-          <p>
-            Upgrade only when you feel TESTRIGHTNOW is right for your preparation. No automatic renewals, no surprise debits, and no fake discounts.
-          </p>
-        </div>
-
-        {/* Final Conversion Statement Banner */}
-        <div className="rounded-[32px] bg-[#090D1A] border border-slate-800 p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-1/4 w-[400px] h-[300px] bg-indigo-500/10 rounded-full blur-[90px] pointer-events-none" />
-          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
-            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">
-              &ldquo;Your CAT preparation deserves more than a collection of resources.&rdquo;
-            </h3>
-            <p className="text-indigo-200 text-sm sm:text-base leading-relaxed">
-              Step into a structured preparation system built by IIM alumni. Know what to study every single day.
-            </p>
-            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
               <button
                 onClick={onStartFree}
-                className="h-12 px-8 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.35)] hover:scale-[1.02] transition-all flex items-center gap-2"
+                className="mt-6 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#5B4DFF] hover:text-[#4F42F0] hover:underline underline-offset-4 transition-colors"
               >
-                Start Exploring <ArrowRight size={16} />
-              </button>
-              <button
-                onClick={() => onNavigate("pricing")}
-                className="h-12 px-6 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold transition-all"
-              >
-                View Detailed Plan Breakdown
+                Start exploring free <ArrowRight size={14} />
               </button>
             </div>
+
+            {/* Plan 2: CAT Focuser */}
+            <div className="text-center pt-8 md:pt-0 md:pl-8 flex flex-col items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-slate-900 tracking-tight">CAT Focuser</h3>
+                <div className="text-4xl sm:text-5xl font-black text-[#5B4DFF] tracking-tight my-3">
+                  ₹1,000
+                </div>
+                <p className="text-sm text-slate-500 font-medium">One-time payment.</p>
+              </div>
+              <button
+                onClick={onStartFree}
+                className="mt-6 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-950 hover:underline underline-offset-4 transition-colors"
+              >
+                Start free first <ArrowRight size={14} />
+              </button>
+            </div>
+          </div>
+
+          {/* Closing Statement & Dedicated Page Link */}
+          <div className="mt-8 pt-6 border-t border-slate-100 text-center">
+            <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
+              Upgrade only when you feel TESTRIGHTNOW is the right preparation companion for you.
+            </p>
+            <button
+              onClick={() => onNavigate("pricing")}
+              className="mt-3 text-xs text-slate-400 hover:text-[#5B4DFF] transition-colors underline underline-offset-4 font-medium"
+            >
+              View detailed plan limits &amp; inclusions &rarr;
+            </button>
           </div>
         </div>
       </div>
