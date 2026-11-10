@@ -1,109 +1,137 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Star } from 'lucide-react';
+import { CheckCircle2, GraduationCap, ShieldCheck, Sparkles } from 'lucide-react';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] },
   }),
 };
 
-function IIMCard({ name, delay, image, logo }) {
-  return (
-    <motion.div
-      custom={delay}
-      variants={fadeUp}
-      className="relative group overflow-hidden rounded-[32px] h-[240px] w-full bg-slate-900 border border-white/5 shadow-2xl"
-    >
-      {/* Background Image with Dark Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img 
-          src={image} 
-          alt={name} 
-          className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-1000"
-          onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80' }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/70 to-transparent" />
-      </div>
-      
-      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center p-8">
-        {/* Centered White Circle with Logo */}
-        <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-2xl mb-auto mt-2 overflow-hidden p-3">
-          <img src={logo} alt={`${name} logo`} className="w-full h-full object-contain" />
-        </div>
-        
-        <div className="mt-auto text-center">
-           <h3 className="text-white font-black text-[20px] tracking-tight">{name}</h3>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function CredibilitySection() {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-80px' });
+  const inView = useInView(ref, { once: true, margin: '-60px' });
 
   return (
-    <section ref={ref} className="py-20 px-6 lg:px-8 bg-white">
-      <div className="max-w-[1280px] mx-auto rounded-[40px] bg-[#020617] relative overflow-hidden px-8 py-16 lg:px-20 lg:py-20">
-        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-16 items-center relative z-10">
-          {/* Left Content */}
-          <motion.div
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
-            variants={{ visible: { transition: { staggerChildren: 0.12 } } }}
-          >
-            <motion.div
-              variants={fadeUp}
-              className="inline-flex items-center gap-2 bg-white/5 border border-white/10 text-white/90 text-[13px] font-bold px-4 py-2 rounded-full mb-8"
-            >
-              <Star size={12} className="text-orange-400" fill="currentColor" />
-              Built by Top CAT Performers
+    <section ref={ref} className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-white border-t border-slate-100">
+      <div className="max-w-[1240px] mx-auto">
+        <motion.div
+          initial="hidden"
+          animate={inView ? 'visible' : 'hidden'}
+          variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
+          className="relative rounded-[28px] sm:rounded-[36px] bg-[#090D1A] border border-slate-800/80 p-6 sm:p-10 lg:p-14 text-white overflow-hidden shadow-2xl"
+        >
+          {/* Subtle background glow */}
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-purple-500/10 rounded-full blur-[100px] pointer-events-none" />
+
+          <div className="relative z-10 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+            {/* Left Narrative */}
+            <div>
+              <motion.div
+                variants={fadeUp}
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold text-amber-300 uppercase tracking-wider mb-5"
+              >
+                <Sparkles size={13} className="text-amber-300" />
+                Founder Credibility
+              </motion.div>
+
+              <motion.h2
+                variants={fadeUp}
+                className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1] mb-4"
+              >
+                Built by people who have{' '}
+                <span className="bg-gradient-to-r from-[#A5B4FC] to-white bg-clip-text text-transparent">
+                  been there.
+                </span>
+              </motion.h2>
+
+              <motion.p
+                variants={fadeUp}
+                className="text-base sm:text-lg font-semibold text-indigo-200 leading-snug mb-5"
+              >
+                IIM Indore and IIM Ahmedabad alumni. First-attempt CAT success. No paid coaching.
+              </motion.p>
+
+              <motion.div variants={fadeUp} className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                <p>
+                  We understand the challenges of preparing for CAT independently. We&apos;ve experienced the importance of finding the right resources, maintaining consistency and knowing what to study next.
+                </p>
+                <p>
+                  We built TESTRIGHTNOW to bring structure, academic quality and direction to aspirants who want to prepare seriously without depending on expensive coaching.
+                </p>
+              </motion.div>
+
+              <motion.div
+                variants={fadeUp}
+                className="mt-6 pt-6 border-t border-white/10"
+              >
+                <p className="text-white font-semibold text-base sm:text-lg italic leading-relaxed">
+                  &ldquo;Serious CAT preparation should be accessible to everyone with the ambition to pursue it.&rdquo;
+                </p>
+              </motion.div>
+            </div>
+
+            {/* Right Cards: Verified Credentials & Values */}
+            <motion.div variants={fadeUp} className="space-y-4">
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-indigo-500/20 text-[#A5B4FC] flex items-center justify-center shrink-0">
+                    <GraduationCap size={22} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white mb-1">
+                      Premier IIM Pedigree
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      Alumni of Indian Institute of Management Indore and Indian Institute of Management Ahmedabad.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                    <CheckCircle2 size={22} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white mb-1">
+                      First-Attempt CAT Success
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      Secured admissions on our first attempt with 100% disciplined self-study and deliberate practice.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur-sm">
+                <div className="flex items-start gap-4">
+                  <div className="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center shrink-0">
+                    <ShieldCheck size={22} />
+                  </div>
+                  <div>
+                    <h3 className="text-base font-bold text-white mb-1">
+                      Structured System Over Resource Chaos
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      We developed TESTRIGHTNOW to solve the exact problem we faced: replacing decision fatigue with daily study direction.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Legal Disclaimer */}
+              <p className="text-[11px] text-slate-500 leading-relaxed italic pt-2">
+                Notice: TESTRIGHTNOW is an independent platform and has no official affiliation with or endorsement from IIM Indore, IIM Ahmedabad, or any IIM institution.
+              </p>
             </motion.div>
-
-            <motion.h2
-              variants={fadeUp}
-              className="text-4xl lg:text-5xl xl:text-6xl font-black text-white leading-[1.05] tracking-tight mb-6"
-            >
-              We Cracked CAT<br />
-              Without Coaching.<br />
-              Now We Help You.
-            </motion.h2>
-
-            <motion.p
-              variants={fadeUp}
-              className="text-slate-400 text-[17px] font-medium leading-relaxed max-w-[400px]"
-            >
-              We know what it takes.<br />
-              Because we've been there.
-            </motion.p>
-          </motion.div>
-
-          {/* Right Column: IIM Cards */}
-          <motion.div
-            initial="hidden"
-            animate={inView ? 'visible' : 'hidden'}
-            variants={{ visible: { transition: { staggerChildren: 0.2 } } }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-          >
-            <IIMCard
-              name="IIM Indore"
-              image="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80"
-              logo="https://upload.wikimedia.org/wikipedia/en/b/b3/IIM_Indore_Logo.png"
-              delay={0}
-            />
-            <IIMCard
-              name="IIM Ahmedabad"
-              image="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=800&q=80"
-              logo="https://upload.wikimedia.org/wikipedia/en/4/4e/Indian_Institute_of_Management_Ahmedabad_logo.png"
-              delay={1}
-            />
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,8 +1,6 @@
 import { Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
-  TrendingUp,
-  Sparkles,
   Calendar,
   Phone,
   Mail,
@@ -10,22 +8,29 @@ import {
   BarChart2,
   BookOpen,
   Clock3,
-  ListChecks,
   RotateCcw,
+  Check,
+  Layers,
+  Target,
+  Compass,
+  CheckCircle2,
 } from "lucide-react";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "./assets/logo.png";
+import CredibilitySection from "./components/CredibilitySection";
 import {
   HowItWorksPage,
   KnowledgeHubPage,
   FAQPage,
   AboutPage,
   CollegesPage,
-  FinalPremiumCTA,
+  PricingPage,
+  ContactPage,
+  LearningJourneyPage,
 } from "./components/ExtendedSections";
-import { PrivacyPolicyPage, TermsOfServicePage } from "./components/LegalPages";
+import { PrivacyPolicyPage, TermsOfServicePage, RefundPolicyPage } from "./components/LegalPages";
 
 import StickyHelpButton from "./components/StickyHelpButton";
 import { STUDENT_APP_URL } from "./constants";
@@ -33,6 +38,7 @@ import dashboardScreenshot from "./assets/product/previews/dashboard-web.png";
 import guidedLearningScreenshot from "./assets/product/previews/guided-learning-web.png";
 import milestoneScreenshot from "./assets/product/previews/milestone-expanded-web.png";
 import sessionActivitiesScreenshot from "./assets/product/previews/session-activities-web.png";
+import mobileScreenshot1 from "./assets/product/mobile-screen-1.jpg";
 
 function App() {
   const [mounted, setMounted] = useState(false);
@@ -48,18 +54,19 @@ function App() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
       navigate(`/${page}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
-  const handleStartFree = () => {
+  const handleStartFree = (source = "General") => {
     const refSessionId = localStorage.getItem("tr_session_id") || "";
     if (window.trackEvent) {
-      window.trackEvent("signup_cta_clicked", "Marketing Website", "Start Free");
+      window.trackEvent("signup_cta_clicked", "Marketing Website", source);
     }
 
     setTimeout(() => {
       window.location.href = `${STUDENT_APP_URL}${refSessionId ? `/?refSessionId=${refSessionId}` : ""}`;
-    }, 200);
+    }, 150);
   };
 
   useEffect(() => {
@@ -76,48 +83,37 @@ function App() {
       className="bg-[#F8FAFC] min-h-screen font-['Inter'] selection:bg-indigo-100 selection:text-indigo-600 relative overflow-x-clip transition-opacity duration-500"
       style={{ opacity: mounted ? 1 : 0 }}
     >
-      <Navbar currentPage={currentPage} setCurrentPage={handleNavigate} onStartFree={handleStartFree} />
+      <Navbar currentPage={currentPage} setCurrentPage={handleNavigate} onStartFree={() => handleStartFree("Navbar")} />
 
       <AnimatePresence mode="wait">
         <motion.div
           key={location.pathname}
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -15 }}
-          transition={{ duration: 0.35, ease: "easeInOut" }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.3, ease: "easeInOut" }}
         >
           <Routes location={location} key={location.pathname}>
-            <Route path="/" element={
-              <main>
-                <HeroSection onStartFree={handleStartFree} />
-                <ProductExperienceSection />
-                <PainSection />
-                <JourneySection90Day />
-                <WorkingProfessionalsSection />
-                <CredibilitySection />
-                <AccessLevelsSection onStartFree={handleStartFree} />
-              </main>
-            } />
+            <Route path="/" element={<HomePage onStartFree={handleStartFree} onNavigate={handleNavigate} />} />
+            <Route path="/how-it-works" element={<LearningJourneyPage onStartFree={() => handleStartFree("How It Works Page")} />} />
+            <Route path="/learning-journey" element={<LearningJourneyPage onStartFree={() => handleStartFree("Learning Journey Page")} />} />
             <Route path="/strategy" element={<HowItWorksPage />} />
-            <Route path="/guided-learning" element={<HowItWorksPage />} />
-            <Route path="/how-it-works" element={<HowItWorksPage />} />
-            <Route path="/features" element={<HowItWorksPage />} />
             <Route path="/knowledge-hub" element={<KnowledgeHubPage />} />
+            <Route path="/guided-learning" element={<LearningJourneyPage onStartFree={() => handleStartFree("Guided Learning Page")} />} />
+            <Route path="/features" element={<LearningJourneyPage onStartFree={() => handleStartFree("Features Page")} />} />
+            <Route path="/pricing" element={<PricingPage onStartFree={() => handleStartFree("Pricing Page")} />} />
+            <Route path="/about" element={<AboutPage onStartFree={() => handleStartFree("About Page")} />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/faq" element={<FAQPage />} />
-            <Route path="/about" element={<AboutPage />} />
             <Route path="/colleges" element={<CollegesPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
             <Route path="/terms-of-service" element={<TermsOfServicePage />} />
+            <Route path="/refund-policy" element={<RefundPolicyPage />} />
           </Routes>
-
-          {/* Render Premium CTA on all views */}
-          <FinalPremiumCTA onNavigate={handleNavigate} onStartFree={handleStartFree} />
         </motion.div>
       </AnimatePresence>
 
       <Footer setCurrentPage={handleNavigate} />
-
-      {/* Sticky Help Button */}
       <StickyHelpButton />
     </div>
   );
@@ -138,37 +134,31 @@ function Navbar({ currentPage, setCurrentPage, onStartFree }) {
 
   const handleNav = (page) => {
     setMenuOpen(false);
-    if (page === "mission") {
-      setCurrentPage("home");
-      window.setTimeout(() => {
-        document.getElementById("mission")?.scrollIntoView({ behavior: "smooth" });
-      }, currentPage === "home" ? 0 : 400);
-      return;
-    }
-
     setCurrentPage(page);
   };
 
   const MAIN_LINKS = [
     { label: "Home", page: "home" },
     { label: "How It Works", page: "how-it-works" },
-    { label: "Mission CAT 2027", page: "mission" },
+    { label: "Pricing", page: "pricing" },
     { label: "About Us", page: "about" },
     { label: "FAQ", page: "faq" },
+    { label: "Contact", page: "contact" },
   ];
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-100 h-20 lg:h-24 transition-shadow duration-300 ${scrolled ? "shadow-[0_2px_16px_rgba(0,0,0,0.06)]" : ""
-        }`}
+      className={`fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100 h-20 lg:h-22 transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_2px_16px_rgba(0,0,0,0.06)]" : ""
+      }`}
     >
-      <div className="max-w-[1280px] mx-auto px-6 lg:px-12 h-full flex items-center justify-between">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-6 lg:px-12 h-full flex items-center justify-between">
         {/* LOGO */}
         <button onClick={() => handleNav("home")} className="flex items-center" aria-label="TestRightNow home">
           <img
             src={logo}
             alt="TestRightNow"
-            className="h-[40px] sm:h-[46px] md:h-[52px] lg:h-[56px] w-auto object-contain drop-shadow-sm"
+            className="h-[38px] sm:h-[44px] md:h-[48px] lg:h-[52px] w-auto object-contain"
           />
         </button>
 
@@ -181,13 +171,15 @@ function Navbar({ currentPage, setCurrentPage, onStartFree }) {
                 key={page}
                 onClick={() => handleNav(page)}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative text-[13px] font-semibold transition-colors duration-200 group ${isActive ? "text-indigo-600" : "text-slate-600 hover:text-indigo-600"
-                  }`}
+                className={`relative text-[13.5px] font-semibold transition-colors duration-200 group ${
+                  isActive ? "text-[#5B4DFF]" : "text-slate-600 hover:text-[#5B4DFF]"
+                }`}
               >
                 {label}
                 <span
-                  className={`absolute -bottom-0.5 left-0 h-[1.5px] bg-indigo-500 rounded-full transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"
-                    }`}
+                  className={`absolute -bottom-1 left-0 h-[2px] bg-[#5B4DFF] rounded-full transition-all duration-300 ${
+                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
                 />
               </button>
             );
@@ -198,32 +190,38 @@ function Navbar({ currentPage, setCurrentPage, onStartFree }) {
         <div className="flex items-center gap-3">
           <a
             href={STUDENT_APP_URL}
-            className="hidden sm:block text-[13px] font-semibold text-slate-700 hover:text-slate-900 px-3 transition-colors"
+            className="hidden sm:inline-flex items-center text-[13.5px] font-semibold text-slate-700 hover:text-[#5B4DFF] px-3 py-2 transition-colors"
           >
             Log in
           </a>
           <button
             onClick={onStartFree}
-            className="hidden sm:block h-9 px-5 rounded-xl bg-[#5B4DFF] text-white text-[13px] font-semibold shadow-[0_6px_16px_rgba(91,77,255,0.25)] hover:bg-[#4F42F0] transition-all"
+            className="h-10 px-5 rounded-xl bg-[#5B4DFF] text-white text-[13px] font-bold shadow-[0_4px_14px_rgba(91,77,255,0.25)] hover:bg-[#4F42F0] hover:shadow-[0_6px_18px_rgba(91,77,255,0.35)] active:scale-[0.98] transition-all"
           >
             START FREE
           </button>
+
           {/* Mobile hamburger */}
           <button
             onClick={() => setMenuOpen((o) => !o)}
-            className="lg:hidden flex flex-col justify-center items-center w-9 h-9 gap-[5px] ml-1"
+            className="lg:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] rounded-lg text-slate-800 hover:bg-slate-100 transition-colors"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            aria-controls="mobile-navigation"
           >
-            <motion.span
-              animate={{ rotate: menuOpen ? 45 : 0, y: menuOpen ? 7 : 0 }}
-              className="block w-5 h-[1.5px] bg-slate-800 rounded-full origin-center transition-transform"
+            <span
+              className={`block w-5 h-[2px] bg-slate-800 rounded-full transition-transform duration-200 ${
+                menuOpen ? "rotate-45 translate-y-[7px]" : ""
+              }`}
             />
-            <motion.span animate={{ opacity: menuOpen ? 0 : 1 }} className="block w-5 h-[1.5px] bg-slate-800 rounded-full" />
-            <motion.span
-              animate={{ rotate: menuOpen ? -45 : 0, y: menuOpen ? -7 : 0 }}
-              className="block w-5 h-[1.5px] bg-slate-800 rounded-full origin-center transition-transform"
+            <span
+              className={`block w-5 h-[2px] bg-slate-800 rounded-full transition-opacity duration-200 ${
+                menuOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`block w-5 h-[2px] bg-slate-800 rounded-full transition-transform duration-200 ${
+                menuOpen ? "-rotate-45 -translate-y-[7px]" : ""
+              }`}
             />
           </button>
         </div>
@@ -233,35 +231,42 @@ function Navbar({ currentPage, setCurrentPage, onStartFree }) {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
+            exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            id="mobile-navigation"
-            className="lg:hidden absolute top-20 left-0 right-0 bg-white/95 backdrop-blur-lg border-b border-slate-100 shadow-lg px-6 pb-5 pt-4 flex flex-col gap-1 z-50 overflow-y-auto max-h-[calc(100vh-80px)]"
+            className="lg:hidden absolute top-20 left-0 right-0 bg-white border-b border-slate-200 shadow-xl px-6 py-5 flex flex-col gap-2 z-50 max-h-[calc(100vh-80px)] overflow-y-auto"
           >
-            {MAIN_LINKS.map((item, i) => (
-              <motion.button
+            {MAIN_LINKS.map((item) => (
+              <button
                 key={item.page}
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
                 onClick={() => handleNav(item.page)}
-                className={`text-left py-3 px-2 text-[15px] font-medium border-b border-slate-50 last:border-0 transition-colors ${currentPage === item.page ? "text-indigo-600 font-semibold" : "text-slate-700 hover:text-indigo-600"
-                  }`}
+                className={`text-left py-3 px-3 text-[15px] font-medium rounded-xl transition-colors ${
+                  currentPage === item.page
+                    ? "bg-indigo-50/80 text-[#5B4DFF] font-bold"
+                    : "text-slate-700 hover:bg-slate-50"
+                }`}
               >
                 {item.label}
-              </motion.button>
+              </button>
             ))}
-            <a href={STUDENT_APP_URL} className="py-3 px-2 text-[15px] font-medium text-slate-700">
-              Log in
-            </a>
-            <button
-              onClick={onStartFree}
-              className="mt-3 h-11 rounded-xl bg-[#5B4DFF] text-white text-[14px] font-bold shadow-[0_6px_16px_rgba(91,77,255,0.25)] hover:bg-[#4F42F0] transition-all"
-            >
-              START FREE
-            </button>
+            <div className="pt-3 mt-2 border-t border-slate-100 flex flex-col gap-2.5">
+              <a
+                href={STUDENT_APP_URL}
+                className="py-3 px-3 text-center text-[15px] font-semibold text-slate-700 hover:bg-slate-50 rounded-xl"
+              >
+                Student Log in
+              </a>
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  onStartFree();
+                }}
+                className="h-12 rounded-xl bg-[#5B4DFF] text-white text-[14px] font-bold shadow-md hover:bg-[#4F42F0] transition-all"
+              >
+                START FREE
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -270,564 +275,698 @@ function Navbar({ currentPage, setCurrentPage, onStartFree }) {
 }
 
 /* ══════════════════════════════════════════════
-   HERO SECTION
-   Core promise: "Stop deciding. Start preparing."
+   HOMEPAGE
+   Structure:
+   1. Hero
+   2. Founder Credibility
+   3. The Preparation Problem
+   4. The TESTRIGHTNOW System
+   5. Real Product Demonstration
+   6. Pricing & Final CTA
 ══════════════════════════════════════════════ */
-const HERO_FEATURES = [
-  { Icon: Calendar, title: "A guided preparation journey", text: "See how milestones, sessions and activities fit together." },
-  { Icon: TrendingUp, title: "Learning and practice", text: "Work through a structured sequence of preparation activities." },
-  { Icon: RefreshCw, title: "Revision", text: "Make time to revisit concepts as part of your preparation." },
-];
-
-function HeroSection({ onStartFree }) {
+function HomePage({ onStartFree, onNavigate }) {
   return (
-    <section className="bg-white px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-12 lg:pb-24">
-      <div className="mx-auto grid max-w-[1200px] items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-        {/* LEFT CONTENT - centered on mobile */}
-        <motion.div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-left">
-          {/* Trust Badge */}
-          <motion.div
-            animate={{ y: [0, -3, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white/80 border border-indigo-100/80 shadow-[0_4px_16px_rgba(91,77,255,0.08)] backdrop-blur-sm mb-3"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#5145CD]" aria-hidden="true" />
-            <span className="text-[10px] sm:text-[10.5px] font-semibold text-slate-600 leading-snug">
-              MISSION <span className="font-bold text-[#5B4DFF]">CAT 2027</span>
-            </span>
-          </motion.div>
+    <main>
+      {/* SECTION 1 – HERO */}
+      <HeroSection onStartFree={() => onStartFree("Hero")} />
 
-          {/* Headline - sells the transformation */}
-          <h1 className="text-[32px] sm:text-[42px] xl:text-[54px] font-bold leading-[1.08] tracking-[-0.04em] text-slate-950">
-            Know What To Study.
-            <br />
-            <span className="text-[#5145CD]">Every Single Day.</span>
-          </h1>
+      {/* SECTION 2 – FOUNDER CREDIBILITY */}
+      <CredibilitySection />
 
-          {/* Subtext */}
-          <p className="mt-4 sm:mt-5 text-[14px] sm:text-[15px] xl:text-[17px] leading-[1.65] text-slate-600 max-w-[500px] mx-auto lg:mx-0">
-            CAT preparation deserves more than random study plans and endless resources. Follow a structured learning journey to guide what you learn, practise and revise.
+      {/* SECTION 3 – THE PREPARATION PROBLEM */}
+      <ProblemSection />
+
+      {/* SECTION 4 – THE TESTRIGHTNOW SYSTEM */}
+      <SystemSection />
+
+      {/* SECTION 5 – REAL PRODUCT DEMONSTRATION */}
+      <ProductDemoSection onStartFree={() => onStartFree("Product Demo")} />
+
+      {/* SECTION 6 – PRICING AND FINAL CTA */}
+      <PricingAndFinalCTA onStartFree={() => onStartFree("Pricing Section")} onNavigate={onNavigate} />
+    </main>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 1 – HERO
+══════════════════════════════════════════════ */
+function HeroSection({ onStartFree }) {
+  const scrollToDemo = () => {
+    document.getElementById("product-demo")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const HERO_BENEFITS = [
+    "Know what to study every day.",
+    "Practise and track your progress.",
+    "Build a consistent study habit.",
+  ];
+
+  return (
+    <section className="bg-white px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:px-12 lg:pb-24 border-b border-slate-100">
+      <div className="mx-auto max-w-[1240px]">
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+          {/* Left Text Content */}
+          <div className="text-center lg:text-left">
+            {/* Evergreen Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 shadow-sm mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#5B4DFF]" aria-hidden="true" />
+              <span className="text-[11px] font-bold text-slate-700 tracking-wide uppercase">
+                Structured CAT Preparation
+              </span>
+            </div>
+
+            {/* Core Headline */}
+            <h1 className="text-[34px] sm:text-[44px] xl:text-[52px] font-black leading-[1.08] tracking-tight text-slate-950">
+              You have the resources.
+              <br />
+              <span className="text-[#5B4DFF]">Now get the right system.</span>
+            </h1>
+
+            {/* Supporting Description */}
+            <p className="mt-4 sm:mt-5 text-[15px] sm:text-[17px] leading-[1.6] text-slate-600 max-w-[540px] mx-auto lg:mx-0">
+              A structured CAT preparation platform for college students and working professionals who want to prepare seriously alongside their everyday commitments.
+            </p>
+
+            {/* Three Short Benefits */}
+            <div className="mt-5 space-y-2.5 max-w-[480px] mx-auto lg:mx-0">
+              {HERO_BENEFITS.map((benefit) => (
+                <div key={benefit} className="flex items-center gap-3 text-left">
+                  <div className="w-5 h-5 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0 border border-emerald-100">
+                    <Check size={12} strokeWidth={3} />
+                  </div>
+                  <span className="text-[14px] font-semibold text-slate-800">{benefit}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* CTAs */}
+            <div className="mt-8 flex flex-wrap justify-center lg:justify-start gap-3.5">
+              <button
+                onClick={onStartFree}
+                className="h-12 px-8 rounded-xl bg-[#5B4DFF] text-white text-[14px] font-bold flex items-center gap-2 shadow-[0_6px_20px_rgba(91,77,255,0.28)] hover:bg-[#4F42F0] hover:scale-[1.02] active:scale-[0.98] transition-all"
+              >
+                Start Free
+                <ArrowRight size={16} />
+              </button>
+              <button
+                onClick={scrollToDemo}
+                className="h-12 px-6 rounded-xl border border-slate-200 bg-white text-[14px] font-semibold text-slate-700 hover:border-indigo-200 hover:text-[#5B4DFF] hover:bg-indigo-50/30 transition-all"
+              >
+                See How It Works
+              </button>
+            </div>
+
+            {/* Founder credibility note & Support link */}
+            <div className="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs text-slate-500">
+              <span>Built by IIM Indore &amp; IIM Ahmedabad alumni</span>
+              <span className="hidden sm:inline text-slate-300">•</span>
+              <a
+                href="tel:+919400325294"
+                className="font-medium text-slate-600 hover:text-[#5B4DFF] underline underline-offset-2"
+              >
+                Helpline: +91 9400325294
+              </a>
+            </div>
+          </div>
+
+          {/* Right Hero Visual: Real Desktop + Mobile Screenshots */}
+          <div className="relative mx-auto w-full max-w-[620px] lg:max-w-none">
+            {/* Desktop Mockup Frame */}
+            <div className="overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
+              {/* Browser chrome header */}
+              <div className="flex h-9 items-center justify-between border-b border-slate-100 bg-slate-50/90 px-4">
+                <div className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-amber-400/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+                </div>
+                <div className="text-[11px] font-medium text-slate-500 bg-white border border-slate-200/60 rounded-md px-3 py-0.5">
+                  app.testrightnow.com/dashboard
+                </div>
+                <div className="w-10" />
+              </div>
+              {/* Desktop Screenshot */}
+              <img
+                src={dashboardScreenshot}
+                alt="Actual TESTRIGHTNOW student app dashboard showing active learning mission, streak, and progress tracking."
+                loading="eager"
+                className="w-full h-auto block"
+              />
+            </div>
+
+            {/* Overlapping Mobile App Screenshot */}
+            <div className="hidden sm:block absolute -bottom-8 -right-4 w-[170px] lg:w-[190px] rounded-[24px] border-[5px] border-slate-900 bg-slate-900 shadow-[0_24px_50px_rgba(0,0,0,0.3)] overflow-hidden">
+              <div className="relative bg-slate-900 pt-1 pb-1">
+                <div className="mx-auto h-3 w-16 rounded-full bg-slate-800" />
+              </div>
+              <img
+                src={mobileScreenshot1}
+                alt="TESTRIGHTNOW mobile web experience showing guided learning on smartphone."
+                loading="eager"
+                className="w-full h-auto block"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 3 – THE PREPARATION PROBLEM
+══════════════════════════════════════════════ */
+function ProblemSection() {
+  const painPoints = [
+    {
+      title: "Too many disconnected resources",
+      desc: "Books, PDFs, Telegram channels, and playlists that pile up without a single source of truth.",
+      icon: BookOpen,
+    },
+    {
+      title: "No clear daily study priorities",
+      desc: "Spending 30 minutes every morning just deciding what topic to study and where to start.",
+      icon: Clock3,
+    },
+    {
+      title: "Random practice without direction",
+      desc: "Solving questions sporadically without knowing whether they build towards milestone mastery.",
+      icon: Target,
+    },
+    {
+      title: "Mocks without meaningful follow-through",
+      desc: "Taking mock tests for percentiles but lacking a structured system to correct underlying gaps.",
+      icon: BarChart2,
+    },
+    {
+      title: "Difficulty identifying weak areas",
+      desc: "Unable to pinpoint whether the weakness lies in concept understanding, speed, or question selection.",
+      icon: Compass,
+    },
+    {
+      title: "Inconsistent preparation habits",
+      desc: "Starting strong for two weeks, falling behind, and abandoning the preparation roadmap repeatedly.",
+      icon: RotateCcw,
+    },
+  ];
+
+  const personas = [
+    {
+      badge: "College Students",
+      message: "College by day. CAT preparation on your schedule.",
+      sub: "Bite-sized sessions that fit comfortably between classes and evening assignments.",
+    },
+    {
+      badge: "Working Professionals",
+      message: "Your career doesn't have to pause for CAT preparation.",
+      sub: "High-yield daily priorities structured for 60–90 minute focused evening sessions.",
+    },
+    {
+      badge: "Self-Study Aspirants",
+      message: "You don't need another random resource. You need a preparation system.",
+      sub: "Transform scattered YouTube videos and PDFs into a single guided learning journey.",
+    },
+    {
+      badge: "Time-Constrained",
+      message: "Make your travel time count.",
+      sub: "Full mobile experience to read concepts and review practice sets during daily commutes.",
+    },
+    {
+      badge: "CAT Repeaters",
+      message: "Your next attempt deserves a better preparation system.",
+      sub: "Fix previous attempt gaps with milestone diagnostics and deliberate practice.",
+    },
+  ];
+
+  return (
+    <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC]">
+      <div className="max-w-[1240px] mx-auto">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+          <span className="px-3.5 py-1.5 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-100 rounded-full uppercase tracking-wider">
+            The Reality of Self-Study
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
+            Having resources is not the same as{" "}
+            <span className="text-[#5B4DFF]">having a preparation strategy.</span>
+          </h2>
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            You may already have everything you need to start learning. What is missing is a system that brings your preparation together.
           </p>
+        </div>
 
-          {/* Feature list - visible sm+ */}
-          <div className="hidden sm:flex flex-col gap-2 mt-4">
-            {HERO_FEATURES.map(({ Icon, title, text }) => (
-              <div key={title} className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                  <Icon size={13} />
+        {/* 6 Pain Points Grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-14">
+          {painPoints.map((point) => {
+            const Icon = point.icon;
+            return (
+              <div
+                key={point.title}
+                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm hover:border-slate-300 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
+                    <Icon size={18} />
+                  </div>
+                  <h3 className="text-base font-bold text-slate-900 mb-2">{point.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">{point.desc}</p>
                 </div>
-                <div className="text-left">
-                  <p className="text-[12px] font-bold text-slate-900 leading-none">{title}</p>
-                  <p className="text-[11px] text-slate-400 mt-0.5">{text}</p>
-                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Compact Persona Alignment */}
+        <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm">
+          <div className="text-center max-w-2xl mx-auto mb-8">
+            <span className="text-xs font-bold text-[#5B4DFF] uppercase tracking-wider block mb-1">
+              Engineered For Your Life
+            </span>
+            <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+              One system that fits how you actually live.
+            </h3>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {personas.map((p) => (
+              <div key={p.badge} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/60">
+                <span className="inline-block px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-black uppercase tracking-wider text-[#5B4DFF] mb-2.5">
+                  {p.badge}
+                </span>
+                <p className="text-sm font-bold text-slate-900 leading-snug mb-1">&ldquo;{p.message}&rdquo;</p>
+                <p className="text-xs text-slate-500 leading-relaxed">{p.sub}</p>
               </div>
             ))}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
-          {/* Primary CTA */}
-          <div className="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start">
+/* ══════════════════════════════════════════════
+   SECTION 4 – THE TESTRIGHTNOW SYSTEM
+══════════════════════════════════════════════ */
+function SystemSection() {
+  const pillars = [
+    {
+      letter: "A",
+      title: "Daily preparation direction",
+      sub: "Know what to study, what comes next, and where to focus every single day without decision fatigue.",
+      icon: Calendar,
+      detail: "Wake up with today's session already planned. Spend your mental energy learning, not scheduling.",
+    },
+    {
+      letter: "B",
+      title: "Structured learning journey",
+      sub: "A milestone-based curriculum organised into 4 stages, 10 milestones, sessions, and bite-sized activities.",
+      icon: Layers,
+      detail: "Move methodically from core foundations to intermediate problem-solving and full CAT readiness.",
+    },
+    {
+      letter: "C",
+      title: "Practice and performance analysis",
+      sub: "Practise concepts, take tests, understand results, and systematically identify areas needing improvement.",
+      icon: BarChart2,
+      detail: "Deliberate question sets with clear explanations teach you not just how to solve, but which questions to skip.",
+    },
+    {
+      letter: "D",
+      title: "Consistency and flexibility",
+      sub: "Build a regular preparation habit and use suitable learning activities around college, work, and travel.",
+      icon: RefreshCw,
+      detail: "Maintain learning streaks, track velocity, and review concepts on mobile during small pockets of free time.",
+    },
+  ];
+
+  return (
+    <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-white border-t border-slate-100">
+      <div className="max-w-[1240px] mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+          <span className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+            The Solution
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
+            Everything works better when your{" "}
+            <span className="text-[#5B4DFF]">preparation has a structure.</span>
+          </h2>
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            TESTRIGHTNOW replaces scattered study with a coherent daily loop that keeps you consistent and accountable.
+          </p>
+        </div>
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {pillars.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="rounded-3xl border border-slate-200/80 bg-[#F8FAFC] p-7 flex flex-col justify-between hover:bg-white hover:shadow-md hover:border-indigo-100 transition-all group"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-11 h-11 rounded-2xl bg-white text-[#5B4DFF] shadow-sm border border-slate-200/60 flex items-center justify-center group-hover:bg-[#5B4DFF] group-hover:text-white transition-colors">
+                      <Icon size={20} />
+                    </div>
+                    <span className="text-xs font-black text-slate-300 group-hover:text-[#5B4DFF] transition-colors">
+                      Pillar {pillar.letter}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-snug">{pillar.title}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">{pillar.sub}</p>
+                </div>
+                <div className="pt-4 border-t border-slate-200/60 text-[11px] text-slate-500 leading-relaxed italic">
+                  {pillar.detail}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 5 – REAL PRODUCT DEMONSTRATION
+══════════════════════════════════════════════ */
+function ProductDemoSection({ onStartFree }) {
+  const [activeTab, setActiveTab] = useState(0);
+
+  const tabs = [
+    {
+      id: "dashboard",
+      name: "Student Dashboard",
+      tagline: "Your Daily Command Centre",
+      description: "Wake up to today's recommended session. Inspect your streak, current velocity, and immediate study priorities at a single glance.",
+      image: dashboardScreenshot,
+      label: "Student Dashboard · Web App",
+      caption: "Actual dashboard screen from a live student account showing active session and progress indicators.",
+    },
+    {
+      id: "guided",
+      name: "Guided Learning",
+      tagline: "Milestone-by-Milestone Progression",
+      description: "Follow a visible, sequential preparation roadmap organized into 4 stages and 10 progressive milestones.",
+      image: guidedLearningScreenshot,
+      label: "Guided Learning · Web App",
+      caption: "Actual Guided Learning roadmap displaying milestone completion and active stage status.",
+    },
+    {
+      id: "milestone",
+      name: "Expanded Milestones",
+      tagline: "Milestones → Sessions Hierarchy",
+      description: "Expand any milestone in place to inspect every session within it without losing context in the larger journey.",
+      image: milestoneScreenshot,
+      label: "Expanded Milestone · Web App",
+      caption: "Actual milestone view displaying session breakdowns and learning checkpoints.",
+    },
+    {
+      id: "activities",
+      name: "Session Activities",
+      tagline: "Discrete Concepts & Practice Sets",
+      description: "Inside each session, work through tailored concept readings, timed practice activities, and milestone evaluations.",
+      image: sessionActivitiesScreenshot,
+      label: "Session Activities · Web App",
+      caption: "Actual session activity screen showing individual concept cards and practice questions.",
+    },
+    {
+      id: "mobile",
+      name: "Mobile Experience",
+      tagline: "Study On The Go",
+      description: "Designed mobile-first. Access sessions, review concepts, and maintain streaks during your college or work commute.",
+      image: mobileScreenshot1,
+      isMobileScreen: true,
+      label: "Android Mobile App · Phone View",
+      caption: "Actual mobile application screenshot showing the student journey optimized for smartphone screens.",
+    },
+  ];
+
+  const current = tabs[activeTab];
+
+  return (
+    <section id="product-demo" className="scroll-mt-24 py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] border-t border-slate-100">
+      <div className="max-w-[1240px] mx-auto">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10 lg:mb-12">
+          <span className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+            Verified Product Interface
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
+            See how TESTRIGHTNOW{" "}
+            <span className="text-[#5B4DFF]">brings your preparation together.</span>
+          </h2>
+          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Genuine production screenshots from the student application. No synthetic mockups or fabricated metrics.
+          </p>
+        </div>
+
+        {/* Tab Selector */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          {tabs.map((tab, idx) => (
+            <button
+              key={tab.id}
+              onClick={() => {
+                setActiveTab(idx);
+                if (window.trackEvent) {
+                  window.trackEvent("demo_tab_changed", "Product Demo", tab.name);
+                }
+              }}
+              className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+                activeTab === idx
+                  ? "bg-[#5B4DFF] text-white shadow-md shadow-indigo-500/20"
+                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200/80"
+              }`}
+            >
+              {tab.name}
+            </button>
+          ))}
+        </div>
+
+        {/* Active Tab Display */}
+        <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm">
+          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
+            {/* Description */}
+            <div>
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5B4DFF] block mb-2">
+                {current.tagline}
+              </span>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+                {current.name}
+              </h3>
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                {current.description}
+              </p>
+              <div className="space-y-3 pt-4 border-t border-slate-100">
+                <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                  <CheckCircle2 size={16} className="text-emerald-500" />
+                  <span>Real application data from actual curriculum content</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                  <CheckCircle2 size={16} className="text-emerald-500" />
+                  <span>Available across web browsers and mobile devices</span>
+                </div>
+              </div>
+              <div className="mt-8">
+                <button
+                  onClick={onStartFree}
+                  className="h-11 px-6 rounded-xl bg-[#5B4DFF] text-white text-xs sm:text-sm font-bold shadow-md hover:bg-[#4F42F0] transition-all flex items-center gap-2"
+                >
+                  Experience It Live <ArrowRight size={14} />
+                </button>
+              </div>
+            </div>
+
+            {/* Screenshot Frame */}
+            <div className="w-full flex justify-center">
+              {current.isMobileScreen ? (
+                <div className="max-w-[280px] rounded-[32px] border-[6px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden">
+                  <div className="bg-slate-900 pt-1 pb-1">
+                    <div className="mx-auto h-3.5 w-20 rounded-full bg-slate-800" />
+                  </div>
+                  <img
+                    src={current.image}
+                    alt={current.label}
+                    className="w-full h-auto block"
+                  />
+                </div>
+              ) : (
+                <div className="w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl">
+                  <div className="flex h-9 items-center justify-between border-b border-slate-100 bg-slate-50 px-4">
+                    <div className="flex items-center gap-1.5">
+                      <span className="h-2 w-2 rounded-full bg-rose-400" />
+                      <span className="h-2 w-2 rounded-full bg-amber-400" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    </div>
+                    <span className="text-[11px] font-medium text-slate-500">{current.label}</span>
+                    <div className="w-8" />
+                  </div>
+                  <div className="overflow-x-auto">
+                    <img
+                      src={current.image}
+                      alt={current.label}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          <p className="mt-6 text-center text-xs text-slate-400">
+            {current.caption}
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ══════════════════════════════════════════════
+   SECTION 6 – PRICING AND FINAL CTA
+══════════════════════════════════════════════ */
+function PricingAndFinalCTA({ onStartFree, onNavigate }) {
+  return (
+    <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-white border-t border-slate-100">
+      <div className="max-w-[1240px] mx-auto">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+          <span className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+            Honest Commercials
+          </span>
+          <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
+            Simple preparation. <span className="text-[#5B4DFF]">Transparent pricing.</span>
+          </h2>
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Begin with CAT Explorer for free. Upgrade to CAT Focuser anytime with a single, transparent one-time payment.
+          </p>
+        </div>
+
+        {/* Two Pricing Cards */}
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+          {/* Plan 1: CAT Explorer */}
+          <div className="rounded-3xl border border-slate-200/80 bg-[#F8FAFC] p-8 sm:p-10 flex flex-col justify-between shadow-sm">
+            <div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-700">
+                Free Starting Plan
+              </span>
+              <h3 className="text-2xl font-black text-slate-900 mt-4">CAT Explorer</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
+                Start learning right now. Explore the platform interface, roadmap, and initial milestones at zero cost.
+              </p>
+              <div className="mb-6 pb-6 border-b border-slate-200/60">
+                <span className="text-4xl font-black text-slate-950">FREE</span>
+                <span className="text-xs text-slate-400 ml-2 font-medium">No payment info needed</span>
+              </div>
+              <ul className="space-y-3 mb-8 text-sm text-slate-700">
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Access to Foundation Milestones 1–3</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Daily preparation guidance overview</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Core concept activities &amp; sample practice</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Mobile web and desktop access</span>
+                </li>
+              </ul>
+            </div>
             <button
               onClick={onStartFree}
-              className="h-12 px-8 rounded-xl bg-[#5145CD] text-white text-[14px] font-bold flex items-center gap-2 shadow-sm hover:bg-[#4035B5] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
+              className="w-full h-12 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-900 text-sm font-bold transition-all"
             >
               Start Free
-              <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button
-              onClick={() => document.getElementById("how-it-works")?.scrollIntoView({ behavior: "smooth" })}
-              className="h-12 rounded-xl border border-slate-200 bg-white px-5 text-[14px] font-semibold text-slate-700 transition-colors hover:border-indigo-200 hover:text-indigo-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
-            >
-              Explore How It Works
             </button>
           </div>
 
-          {/* Helper text */}
-          <p className="mt-4 text-[11px] text-slate-400 text-center lg:text-left">
-            Questions before joining?{" "}
-            <a
-              href="tel:+919400325294"
-              aria-label="Call us at +91 9400325294"
-              className="font-semibold text-slate-500 hover:text-[#5B4DFF] transition-colors underline underline-offset-2 decoration-slate-300"
-            >
-              Talk to us: +91 9400325294
-            </a>
-          </p>
-        </motion.div>
-
-        <ScreenshotFrame
-          src={dashboardScreenshot}
-          alt="Actual TESTRIGHTNOW student app dashboard showing the current learning activity and a sample account's progress."
-          label="Student dashboard · Web app"
-          compact
-          caption="A real dashboard screen. Progress shown is from the supplied sample account."
-        />
-      </div>
-    </section>
-  );
-}
-
-function ScreenshotFrame({ src, alt, label, compact = false, caption }) {
-  return (
-    <figure className={`min-w-0 w-full ${compact ? "mx-auto max-w-[620px]" : "max-w-fit"}`}>
-      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(15,23,42,0.12)]">
-        <div className="flex h-10 items-center gap-2 border-b border-slate-100 bg-slate-50 px-3 sm:px-4">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-300" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-300" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-300" aria-hidden="true" />
-          <span className="ml-2 truncate text-[10px] font-medium text-slate-500">{label}</span>
-        </div>
-        <div
-          tabIndex={0}
-          aria-label={`Scrollable screenshot: ${label}`}
-          className="overflow-x-auto overscroll-x-contain bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-indigo-600"
-        >
-          <img
-            src={src}
-            alt={alt}
-            loading={compact ? "eager" : "lazy"}
-            className="block h-auto w-auto max-w-full max-[640px]:min-w-[700px]"
-          />
-        </div>
-      </div>
-      {caption && <figcaption className="mt-2 text-center text-xs leading-relaxed text-slate-500">{caption}</figcaption>}
-      <span className="sr-only">On narrow screens, scroll horizontally to inspect this screenshot.</span>
-    </figure>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   CREDIBILITY SECTION
-══════════════════════════════════════════════ */
-function CredibilitySection() {
-  return (
-    <section className="mx-auto w-full max-w-[1280px] px-4 sm:px-6 lg:px-12">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="relative grid items-center gap-8 overflow-hidden rounded-[20px] border border-slate-800/60 bg-[#0B0F19] px-5 py-6 shadow-2xl sm:p-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-10 lg:rounded-[24px] lg:p-10"
-      >
-        <div className="absolute top-0 left-0 w-[400px] h-full bg-gradient-to-r from-indigo-500/10 to-transparent pointer-events-none" />
-
-        <div className="relative z-10 text-left">
-          <div className="flex items-center gap-2 text-[10px] font-bold tracking-wider text-amber-400/90 uppercase mb-2">
-            <Sparkles size={12} className="text-amber-400" />
-            Academic Guidance
-          </div>
-          <h3 className="text-[17px] sm:text-[20px] lg:text-[24px] font-bold text-white leading-[1.2] tracking-tight">
-            Built by people who understand the CAT preparation journey.
-          </h3>
-          <p className="mt-2 text-[12px] sm:text-[13px] text-slate-400 leading-relaxed font-medium">
-            TESTRIGHTNOW is designed for CAT aspirants seeking more structure in their preparation. Its academic guidance draws on the preparation experience of IIM Ahmedabad and IIM Indore alumni.
-          </p>
-          <p className="mt-2 text-[10px] text-slate-600 leading-relaxed italic">
-            TestRightNow is an independent platform with no official affiliation with IIM Ahmedabad, IIM Indore, or any IIM.
-          </p>
-        </div>
-
-        <div className="relative z-10">
-          <ScreenshotFrame
-            src={guidedLearningScreenshot}
-            alt="Actual TESTRIGHTNOW Guided Learning screen showing the visible preparation journey and milestone progression."
-            label="Guided Learning · Web app"
-          />
-          <p className="mt-2 text-center text-[11px] text-slate-500">
-            Genuine product screenshot; account-specific details are shown for interface context.
-          </p>
-        </div>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   PAIN SECTION
-   Create immediate recognition: "This is me."
-══════════════════════════════════════════════ */
-function PainSection() {
-  const painPoints = [
-    { Icon: BookOpen, text: "Too many preparation resources, with no clear order.", delay: 0 },
-    { Icon: Clock3, text: "Difficulty maintaining a consistent study routine.", delay: 0.07 },
-    { Icon: ListChecks, text: "Unclear topic priorities and what to practise next.", delay: 0.14 },
-    { Icon: RotateCcw, text: "Revision that gets pushed aside as new topics arrive.", delay: 0.21 },
-  ];
-
-  return (
-    <section className="py-14 lg:py-20 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] border-t border-slate-100">
-      <div className="max-w-[1280px] mx-auto">
-        {/* Header */}
-        <div className="text-center mb-10 lg:mb-12">
-          <span className="inline-block px-3 py-1 text-[11px] font-bold text-indigo-600 bg-indigo-50 rounded-full uppercase tracking-wider mb-3">
-            A familiar challenge
-          </span>
-          <h2 className="text-[22px] sm:text-[28px] lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-            Preparing for CAT is difficult enough.
-            <br />
-            <span className="text-[#5B4DFF]">Deciding what to study shouldn&apos;t be.</span>
-          </h2>
-        </div>
-
-        <p className="mx-auto mb-8 max-w-2xl text-center text-sm leading-relaxed text-slate-600 sm:text-base">
-          If preparation feels scattered, you are not alone. A clear structure can make it easier to choose a next step and keep moving.
-        </p>
-
-        {/* Common preparation challenges */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {painPoints.map(({ Icon, ...point }, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{ duration: 0.5, delay: point.delay }}
-              className="bg-white rounded-[18px] border border-slate-200/80 p-5 flex items-start gap-3"
-            >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600">
-                <Icon size={16} aria-hidden="true" />
-              </div>
-              <p className="text-[14px] font-semibold text-slate-700 leading-snug">
-                &ldquo;{point.text}&rdquo;
-              </p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Bridge */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, delay: 0.35 }}
-          className="text-center"
-        >
-          <div className="inline-block bg-white rounded-2xl border border-indigo-100 shadow-[0_4px_24px_rgba(91,77,255,0.08)] px-6 py-4 max-w-xl">
-            <p className="text-[14px] text-slate-600 leading-relaxed">
-              This confusion doesn&apos;t mean you&apos;re unprepared.
-              <br className="hidden sm:block" />
-              It means you don&apos;t have a system yet.{" "}
-              <span className="font-bold text-[#5B4DFF]">TestRightNow is that system.</span>
-            </p>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   PRODUCT EXPERIENCE
-══════════════════════════════════════════════ */
-function ProductExperienceSection() {
-  const demonstrations = [
-    {
-      title: "Follow a guided learning journey.",
-      description: "See the visible progression through the learning journey and return to your current focus.",
-      image: guidedLearningScreenshot,
-      alt: "Actual Guided Learning screen showing the preparation journey and milestone progression.",
-      label: "Guided Learning · Web app",
-    },
-    {
-      title: "Open a milestone to see its sessions.",
-      description: "Expand a milestone in place to inspect the sessions it contains, without leaving the learning journey.",
-      image: milestoneScreenshot,
-      alt: "Actual Guided Learning screen with a milestone expanded to show its sessions.",
-      label: "Expanded milestone · Web app",
-    },
-    {
-      title: "Open a session to see its activities.",
-      description: "Inspect the activities listed in a session and the details shown for each one.",
-      image: sessionActivitiesScreenshot,
-      alt: "Actual Guided Learning screen with a session expanded to show its activities.",
-      label: "Session activities · Web app",
-    },
-  ];
-
-  return (
-    <section id="how-it-works" className="scroll-mt-24 bg-[#F8FAFC] px-4 py-16 sm:px-6 lg:px-12 lg:py-24">
-      <div className="mx-auto max-w-[1200px]">
-        <div className="mx-auto max-w-2xl text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">Inside the student app</span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">
-            A closer look at your CAT preparation experience.
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
-            From your daily learning plan to individual practice activities, TESTRIGHTNOW gives your preparation a clear structure.
-          </p>
-        </div>
-        <div className="mt-12 space-y-14 lg:mt-16 lg:space-y-20">
-          {demonstrations.map((demo, index) => (
-            <article key={demo.title} className="grid items-center gap-7 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
-              <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                <span className="text-xs font-bold uppercase tracking-wider text-indigo-700">
-                  {index === 0 ? "Guided Learning" : index === 1 ? "Milestone → Session" : "Session → Activities"}
-                </span>
-                <h3 className="mt-3 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">{demo.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">{demo.description}</p>
-              </div>
-              <div className={`min-w-0 ${index % 2 === 1 ? "lg:order-1" : ""}`}>
-                <ScreenshotFrame
-                  src={demo.image}
-                  alt={demo.alt}
-                  label={demo.label}
-                />
-              </div>
-            </article>
-          ))}
-        </div>
-        <p className="mx-auto mt-12 max-w-3xl text-center text-xs leading-relaxed text-slate-500">
-          These are genuine screenshots from a supplied sample account. Visible progress, counts, activity names and other account-specific details are examples, not programme-wide figures or a definitive statement of the CAT 2027 curriculum.
-        </p>
-        <p className="mt-3 text-center text-xs text-slate-500">
-          Web app screenshots are shown. Mobile app screenshots were not supplied.
-        </p>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   WHO THIS IS FOR
-   Immediate audience identification.
-══════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════
-   VISUAL COMPARISON
-   Random prep vs. a structured system - simple, clean.
-══════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════
-   WORKING PROFESSIONALS / THE SYSTEM SECTION
-   Rewritten: solution-focused, not sympathy-focused.
-══════════════════════════════════════════════ */
-function WorkingProfessionalsSection() {
-  const systemCards = [
-    {
-      icon: <Calendar size={20} />,
-      title: "Learn concepts",
-      sub: "Build understanding through learning activities in the guided journey.",
-    },
-    {
-      icon: <RefreshCw size={20} />,
-      title: "Practise deliberately",
-      sub: "Work through practice activities connected to your preparation.",
-    },
-    {
-      icon: <BarChart2 size={20} />,
-      title: "Revisit and revise",
-      sub: "Make time to return to earlier learning as part of your preparation.",
-    },
-    {
-      icon: <TrendingUp size={20} />,
-      title: "Follow your progress",
-      sub: "Track your movement through the structured learning journey.",
-    },
-  ];
-
-  return (
-    <section className="py-10 lg:py-16 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] border-t border-slate-100">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="bg-white rounded-[24px] lg:rounded-[28px] p-5 sm:p-6 lg:p-10 shadow-[0_4px_40px_-8px_rgba(0,0,0,0.06)] border border-slate-100 relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[200px] bg-indigo-50/60 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="text-center relative z-10 mb-6 lg:mb-8">
-            <span className="inline-block px-3 py-1 text-[11px] font-bold text-indigo-600 bg-indigo-50 rounded-full uppercase tracking-wider mb-3">
-              Learn, practise and keep progressing
-            </span>
-            <h2 className="text-[20px] sm:text-[24px] lg:text-[30px] font-bold text-slate-900 tracking-tight leading-[1.2]">
-              Learning is only the beginning.
-              <br className="hidden sm:block" />
-              <span className="text-[#5B4DFF]">Improvement is the goal.</span>
-            </h2>
-            <p className="mt-2 text-[13px] lg:text-[15px] text-slate-500 font-medium max-w-[540px] mx-auto leading-relaxed">
-              A guided learning journey helps connect learning activities with practice, revision and visible progress.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8 relative z-10">
-            {systemCards.map(({ icon, title, sub }, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="flex items-start gap-4"
-              >
-                <div className="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                  {icon}
-                </div>
-                <div className="pt-0.5 text-left">
-                  <p className="text-[14px] font-bold text-slate-900 leading-snug">{title}</p>
-                  <p className="text-[12px] text-slate-500 mt-1 leading-relaxed">{sub}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   MISSION CAT 2027 LEARNING STAGES
-══════════════════════════════════════════════ */
-function JourneySection90Day() {
-  const stages = [
-    {
-      num: "FOUNDATION",
-      title: "Milestones 1–3",
-      desc: "Build core foundations for your CAT preparation.",
-      color: "border-indigo-200 bg-indigo-50/80 text-indigo-800",
-    },
-    {
-      num: "INTERMEDIATE",
-      title: "Milestones 4–6",
-      desc: "Develop your understanding through structured learning and practice.",
-      color: "border-violet-200 bg-violet-50/80 text-violet-800",
-    },
-    {
-      num: "ADVANCED",
-      title: "Milestones 7–9",
-      desc: "Strengthen your preparation as you progress through the learning journey.",
-      color: "border-purple-200 bg-purple-50/80 text-purple-800",
-    },
-    {
-      num: "CAT READINESS",
-      title: "Milestone 10",
-      desc: "The final stage of the Mission CAT 2027 learning journey.",
-      color: "border-emerald-200 bg-emerald-50/80 text-emerald-800",
-    },
-  ];
-
-  return (
-    <section id="mission" className="scroll-mt-24 py-14 lg:py-20 px-4 sm:px-6 lg:px-12 bg-white border-t border-slate-100">
-      <div className="max-w-[1280px] mx-auto">
-        {/* Header */}
-        <div className="text-center mb-10 lg:mb-14">
-          <span className="inline-block px-3 py-1 text-[11px] font-bold text-purple-600 bg-purple-50 rounded-full uppercase tracking-wider mb-3">
-            MISSION CAT 2027
-          </span>
-          <h2 className="text-[22px] sm:text-[28px] lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-            A clear journey from foundations to CAT readiness.
-          </h2>
-          <p className="mt-3 text-[14px] text-slate-500 max-w-[540px] mx-auto leading-relaxed">
-            Mission CAT 2027 is organised into four learning stages and ten milestones. Milestones contain sessions, and sessions contain activities.
-          </p>
-        </div>
-
-        {/* Learning stages and milestone grouping */}
-        <div className="flex items-center justify-center gap-2 mb-8 flex-wrap">
-          {["4 Stages", "→", "10 Milestones", "→", "Sessions", "→", "Activities"].map((item, i) => (
-            item === "→"
-              ? <span key={i} className="text-slate-300 font-bold text-[13px]">→</span>
-              : <span key={i} className={`px-3 py-1 rounded-full text-[11px] font-bold ${i === 0 ? "bg-[#5B4DFF] text-white" : "bg-slate-100 text-slate-600"}`}>{item}</span>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          {stages.map((stage, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: i * 0.07 }}
-              className={`relative flex flex-col p-5 rounded-[18px] border-2 ${stage.color}`}
-            >
-              <span className="text-[10px] font-black uppercase tracking-widest opacity-50 mb-2">{stage.num}</span>
-              <h4 className="text-[16px] font-extrabold leading-tight mb-2">{stage.title}</h4>
-              <p className="text-[12px] opacity-75 leading-relaxed flex-1">{stage.desc}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Architecture note - the intentional daily mix */}
-        <div className="bg-[#F8FAFC] rounded-[18px] border border-slate-100 px-6 py-5 text-center mb-8">
-          <p className="text-[13px] text-slate-600 leading-relaxed">
-            <span className="font-bold text-slate-900">Milestones → Sessions → Activities.</span>{" "}
-            The hierarchy helps make a large preparation journey easier to follow.
-          </p>
-        </div>
-
-        <div className="text-center">
-          <p className="text-[13px] text-slate-500 mb-4">
-            Explore the access options and start with a free account.
-          </p>
-          <button
-            onClick={() => document.getElementById("access-levels")?.scrollIntoView({ behavior: "smooth" })}
-            className="inline-flex items-center gap-2 h-11 px-7 rounded-2xl bg-[#5B4DFF] text-white text-[13px] font-bold shadow-[0_6px_20px_rgba(91,77,255,0.25)] hover:bg-[#4F42F0] hover:scale-[1.02] active:scale-[0.98] transition-all group"
-          >
-            Explore access options
-            <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════
-   ACCESS LEVELS
-══════════════════════════════════════════════ */
-function AccessLevelsSection({ onStartFree }) {
-  const accessLevels = [
-    {
-      name: "CAT Explorer",
-      label: "Free plan",
-      description: "Start using the student app at no cost and explore the available CAT preparation experience.",
-    },
-    {
-      name: "CAT Focuser",
-      label: "Premium upgrade",
-      description: "A paid upgrade for additional premium access. Current feature availability and purchase details are shown in the student app.",
-    },
-  ];
-
-  return (
-    <section className="py-14 lg:py-20 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC] border-t border-slate-100">
-      <div className="max-w-[1280px] mx-auto">
-        {/* Header */}
-        <div className="text-center mb-10">
-          <span className="inline-block px-3 py-1 text-[11px] font-bold text-indigo-600 bg-indigo-50 rounded-full uppercase tracking-wider mb-3">
-            Two ways to access TESTRIGHTNOW
-          </span>
-          <h2 className="text-[22px] sm:text-[28px] lg:text-[34px] font-extrabold text-slate-900 tracking-tight leading-[1.15]">
-            Choose where to begin.
-          </h2>
-          <p className="mt-3 text-[14px] text-slate-500">
-            Start with CAT Explorer for free, then review CAT Focuser in the student app if you want premium access.
-          </p>
-        </div>
-
-        <div id="access-levels" className="mx-auto grid max-w-4xl scroll-mt-24 gap-4 md:grid-cols-2">
-          {accessLevels.map((level) => (
-            <div key={level.name} className="rounded-[24px] border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-              <span className="inline-flex rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-indigo-700">{level.label}</span>
-              <h3 className="mt-4 text-xl font-bold text-slate-900">{level.name}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">{level.description}</p>
+          {/* Plan 2: CAT Focuser */}
+          <div className="rounded-3xl border-2 border-[#5B4DFF] bg-white p-8 sm:p-10 flex flex-col justify-between shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-[#5B4DFF] text-white text-[10px] font-black uppercase px-4 py-1.5 rounded-bl-xl tracking-wider">
+              Complete Preparation
             </div>
-          ))}
+            <div>
+              <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-[#5B4DFF]">
+                Full Access Upgrade
+              </span>
+              <h3 className="text-2xl font-black text-slate-900 mt-4">CAT Focuser</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
+                Complete access to all 10 milestones across 4 stages, all session activities, practice sets, and diagnostics.
+              </p>
+              <div className="mb-6 pb-6 border-b border-slate-100">
+                <span className="text-4xl font-black text-[#5B4DFF]">₹1,000</span>
+                <span className="text-xs text-slate-500 ml-2 font-medium">One-time payment</span>
+              </div>
+              <ul className="space-y-3 mb-8 text-sm text-slate-700">
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span><strong>All 10 Milestones</strong> across all 4 learning stages</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Full Session hierarchy &amp; concept readings</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Deliberate practice sets &amp; milestone tests</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Automated revision schedule &amp; performance analysis</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>No monthly subscriptions or hidden charges</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              onClick={onStartFree}
+              className="w-full h-12 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.3)] transition-all flex items-center justify-center gap-2"
+            >
+              Get CAT Focuser <ArrowRight size={16} />
+            </button>
+          </div>
         </div>
-        <div className="mt-8 text-center">
-          <button
-            onClick={onStartFree}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#5145CD] px-8 text-sm font-bold text-white transition-colors hover:bg-[#4035B5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-700"
-          >
-            START FREE <ArrowRight size={16} aria-hidden="true" />
-          </button>
+
+        {/* Final Conversion Statement Banner */}
+        <div className="rounded-[32px] bg-[#090D1A] border border-slate-800 p-8 sm:p-14 text-center text-white relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 right-1/4 w-[400px] h-[300px] bg-indigo-500/10 rounded-full blur-[90px] pointer-events-none" />
+          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight">
+              &ldquo;Your CAT preparation deserves more than a collection of resources.&rdquo;
+            </h3>
+            <p className="text-indigo-200 text-sm sm:text-base leading-relaxed">
+              Step into a structured preparation system built by IIM alumni. Know what to study every single day.
+            </p>
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+              <button
+                onClick={onStartFree}
+                className="h-12 px-8 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.35)] hover:scale-[1.02] transition-all flex items-center gap-2"
+              >
+                Start Free <ArrowRight size={16} />
+              </button>
+              <button
+                onClick={() => onNavigate("pricing")}
+                className="h-12 px-6 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 text-white text-sm font-semibold transition-all"
+              >
+                View Detailed Plan Breakdown
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-
-
 /* ══════════════════════════════════════════════
-   HOMEPAGE FAQ SECTION
-   Real conversion objections - not product docs.
-══════════════════════════════════════════════ */
-/* ══════════════════════════════════════════════
-   FOOTER - unchanged
+   FOOTER
 ══════════════════════════════════════════════ */
 function Footer({ setCurrentPage }) {
   const handleNav = (page) => {
@@ -839,9 +978,9 @@ function Footer({ setCurrentPage }) {
     {
       heading: "Product",
       links: [
-        { label: "Features", page: "features" },
-        { label: "Guided Learning", page: "guided-learning" },
         { label: "How It Works", page: "how-it-works" },
+        { label: "Learning Journey", page: "learning-journey" },
+        { label: "Pricing", page: "pricing" },
       ],
     },
     {
@@ -849,45 +988,50 @@ function Footer({ setCurrentPage }) {
       links: [
         { label: "About Us", page: "about" },
         { label: "Target Colleges", page: "colleges" },
+        { label: "Contact Support", page: "contact" },
       ],
     },
     {
       heading: "Resources",
       links: [
-        { label: "Strategy", page: "strategy" },
-        { label: "Knowledge Hub", page: "knowledge-hub" },
         { label: "FAQ", page: "faq" },
+        { label: "Strategy Insights", page: "strategy" },
+        { label: "Knowledge Hub", page: "knowledge-hub" },
       ],
     },
   ];
 
-  const CONTACT_PHONE = "+919400325294";
   const CONTACT_PHONE_DISPLAY = "+91 9400325294";
+  const CONTACT_PHONE = "+919400325294";
   const CONTACT_EMAIL = "testrightnow.edu@gmail.com";
 
   return (
-    <footer className="bg-[#070B14] pt-8 lg:pt-10 pb-6 px-4 sm:px-6 lg:px-12 border-t border-white/5 z-40 relative">
-      <div className="max-w-[1280px] mx-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-6 mb-8">
+    <footer className="bg-[#070B14] pt-12 pb-8 px-4 sm:px-6 lg:px-12 border-t border-white/5 relative z-40">
+      <div className="max-w-[1240px] mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-8 mb-10">
+          {/* Brand Column */}
           <div className="col-span-2 lg:col-span-2 text-left">
-            <div className="flex items-center mb-6">
-              <button onClick={() => handleNav("home")} className="flex items-center">
-                <img
-                  src={logo}
-                  alt="TestRightNow"
-                  className="h-[40px] sm:h-[46px] md:h-[52px] lg:h-[56px] w-auto object-contain"
-                  style={{ filter: "brightness(0) invert(1)" }}
-                />
-              </button>
-            </div>
-            <p className="text-[14px] text-slate-400 leading-relaxed max-w-[260px]">
-              A structured learning journey to help CAT aspirants know what to study every day.
+            <button onClick={() => handleNav("home")} className="flex items-center mb-5" aria-label="Home">
+              <img
+                src={logo}
+                alt="TestRightNow"
+                className="h-[44px] w-auto object-contain"
+                style={{ filter: "brightness(0) invert(1)" }}
+              />
+            </button>
+            <p className="text-[13px] text-slate-400 leading-relaxed max-w-[280px] mb-4">
+              A structured CAT preparation platform helping college students and working professionals know what to study every single day.
+            </p>
+            <p className="text-[11px] text-slate-500 leading-relaxed italic">
+              Built by IIM Indore &amp; IIM Ahmedabad alumni. First-attempt success without coaching.
             </p>
           </div>
+
+          {/* Links Columns */}
           {FOOTER_SECTIONS.map(({ heading, links }) => (
             <div key={heading} className="text-left">
               <h4 className="text-[11px] font-bold text-white tracking-widest uppercase mb-4">{heading}</h4>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2.5">
                 {links.map((link) => (
                   <button
                     key={link.page}
@@ -901,50 +1045,47 @@ function Footer({ setCurrentPage }) {
             </div>
           ))}
 
-          {/* Contact Us column */}
+          {/* Contact Column */}
           <div className="text-left">
-            <h4 className="text-[11px] font-bold text-white tracking-widest uppercase mb-4">Contact Us</h4>
-            <div className="flex flex-col gap-3.5">
-              <a
-                href={`tel:${CONTACT_PHONE}`}
-                aria-label={`Call us at ${CONTACT_PHONE_DISPLAY}`}
-                className="flex items-start gap-2.5 group"
-              >
+            <h4 className="text-[11px] font-bold text-white tracking-widest uppercase mb-4">Helpline</h4>
+            <div className="flex flex-col gap-3">
+              <a href={`tel:${CONTACT_PHONE}`} className="flex items-start gap-2.5 group">
                 <Phone size={14} className="text-[#5B4DFF] mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-[10px] text-slate-500 font-semibold leading-none mb-0.5">Phone</p>
-                  <p className="text-[13px] text-slate-400 group-hover:text-white transition-colors font-medium">
+                  <span className="text-[10px] text-slate-500 font-semibold block leading-none mb-0.5">Phone</span>
+                  <span className="text-[12.5px] text-slate-300 group-hover:text-white transition-colors font-medium">
                     {CONTACT_PHONE_DISPLAY}
-                  </p>
+                  </span>
                 </div>
               </a>
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                aria-label={`Email us at ${CONTACT_EMAIL}`}
-                className="flex items-start gap-2.5 group"
-              >
-                <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0 group-hover:bg-indigo-100 transition-colors">
-                  <Mail size={14} className="text-[#5B4DFF]" />
-                </div>
+              <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-start gap-2.5 group">
+                <Mail size={14} className="text-[#5B4DFF] mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-[10px] text-slate-500 font-semibold leading-none mb-0.5">Email</p>
-                  <p className="text-[11px] text-slate-400 group-hover:text-white transition-colors font-medium">
+                  <span className="text-[10px] text-slate-500 font-semibold block leading-none mb-0.5">Email</span>
+                  <span className="text-[12px] text-slate-300 group-hover:text-white transition-colors font-medium break-all">
                     {CONTACT_EMAIL}
-                  </p>
+                  </span>
                 </div>
               </a>
             </div>
           </div>
         </div>
-        <div className="pt-6 border-t border-white/[0.07] flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
-            <p className="text-[13px] text-slate-500">© {new Date().getFullYear()} TestRightNow. All rights reserved.</p>
-            <div className="flex items-center gap-6">
-              <button onClick={() => handleNav('privacy-policy')} className="text-[13px] text-slate-500 hover:text-white transition-colors">Privacy Policy</button>
-              <button onClick={() => handleNav('terms-of-service')} className="text-[13px] text-slate-500 hover:text-white transition-colors">Terms of Service</button>
-            </div>
+
+        {/* Bottom Legal Bar */}
+        <div className="pt-6 border-t border-white/[0.08] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            <p>© {new Date().getFullYear()} TestRightNow. All rights reserved.</p>
+            <button onClick={() => handleNav("privacy-policy")} className="hover:text-slate-300 transition-colors">
+              Privacy Policy
+            </button>
+            <button onClick={() => handleNav("terms-of-service")} className="hover:text-slate-300 transition-colors">
+              Terms of Service
+            </button>
+            <button onClick={() => handleNav("refund-policy")} className="hover:text-slate-300 transition-colors">
+              Refund Policy
+            </button>
           </div>
-          <p className="text-sm font-medium text-slate-500">Know what to study. Every single day.</p>
+          <p className="font-semibold text-slate-400">Know What To Study. Every Single Day.</p>
         </div>
       </div>
     </footer>

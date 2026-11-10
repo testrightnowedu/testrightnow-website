@@ -483,7 +483,7 @@ export function HowItWorksPage() {
     {
       step: "04",
       title: "CAT Readiness",
-      desc: "Milestone 10 is the final stage in the Mission CAT 2027 structure.",
+      desc: "Milestone 10 is the final stage in the structured Mission CAT curriculum.",
       tag: "Milestone 10",
     },
   ];
@@ -498,7 +498,7 @@ export function HowItWorksPage() {
           Four learning stages. <span className="bg-gradient-to-r from-[#5B4DFF] to-[#9B8FFF] bg-clip-text text-transparent">Ten milestones.</span>
         </motion.h1>
         <motion.p variants={fadeUp} className="text-slate-500 text-base max-w-2xl mx-auto leading-relaxed">
-          Mission CAT 2027 is organised into four stages. Each milestone contains sessions, and each session contains activities.
+          The CAT Learning Journey is organised into four stages. Each milestone contains sessions, and each session contains activities.
         </motion.p>
       </div>
 
@@ -534,7 +534,7 @@ export function HowItWorksPage() {
         <div className="mt-12 bg-[#0B0F19] rounded-3xl p-8 border border-slate-800">
           <h4 className="text-lg font-bold text-white mb-2">A Clear Next Step</h4>
           <p className="text-slate-400 text-sm leading-relaxed">
-            Mission CAT 2027 is organised to help make it easier to decide what to study next, with sessions and activities arranged within a broader learning journey.
+            The curriculum is organized to help make it easier to decide what to study next, with sessions and activities arranged inside a clear, milestone-driven learning roadmap.
           </p>
         </div>
       </div>
@@ -2054,7 +2054,7 @@ export function FAQPage() {
     },
     {
       q: "I'm a complete beginner. Can I still start?",
-      a: "Mission CAT 2027 is organised into four learning stages and ten milestones, beginning with foundation milestones.",
+      a: "The CAT Learning Journey is organised into four structured stages and ten milestones, starting from fundamental arithmetic and reading basics so anyone can build confidence step by step.",
     },
     {
       q: "I work full-time. Will I get enough time?",
@@ -2129,98 +2129,481 @@ export function FAQPage() {
 }
 
 // --- PAGE: /about ---
-export function AboutPage() {
+export function AboutPage({ onStartFree }) {
   return (
     <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
       <div className="max-w-5xl mx-auto px-6 py-12 text-center">
-        <motion.span variants={fadeUp} className="px-3 py-1 text-xs font-semibold text-purple-600 bg-purple-50 rounded-full uppercase tracking-wider">
-          Our Philosophy
+        <motion.span variants={fadeUp} className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+          Founders &amp; Mission
         </motion.span>
-        <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.08] mt-4 mb-6">
-          Why We Built <span className="bg-gradient-to-r from-[#5B4DFF] to-[#9B8FFF] bg-clip-text text-transparent">TESTRIGHTNOW</span>
+        <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08] mt-4 mb-5">
+          Built by people who have <span className="bg-gradient-to-r from-[#5B4DFF] to-[#8075FF] bg-clip-text text-transparent">been there.</span>
         </motion.h1>
-        <motion.p variants={fadeUp} className="text-slate-500 text-base max-w-2xl mx-auto leading-relaxed">
-          A learning-first approach built on absolute transparency and how your brain actually retains information.
+        <motion.p variants={fadeUp} className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          IIM Indore and IIM Ahmedabad alumni. First-attempt CAT success. No paid coaching.
         </motion.p>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 pb-20 space-y-12">
-        {/* Factual origin */}
-        <motion.div variants={fadeUp} className="bg-white p-8 rounded-3xl border border-slate-200/60 shadow-sm space-y-4">
-          <h3 className="text-xl sm:text-2xl font-black text-slate-950">Why We Built TESTRIGHTNOW</h3>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Today's CAT preparation ecosystem is filled with endless resources, videos, and books. But for self-preparing students, having too much material creates a bigger problem: <strong>"I don't know what I should study today."</strong>
+      <div className="max-w-4xl mx-auto px-6 pb-20 space-y-10">
+        {/* Editorial Story */}
+        <motion.div variants={fadeUp} className="bg-white p-8 sm:p-12 rounded-[28px] border border-slate-200/80 shadow-sm space-y-6">
+          <div className="flex items-center gap-3">
+            <span className="h-3 w-3 rounded-full bg-[#5B4DFF]" />
+            <span className="text-xs font-bold uppercase tracking-widest text-[#5B4DFF]">Our Story</span>
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug">
+            &ldquo;You have the resources. Now get the right system.&rdquo;
+          </h2>
+          <p className="text-slate-600 text-base leading-relaxed">
+            We understand the challenges of preparing for CAT independently. We&apos;ve experienced the importance of finding the right resources, maintaining consistency and knowing what to study next.
           </p>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            The preparation strategy behind TESTRIGHTNOW is informed by the experiences and academic guidance of IIM Ahmedabad and IIM Indore alumni who successfully cracked CAT through disciplined self-preparation. We built this platform so you never have to decide what to study. We prepare your daily mission. You simply follow the journey.
+          <p className="text-slate-600 text-base leading-relaxed">
+            We built TESTRIGHTNOW to bring structure, academic quality and direction to aspirants who want to prepare seriously without depending on expensive coaching. Both of us prepared on our own schedules, alongside college and everyday commitments, and cracked CAT on our very first attempt.
           </p>
+          <div className="border-l-4 border-[#5B4DFF] pl-5 py-2 my-6 bg-slate-50/80 rounded-r-2xl">
+            <p className="text-slate-800 font-semibold text-base sm:text-lg italic leading-relaxed">
+              &ldquo;Serious CAT preparation should be accessible to everyone with the ambition to pursue it.&rdquo;
+            </p>
+          </div>
         </motion.div>
 
-        {/* Philosophy grid */}
+        {/* Credibility Pillars */}
         <motion.div variants={fadeUp} className="grid sm:grid-cols-2 gap-6">
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
-            <h4 className="text-base font-bold text-slate-950 mb-2">Our Promise</h4>
-            <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-              We eliminate your strategy burnout. You focus 100% of your energy on learning, and we will handle the planning, sequencing, and revision scheduling for you.
+          <div className="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-purple-50 text-[#5B4DFF] font-black text-sm flex items-center justify-center mb-4">
+              IIM
+            </div>
+            <h3 className="text-base font-bold text-slate-950 mb-2">IIM Indore &amp; IIM Ahmedabad Alumni</h3>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              Our curriculum design and sequence reflect the disciplined, high-velocity preparation methodologies practiced by graduates of India&apos;s premier management institutes.
             </p>
           </div>
-          <div className="bg-white p-6 rounded-2xl border border-slate-200/60 shadow-sm">
-            <h4 className="text-base font-bold text-slate-950 mb-2">Our Belief</h4>
-            <p className="text-slate-500 text-xs sm:text-sm leading-relaxed">
-              CAT success isn't about collecting the most resources. It's about taking the exact right step forward, every single day, with complete strategic clarity.
+          <div className="bg-white p-7 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 font-black text-sm flex items-center justify-center mb-4">
+              1st
+            </div>
+            <h3 className="text-base font-bold text-slate-950 mb-2">First-Attempt Success Without Coaching</h3>
+            <p className="text-slate-600 text-sm leading-relaxed">
+              We did not attend full-time coaching centres. We proved that disciplined self-study, when powered by the right daily roadmap and deliberate practice, can earn an IIM seat.
             </p>
           </div>
         </motion.div>
 
-        {/* Contact Card */}
+        {/* Independent Platform Disclaimer */}
+        <motion.div variants={fadeUp} className="bg-slate-50 rounded-2xl border border-slate-200/70 p-5 text-center">
+          <p className="text-xs text-slate-500 leading-relaxed">
+            <strong>Institutional Notice:</strong> TESTRIGHTNOW is an independent CAT preparation platform. Mention of Indian Institute of Management Indore and Indian Institute of Management Ahmedabad refers solely to the academic background of our founders. TESTRIGHTNOW is not officially affiliated with, endorsed by, or sponsored by any IIM or the CAT Convening Committee.
+          </p>
+        </motion.div>
+
+        {/* Contact Support Card */}
         <motion.div
           variants={fadeUp}
-          className="bg-gradient-to-br from-white to-slate-50 p-8 rounded-3xl border border-slate-200/60 shadow-sm text-center"
+          className="bg-white p-8 sm:p-10 rounded-[28px] border border-slate-200/80 shadow-sm text-center"
         >
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-50 mb-4">
-            <Phone size={22} className="text-[#5B4DFF]" />
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-indigo-50 text-[#5B4DFF] mb-4">
+            <Phone size={22} />
           </div>
-          <h3 className="text-xl font-black text-slate-900 mb-2">Need Help?</h3>
-          <p className="text-slate-500 text-sm leading-relaxed max-w-md mx-auto mb-6">
-            Have questions about TESTRIGHTNOW, admissions, pricing, or guided learning?
+          <h3 className="text-xl font-extrabold text-slate-900 mb-2">Speak Directly With Us</h3>
+          <p className="text-slate-600 text-sm leading-relaxed max-w-md mx-auto mb-6">
+            Have questions about preparation strategy, curriculum coverage, or technical access? We respond promptly.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
             <a
               href="tel:+919400325294"
-              aria-label="Call us at +91 9400325294"
-              className="flex items-center gap-2.5 group px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:border-[#5B4DFF]/40 hover:shadow-md transition-all duration-200 w-full sm:w-auto"
+              className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors w-full sm:w-auto"
             >
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0 group-hover:bg-indigo-100 transition-colors">
-                <Phone size={15} className="text-[#5B4DFF]" />
-              </div>
+              <Phone size={16} className="text-[#5B4DFF]" />
               <div className="text-left">
-                <p className="text-[10px] text-slate-400 font-semibold leading-none mb-0.5">Phone</p>
-                <p className="text-[13px] font-bold text-slate-800 group-hover:text-[#5B4DFF] transition-colors">+91 9400325294</p>
+                <span className="text-[10px] text-slate-400 font-semibold block">Phone</span>
+                <span className="text-sm font-bold text-slate-900">+91 9400325294</span>
               </div>
             </a>
             <a
               href="mailto:testrightnow.edu@gmail.com"
-              aria-label="Email us at testrightnow.edu@gmail.com"
-              className="flex items-center gap-2.5 group px-5 py-3 rounded-2xl bg-white border border-slate-200 hover:border-[#5B4DFF]/40 hover:shadow-md transition-all duration-200 w-full sm:w-auto"
+              className="flex items-center gap-3 px-5 py-3 rounded-2xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors w-full sm:w-auto"
             >
-              <div className="w-8 h-8 rounded-xl bg-indigo-50 flex items-center justify-center shrink-0 group-hover:bg-indigo-100 transition-colors">
-                <Mail size={15} className="text-[#5B4DFF]" />
-              </div>
+              <Mail size={16} className="text-[#5B4DFF]" />
               <div className="text-left">
-                <p className="text-[10px] text-slate-400 font-semibold leading-none mb-0.5">Email</p>
-                <p className="text-[13px] font-bold text-slate-800 group-hover:text-[#5B4DFF] transition-colors">testrightnow.edu@gmail.com</p>
+                <span className="text-[10px] text-slate-400 font-semibold block">Email</span>
+                <span className="text-sm font-bold text-slate-900">testrightnow.edu@gmail.com</span>
               </div>
             </a>
           </div>
-          <a
-            href="mailto:testrightnow.edu@gmail.com"
-            aria-label="Open email client to contact us"
-            className="inline-flex items-center gap-2 h-11 px-7 rounded-2xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-[13px] font-bold shadow-[0_6px_20px_rgba(91,77,255,0.25)] hover:shadow-[0_8px_24px_rgba(91,77,255,0.35)] hover:-translate-y-[1px] active:translate-y-0 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2"
-          >
-            <Mail size={14} />
-            Contact Us
-          </a>
+          {onStartFree && (
+            <div className="pt-4 border-t border-slate-100">
+              <button
+                onClick={onStartFree}
+                className="h-11 px-7 rounded-xl bg-[#5B4DFF] text-white text-xs sm:text-sm font-bold shadow-md hover:bg-[#4F42F0] transition-all inline-flex items-center gap-2"
+              >
+                Start Your Preparation Free <ArrowRight size={14} />
+              </button>
+            </div>
+          )}
         </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+// --- PAGE: /pricing ---
+export function PricingPage({ onStartFree }) {
+  const comparisonRows = [
+    { feature: "Access to Initial Foundation Milestones", free: true, focuser: true },
+    { feature: "Daily Preparation Roadmap & Mission View", free: true, focuser: true },
+    { feature: "Mobile Web & Desktop Web Access", free: true, focuser: true },
+    { feature: "Full 10 Milestones (All 4 Stages)", free: false, focuser: true },
+    { feature: "Complete Session Hierarchy & Deep Concept Activities", free: false, focuser: true },
+    { feature: "Deliberate Practice Sets with Instant Solutions", free: false, focuser: true },
+    { feature: "Milestone Testing & Performance Diagnostics", free: false, focuser: true },
+    { feature: "Automated Revision Scheduling & Streak Tracking", free: false, focuser: true },
+    { feature: "Weak-Area Identification & Topic Insights", free: false, focuser: true },
+    { feature: "Priority Email & WhatsApp Technical Support", free: false, focuser: true },
+  ];
+
+  return (
+    <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
+      <div className="max-w-5xl mx-auto px-6 py-12 text-center">
+        <motion.span variants={fadeUp} className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+          Transparent Pricing
+        </motion.span>
+        <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08] mt-4 mb-4">
+          Simple preparation. <span className="bg-gradient-to-r from-[#5B4DFF] to-[#8075FF] bg-clip-text text-transparent">Transparent pricing.</span>
+        </motion.h1>
+        <motion.p variants={fadeUp} className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          No fake discounts. No artificial strikethroughs. Honest, accessible CAT preparation designed to give every serious aspirant a fair advantage.
+        </motion.p>
+      </div>
+
+      <div className="max-w-5xl mx-auto px-6 pb-20 space-y-12">
+        {/* Pricing Cards */}
+        <div className="grid md:grid-cols-2 gap-8">
+          {/* Free Plan */}
+          <motion.div variants={fadeUp} className="bg-white rounded-[28px] border border-slate-200/80 p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Free Tier</span>
+              </div>
+              <h3 className="text-2xl font-black text-slate-900">CAT Explorer</h3>
+              <p className="text-slate-600 text-sm mt-2 mb-6">
+                Explore the learning interface, inspect the daily structure, and try foundation learning activities at zero cost.
+              </p>
+              <div className="mb-6 pb-6 border-b border-slate-100">
+                <span className="text-4xl font-black text-slate-950">₹0</span>
+                <span className="text-slate-400 text-sm ml-2 font-medium">Free forever</span>
+              </div>
+              <ul className="space-y-3 mb-8 text-sm text-slate-600">
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Access to Foundation Milestones 1–3</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Daily mission and learning direction overview</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>Cross-platform access on mobile and desktop</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-emerald-500 shrink-0" />
+                  <span>No credit card required to start</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              onClick={onStartFree}
+              className="w-full h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-all"
+            >
+              Start Free
+            </button>
+          </motion.div>
+
+          {/* Premium Plan */}
+          <motion.div variants={fadeUp} className="bg-white rounded-[28px] border-2 border-[#5B4DFF] p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-[#5B4DFF] text-white text-[10px] font-black uppercase px-4 py-1.5 rounded-bl-xl tracking-wider">
+              Complete Access
+            </div>
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-[#5B4DFF]">Complete Access</span>
+              </div>
+              <h3 className="text-2xl font-black text-slate-900">CAT Focuser</h3>
+              <p className="text-slate-600 text-sm mt-2 mb-6">
+                Unlock the entire structured preparation curriculum: all 10 milestones, deliberate practice sets, milestone tests, and automated revision.
+              </p>
+              <div className="mb-6 pb-6 border-b border-slate-100">
+                <span className="text-4xl font-black text-[#5B4DFF]">₹1,000</span>
+                <span className="text-slate-500 text-sm ml-2 font-medium">One-time payment</span>
+              </div>
+              <ul className="space-y-3 mb-8 text-sm text-slate-700">
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span><strong>All 10 Milestones</strong> across 4 complete stages</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Full Session hierarchy with all concept activities</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Deliberate practice sets &amp; milestone test evaluations</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Automated revision scheduler &amp; progress diagnostics</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <Check size={16} className="text-[#5B4DFF] shrink-0" />
+                  <span>Single payment with access for the entire preparation cycle</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              onClick={onStartFree}
+              className="w-full h-12 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_16px_rgba(91,77,255,0.25)] transition-all flex items-center justify-center gap-2"
+            >
+              Get CAT Focuser <ArrowRight size={16} />
+            </button>
+          </motion.div>
+        </div>
+
+        {/* Feature Comparison Table */}
+        <motion.div variants={fadeUp} className="bg-white rounded-[28px] border border-slate-200/80 p-6 sm:p-8 shadow-sm">
+          <h3 className="text-xl font-bold text-slate-900 mb-6">Detailed Feature Comparison</h3>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-100 text-slate-400 text-xs uppercase tracking-wider">
+                  <th className="py-3 pr-4 font-semibold">Curriculum &amp; Platform Capabilities</th>
+                  <th className="py-3 px-4 font-semibold text-center">CAT Explorer</th>
+                  <th className="py-3 pl-4 font-semibold text-center text-[#5B4DFF]">CAT Focuser</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {comparisonRows.map((row, i) => (
+                  <tr key={i} className="hover:bg-slate-50/50">
+                    <td className="py-3.5 pr-4 text-slate-700 font-medium">{row.feature}</td>
+                    <td className="py-3.5 px-4 text-center">
+                      {row.free ? (
+                        <Check size={18} className="text-emerald-500 mx-auto" />
+                      ) : (
+                        <span className="text-slate-300 font-bold">—</span>
+                      )}
+                    </td>
+                    <td className="py-3.5 pl-4 text-center">
+                      {row.focuser ? (
+                        <Check size={18} className="text-[#5B4DFF] mx-auto" />
+                      ) : (
+                        <span className="text-slate-300 font-bold">—</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </motion.div>
+
+        {/* Commercial Clarifications */}
+        <motion.div variants={fadeUp} className="bg-indigo-50/60 rounded-2xl border border-indigo-100 p-6 text-center text-sm text-slate-700 leading-relaxed">
+          <p className="font-semibold text-slate-900 mb-1">Our Commitment to Clean Commercials</p>
+          <p>
+            The ₹1,000 price is uniform across our website, Student App, and payment channels. There are no surprise debits or recurring subscriptions. Review our transparent{" "}
+            <a href="/refund-policy" className="text-[#5B4DFF] font-semibold underline underline-offset-2">
+              Refund &amp; Cancellation Policy
+            </a>{" "}
+            for full details.
+          </p>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+// --- PAGE: /contact ---
+export function ContactPage() {
+  return (
+    <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
+      <div className="max-w-5xl mx-auto px-6 py-12 text-center">
+        <motion.span variants={fadeUp} className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+          Direct Support
+        </motion.span>
+        <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08] mt-4 mb-4">
+          We&apos;re here to <span className="bg-gradient-to-r from-[#5B4DFF] to-[#8075FF] bg-clip-text text-transparent">help you prepare.</span>
+        </motion.h1>
+        <motion.p variants={fadeUp} className="text-slate-600 text-base max-w-xl mx-auto leading-relaxed">
+          Reach our team directly for queries on admissions, curriculum pacing, payment support, or account setup.
+        </motion.p>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 pb-20 space-y-8">
+        <div className="grid sm:grid-cols-2 gap-6">
+          <motion.div variants={fadeUp} className="bg-white p-8 rounded-[24px] border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-indigo-50 text-[#5B4DFF] flex items-center justify-center mb-5">
+                <Phone size={22} />
+              </div>
+              <h3 className="text-lg font-bold text-slate-950 mb-1">Telephone &amp; WhatsApp</h3>
+              <p className="text-slate-500 text-xs sm:text-sm leading-relaxed mb-6">
+                Available Monday to Saturday, 9:00 AM – 8:00 PM IST for quick guidance and technical help.
+              </p>
+            </div>
+            <a
+              href="tel:+919400325294"
+              className="inline-flex items-center gap-2 text-base font-bold text-[#5B4DFF] hover:underline"
+            >
+              +91 9400325294 <ArrowRight size={16} />
+            </a>
+          </motion.div>
+
+          <motion.div variants={fadeUp} className="bg-white p-8 rounded-[24px] border border-slate-200/80 shadow-sm flex flex-col justify-between">
+            <div>
+              <div className="w-12 h-12 rounded-2xl bg-purple-50 text-[#5B4DFF] flex items-center justify-center mb-5">
+                <Mail size={22} />
+              </div>
+              <h3 className="text-lg font-bold text-slate-950 mb-1">Email Support</h3>
+              <p className="text-slate-500 text-xs sm:text-sm leading-relaxed mb-6">
+                Send us your detailed queries, feedback, or payment receipts. We usually reply within a few hours.
+              </p>
+            </div>
+            <a
+              href="mailto:testrightnow.edu@gmail.com"
+              className="inline-flex items-center gap-2 text-base font-bold text-[#5B4DFF] hover:underline break-all"
+            >
+              testrightnow.edu@gmail.com <ArrowRight size={16} />
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div variants={fadeUp} className="bg-white p-8 rounded-[24px] border border-slate-200/80 shadow-sm">
+          <h3 className="text-base font-bold text-slate-950 mb-4">Frequently Contacted For</h3>
+          <div className="grid sm:grid-cols-3 gap-4 text-left">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 className="text-xs font-bold text-slate-900 mb-1">Preparation Pacing</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">Balancing daily milestones alongside full-time work or college exams.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 className="text-xs font-bold text-slate-900 mb-1">CAT Focuser Activation</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">Instant assistance with Razorpay payment processing or account unlocks.</p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-100">
+              <h4 className="text-xs font-bold text-slate-900 mb-1">Mobile Web Access</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">Adding TESTRIGHTNOW to your smartphone home screen for daily travel prep.</p>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+// --- PAGE: /learning-journey ---
+export function LearningJourneyPage({ onStartFree }) {
+  const stages = [
+    {
+      num: "STAGE 1",
+      name: "Foundation",
+      milestones: "Milestones 1–3",
+      desc: "Master essential quantitative formulas, arithmetic fundamentals, reading speed baselines, and data interpretation logic.",
+      color: "border-indigo-200 bg-indigo-50/70 text-indigo-900",
+    },
+    {
+      num: "STAGE 2",
+      name: "Intermediate",
+      milestones: "Milestones 4–6",
+      desc: "Expand into algebra, critical reasoning, complex seating arrangements, and multi-set logical puzzles with deliberate practice.",
+      color: "border-purple-200 bg-purple-50/70 text-purple-900",
+    },
+    {
+      num: "STAGE 3",
+      name: "Advanced",
+      milestones: "Milestones 7–9",
+      desc: "Tackle higher-difficulty question types, develop smart 15-second skipping discipline, and refine speed and accuracy.",
+      color: "border-violet-200 bg-violet-50/70 text-violet-900",
+    },
+    {
+      num: "STAGE 4",
+      name: "CAT Readiness",
+      milestones: "Milestone 10",
+      desc: "Full syllabus review, comprehensive milestone tests, targeted weak-area diagnostics, and final test-taking stamina.",
+      color: "border-emerald-200 bg-emerald-50/70 text-emerald-900",
+    },
+  ];
+
+  return (
+    <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
+      <div className="max-w-5xl mx-auto px-6 py-12 text-center">
+        <motion.span variants={fadeUp} className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
+          Curriculum Roadmap
+        </motion.span>
+        <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08] mt-4 mb-4">
+          The Structured <span className="bg-gradient-to-r from-[#5B4DFF] to-[#8075FF] bg-clip-text text-transparent">Learning Journey</span>
+        </motion.h1>
+        <motion.p variants={fadeUp} className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+          Four stages. Ten milestones. Sessions organized into sequential activities. Designed to replace random prep with steady, measurable daily progress.
+        </motion.p>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-6 pb-20 space-y-12">
+        {/* Stages Breakdown */}
+        <div className="grid sm:grid-cols-2 gap-5">
+          {stages.map((stage, idx) => (
+            <motion.div
+              key={idx}
+              variants={fadeUp}
+              className={`p-6 sm:p-7 rounded-[24px] border-2 ${stage.color} flex flex-col justify-between`}
+            >
+              <div>
+                <span className="text-[10px] font-black tracking-widest uppercase opacity-60 block mb-1">
+                  {stage.num} · {stage.milestones}
+                </span>
+                <h3 className="text-xl font-black text-slate-900 mb-2">{stage.name}</h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">{stage.desc}</p>
+              </div>
+              <div className="text-[11px] font-bold text-[#5B4DFF]">
+                Guided sessions + Concept practice + Milestone tests
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Daily Structure Breakdown */}
+        <motion.div variants={fadeUp} className="bg-white rounded-[28px] border border-slate-200/80 p-8 shadow-sm">
+          <h3 className="text-xl font-bold text-slate-900 mb-4">The Hierarchy That Removes Daily Guesswork</h3>
+          <p className="text-sm text-slate-600 leading-relaxed mb-6">
+            Unlike static video repositories or endless question banks, TESTRIGHTNOW organizes your preparation into a three-tier hierarchy:
+          </p>
+          <div className="grid sm:grid-cols-3 gap-4 text-center">
+            <div className="p-5 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+              <span className="text-xs font-bold text-[#5B4DFF] uppercase tracking-wider block mb-1">Level 1</span>
+              <h4 className="text-base font-black text-slate-900 mb-1">Milestones</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">10 thematic stages dividing the full CAT curriculum into structured goals.</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-purple-50/50 border border-purple-100">
+              <span className="text-xs font-bold text-purple-600 uppercase tracking-wider block mb-1">Level 2</span>
+              <h4 className="text-base font-black text-slate-900 mb-1">Sessions</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">Focused daily study units designed to fit into 45–90 minute study blocks.</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+              <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider block mb-1">Level 3</span>
+              <h4 className="text-base font-black text-slate-900 mb-1">Activities</h4>
+              <p className="text-xs text-slate-500 leading-relaxed">Discrete concept readings, timed practice sets, revisions, and test quizzes.</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* CTA */}
+        {onStartFree && (
+          <motion.div variants={fadeUp} className="text-center pt-4">
+            <button
+              onClick={onStartFree}
+              className="h-12 px-8 rounded-xl bg-[#5B4DFF] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.25)] hover:bg-[#4F42F0] transition-all"
+            >
+              Start Your Learning Journey Free
+            </button>
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );
