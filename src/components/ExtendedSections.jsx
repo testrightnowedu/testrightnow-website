@@ -2265,13 +2265,16 @@ export function PricingPage({ onStartFree }) {
     <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="pt-24 min-h-screen bg-[#F8FAFC]">
       <div className="max-w-5xl mx-auto px-6 py-12 text-center">
         <motion.span variants={fadeUp} className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
-          Transparent Pricing
+          Trust-First Preparation
         </motion.span>
         <motion.h1 variants={fadeUp} className="text-4xl sm:text-5xl font-black text-slate-950 tracking-tight leading-[1.08] mt-4 mb-4">
-          Simple preparation. <span className="bg-gradient-to-r from-[#5B4DFF] to-[#8075FF] bg-clip-text text-transparent">Transparent pricing.</span>
+          Don&apos;t take our word for it. <span className="bg-gradient-to-r from-[#5B4DFF] to-[#8075FF] bg-clip-text text-transparent">Try it first.</span>
         </motion.h1>
         <motion.p variants={fadeUp} className="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          No fake discounts. No artificial strikethroughs. Honest, accessible CAT preparation designed to give every serious aspirant a fair advantage.
+          Explore TESTRIGHTNOW without paying anything. Experience the learning journey, understand how it works and decide whether it fits your preparation.
+        </motion.p>
+        <motion.p variants={fadeUp} className="text-slate-500 text-sm max-w-xl mx-auto mt-2 leading-relaxed">
+          If it works for you, we&apos;re here when you&apos;re ready to go further. If it doesn&apos;t, there&apos;s absolutely no pressure to pay.
         </motion.p>
       </div>
 
@@ -2315,14 +2318,14 @@ export function PricingPage({ onStartFree }) {
               onClick={onStartFree}
               className="w-full h-12 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-bold transition-all"
             >
-              Start Free
+              Start Exploring
             </button>
           </motion.div>
 
           {/* Premium Plan */}
           <motion.div variants={fadeUp} className="bg-white rounded-[28px] border-2 border-[#5B4DFF] p-8 flex flex-col justify-between shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-[#5B4DFF] text-white text-[10px] font-black uppercase px-4 py-1.5 rounded-bl-xl tracking-wider">
-              Complete Access
+              No-Pressure Upgrade
             </div>
             <div>
               <div className="flex items-center justify-between mb-4">
@@ -2363,7 +2366,7 @@ export function PricingPage({ onStartFree }) {
               onClick={onStartFree}
               className="w-full h-12 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_16px_rgba(91,77,255,0.25)] transition-all flex items-center justify-center gap-2"
             >
-              Get CAT Focuser <ArrowRight size={16} />
+              Upgrade When You&apos;re Ready <ArrowRight size={16} />
             </button>
           </motion.div>
         </div>
@@ -2405,15 +2408,11 @@ export function PricingPage({ onStartFree }) {
           </div>
         </motion.div>
 
-        {/* Commercial Clarifications */}
+        {/* Trust Clarifications */}
         <motion.div variants={fadeUp} className="bg-indigo-50/60 rounded-2xl border border-indigo-100 p-6 text-center text-sm text-slate-700 leading-relaxed">
-          <p className="font-semibold text-slate-900 mb-1">Our Commitment to Clean Commercials</p>
+          <p className="font-bold text-slate-900 mb-1">No payment required to get started.</p>
           <p>
-            The ₹1,000 price is uniform across our website, Student App, and payment channels. There are no surprise debits or recurring subscriptions. Review our transparent{" "}
-            <a href="/refund-policy" className="text-[#5B4DFF] font-semibold underline underline-offset-2">
-              Refund &amp; Cancellation Policy
-            </a>{" "}
-            for full details.
+            Upgrade only when you feel TESTRIGHTNOW is right for your preparation. No automatic renewals, no surprise debits, and no fake discounts.
           </p>
         </motion.div>
       </div>

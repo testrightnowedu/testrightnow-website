@@ -20,6 +20,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "./assets/logo.png";
 import CredibilitySection from "./components/CredibilitySection";
+import LifestyleCarousel from "./components/LifestyleCarousel";
 import {
   HowItWorksPage,
   KnowledgeHubPage,
@@ -471,34 +472,6 @@ function ProblemSection() {
     },
   ];
 
-  const personas = [
-    {
-      badge: "College Students",
-      message: "College by day. CAT preparation on your schedule.",
-      sub: "Bite-sized sessions that fit comfortably between classes and evening assignments.",
-    },
-    {
-      badge: "Working Professionals",
-      message: "Your career doesn't have to pause for CAT preparation.",
-      sub: "High-yield daily priorities structured for 60–90 minute focused evening sessions.",
-    },
-    {
-      badge: "Self-Study Aspirants",
-      message: "You don't need another random resource. You need a preparation system.",
-      sub: "Transform scattered YouTube videos and PDFs into a single guided learning journey.",
-    },
-    {
-      badge: "Time-Constrained",
-      message: "Make your travel time count.",
-      sub: "Full mobile experience to read concepts and review practice sets during daily commutes.",
-    },
-    {
-      badge: "CAT Repeaters",
-      message: "Your next attempt deserves a better preparation system.",
-      sub: "Fix previous attempt gaps with milestone diagnostics and deliberate practice.",
-    },
-  ];
-
   return (
     <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-[#F8FAFC]">
       <div className="max-w-[1240px] mx-auto">
@@ -537,28 +510,21 @@ function ProblemSection() {
           })}
         </div>
 
-        {/* Compact Persona Alignment */}
-        <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm">
+        {/* Photographic Lifestyle Carousel */}
+        <div className="mt-6">
           <div className="text-center max-w-2xl mx-auto mb-8">
-            <span className="text-xs font-bold text-[#5B4DFF] uppercase tracking-wider block mb-1">
-              Engineered For Your Life
+            <span className="text-xs font-bold text-[#5B4DFF] uppercase tracking-wider block mb-2">
+              Fits Your Everyday Schedule
             </span>
-            <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-              One system that fits how you actually live.
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              Your life doesn&apos;t stop for CAT preparation.{" "}
+              <span className="text-[#5B4DFF]">Neither should your progress.</span>
             </h3>
+            <p className="mt-2 text-sm text-slate-500 max-w-lg mx-auto">
+              Whether you have 40 minutes on the commute or an evening at your desk, TESTRIGHTNOW adapts to how you actually prepare.
+            </p>
           </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {personas.map((p) => (
-              <div key={p.badge} className="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/60">
-                <span className="inline-block px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-black uppercase tracking-wider text-[#5B4DFF] mb-2.5">
-                  {p.badge}
-                </span>
-                <p className="text-sm font-bold text-slate-900 leading-snug mb-1">&ldquo;{p.message}&rdquo;</p>
-                <p className="text-xs text-slate-500 leading-relaxed">{p.sub}</p>
-              </div>
-            ))}
-          </div>
+          <LifestyleCarousel />
         </div>
       </div>
     </section>
@@ -650,25 +616,38 @@ function SystemSection() {
 
 /* ══════════════════════════════════════════════
    SECTION 5 – REAL PRODUCT DEMONSTRATION
+   "One preparation system. Every screen."
 ══════════════════════════════════════════════ */
 function ProductDemoSection({ onStartFree }) {
   const [activeTab, setActiveTab] = useState(0);
 
   const tabs = [
     {
+      id: "dual",
+      name: "Dual Screen Sync",
+      tagline: "One Preparation System. Every Screen.",
+      description:
+        "Your entire preparation stays in sync. Deep dive into concept readings and practice on your laptop; continue learning activities, flashcard revision, and streak tracking on your Android phone on the go.",
+      isDualView: true,
+      label: "Dual Device Sync · Web & Android",
+      caption: "Real application screens from our dedicated demonstration account (CAT Aspirant). Consistent data across all devices.",
+    },
+    {
       id: "dashboard",
       name: "Student Dashboard",
       tagline: "Your Daily Command Centre",
-      description: "Wake up to today's recommended session. Inspect your streak, current velocity, and immediate study priorities at a single glance.",
+      description:
+        "Wake up to today's recommended session. Inspect your streak, current velocity, and immediate study priorities at a single glance.",
       image: dashboardScreenshot,
       label: "Student Dashboard · Web App",
-      caption: "Actual dashboard screen from a live student account showing active session and progress indicators.",
+      caption: "Actual dashboard screen showing active session, streak, and progress indicators for account CAT Aspirant.",
     },
     {
       id: "guided",
       name: "Guided Learning",
       tagline: "Milestone-by-Milestone Progression",
-      description: "Follow a visible, sequential preparation roadmap organized into 4 stages and 10 progressive milestones.",
+      description:
+        "Follow a visible, sequential preparation roadmap organized into 4 stages and 10 progressive milestones.",
       image: guidedLearningScreenshot,
       label: "Guided Learning · Web App",
       caption: "Actual Guided Learning roadmap displaying milestone completion and active stage status.",
@@ -677,7 +656,8 @@ function ProductDemoSection({ onStartFree }) {
       id: "milestone",
       name: "Expanded Milestones",
       tagline: "Milestones → Sessions Hierarchy",
-      description: "Expand any milestone in place to inspect every session within it without losing context in the larger journey.",
+      description:
+        "Expand any milestone in place to inspect every session within it without losing context in the larger journey.",
       image: milestoneScreenshot,
       label: "Expanded Milestone · Web App",
       caption: "Actual milestone view displaying session breakdowns and learning checkpoints.",
@@ -686,16 +666,18 @@ function ProductDemoSection({ onStartFree }) {
       id: "activities",
       name: "Session Activities",
       tagline: "Discrete Concepts & Practice Sets",
-      description: "Inside each session, work through tailored concept readings, timed practice activities, and milestone evaluations.",
+      description:
+        "Inside each session, work through tailored concept readings, timed practice activities, and milestone evaluations.",
       image: sessionActivitiesScreenshot,
       label: "Session Activities · Web App",
       caption: "Actual session activity screen showing individual concept cards and practice questions.",
     },
     {
       id: "mobile",
-      name: "Mobile Experience",
+      name: "Android Mobile App",
       tagline: "Study On The Go",
-      description: "Designed mobile-first. Access sessions, review concepts, and maintain streaks during your college or work commute.",
+      description:
+        "Designed mobile-first. Access sessions, review concepts, and maintain streaks during your college or work commute.",
       image: mobileScreenshot1,
       isMobileScreen: true,
       label: "Android Mobile App · Phone View",
@@ -714,11 +696,10 @@ function ProductDemoSection({ onStartFree }) {
             Verified Product Interface
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
-            See how TESTRIGHTNOW{" "}
-            <span className="text-[#5B4DFF]">brings your preparation together.</span>
+            One preparation system. <span className="text-[#5B4DFF]">Every screen.</span>
           </h2>
           <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Genuine production screenshots from the student application. No synthetic mockups or fabricated metrics.
+            Review deep concepts, comprehensive sessions, and performance analytics on your laptop. Continue learning activities, flashcard revision, and streak tracking on your Android smartphone on the go.
           </p>
         </div>
 
@@ -746,76 +727,162 @@ function ProductDemoSection({ onStartFree }) {
 
         {/* Active Tab Display */}
         <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-sm">
-          <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
-            {/* Description */}
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#5B4DFF] block mb-2">
-                {current.tagline}
-              </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                {current.name}
-              </h3>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                {current.description}
-              </p>
-              <div className="space-y-3 pt-4 border-t border-slate-100">
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                  <CheckCircle2 size={16} className="text-emerald-500" />
-                  <span>Real application data from actual curriculum content</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
-                  <CheckCircle2 size={16} className="text-emerald-500" />
-                  <span>Available across web browsers and mobile devices</span>
-                </div>
+          {current.isDualView ? (
+            /* DUAL DEVICE SHOWCASE: MacBook + Android Phone */
+            <div className="space-y-8">
+              <div className="text-center max-w-2xl mx-auto">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#5B4DFF] block mb-2">
+                  {current.tagline}
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">
+                  Consistent Progress Across Desktop and Mobile
+                </h3>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  Both screens reflect the same dedicated demonstration account with consistent milestone progress, session states, and preparation history.
+                </p>
               </div>
-              <div className="mt-8">
-                <button
-                  onClick={onStartFree}
-                  className="h-11 px-6 rounded-xl bg-[#5B4DFF] text-white text-xs sm:text-sm font-bold shadow-md hover:bg-[#4F42F0] transition-all flex items-center gap-2"
-                >
-                  Experience It Live <ArrowRight size={14} />
-                </button>
-              </div>
-            </div>
 
-            {/* Screenshot Frame */}
-            <div className="w-full flex justify-center">
-              {current.isMobileScreen ? (
-                <div className="max-w-[280px] rounded-[32px] border-[6px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden">
-                  <div className="bg-slate-900 pt-1 pb-1">
-                    <div className="mx-auto h-3.5 w-20 rounded-full bg-slate-800" />
-                  </div>
-                  <img
-                    src={current.image}
-                    alt={current.label}
-                    className="w-full h-auto block"
-                  />
-                </div>
-              ) : (
-                <div className="w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl">
-                  <div className="flex h-9 items-center justify-between border-b border-slate-100 bg-slate-50 px-4">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-rose-400" />
-                      <span className="h-2 w-2 rounded-full bg-amber-400" />
-                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              {/* Realistic Dual-Device Stage */}
+              <div className="relative mx-auto max-w-5xl pt-4 pb-8 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-6">
+                {/* Realistic MacBook Pro Frame */}
+                <div className="w-full lg:w-[72%]">
+                  <div className="relative mx-auto rounded-t-[18px] sm:rounded-t-[22px] border-[10px] sm:border-[14px] border-slate-900 bg-slate-900 shadow-[0_25px_60px_rgba(0,0,0,0.18)] overflow-hidden">
+                    {/* MacBook Top Bezel with Camera */}
+                    <div className="h-4 bg-slate-900 flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-slate-700 border border-slate-800" />
                     </div>
-                    <span className="text-[11px] font-medium text-slate-500">{current.label}</span>
-                    <div className="w-8" />
-                  </div>
-                  <div className="overflow-x-auto">
+                    {/* Browser Chrome Header */}
+                    <div className="flex h-8 items-center justify-between border-b border-slate-100 bg-slate-50 px-3">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-rose-400" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                      </div>
+                      <span className="text-[10px] font-medium text-slate-500 bg-white border border-slate-200/60 rounded px-2.5 py-0.5">
+                        app.testrightnow.com · Account: CAT Aspirant
+                      </span>
+                      <div className="w-6" />
+                    </div>
+                    {/* Genuine Desktop Screenshot */}
                     <img
-                      src={current.image}
-                      alt={current.label}
+                      src={dashboardScreenshot}
+                      alt="TESTRIGHTNOW student dashboard inside MacBook laptop frame"
                       className="w-full h-auto block"
+                      loading="lazy"
                     />
                   </div>
+                  {/* MacBook Bottom Base / Notch */}
+                  <div className="relative mx-auto w-[104%] h-3 sm:h-4 bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 rounded-b-xl shadow-md">
+                    <div className="w-20 sm:w-28 h-1.5 bg-slate-600 rounded-b-md mx-auto" />
+                  </div>
                 </div>
-              )}
+
+                {/* Realistic Android Smartphone Frame */}
+                <div className="w-[200px] sm:w-[220px] lg:w-[24%] shrink-0 lg:-ml-12 lg:mt-12 z-20">
+                  <div className="rounded-[32px] sm:rounded-[36px] border-[6px] sm:border-[8px] border-slate-900 bg-slate-900 shadow-[0_30px_70px_rgba(0,0,0,0.35)] overflow-hidden relative">
+                    {/* Top Phone Notch / Speaker */}
+                    <div className="bg-slate-900 pt-1.5 pb-1 flex justify-center items-center">
+                      <div className="w-12 h-2.5 rounded-full bg-slate-800 flex items-center justify-center">
+                        <div className="w-1.5 h-1.5 rounded-full bg-slate-700 mr-2" />
+                        <div className="w-6 h-0.5 rounded-full bg-slate-700" />
+                      </div>
+                    </div>
+                    {/* Genuine Android Mobile App Screenshot */}
+                    <img
+                      src={mobileScreenshot1}
+                      alt="TESTRIGHTNOW mobile web experience inside Android smartphone frame"
+                      className="w-full h-auto block"
+                      loading="lazy"
+                    />
+                    {/* Bottom Navigation Pill */}
+                    <div className="h-3 bg-slate-900 flex justify-center items-center">
+                      <div className="w-16 h-1 rounded-full bg-slate-700" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p className="text-center text-xs text-slate-400 pt-2">
+                {current.caption}
+              </p>
             </div>
-          </div>
-          <p className="mt-6 text-center text-xs text-slate-400">
-            {current.caption}
-          </p>
+          ) : (
+            /* DETAILED SINGLE-SCREEN DEEP DIVE */
+            <div>
+              <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-8 lg:gap-12 items-center">
+                {/* Description */}
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#5B4DFF] block mb-2">
+                    {current.tagline}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
+                    {current.name}
+                  </h3>
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                    {current.description}
+                  </p>
+                  <div className="space-y-3 pt-4 border-t border-slate-100">
+                    <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                      <CheckCircle2 size={16} className="text-emerald-500" />
+                      <span>Real application data from actual curriculum content</span>
+                    </div>
+                    <div className="flex items-center gap-2.5 text-xs font-semibold text-slate-700">
+                      <CheckCircle2 size={16} className="text-emerald-500" />
+                      <span>Available across web browsers and mobile devices</span>
+                    </div>
+                  </div>
+                  <div className="mt-8">
+                    <button
+                      onClick={onStartFree}
+                      className="h-11 px-6 rounded-xl bg-[#5B4DFF] text-white text-xs sm:text-sm font-bold shadow-md hover:bg-[#4F42F0] transition-all flex items-center gap-2"
+                    >
+                      Experience It Live <ArrowRight size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Screenshot Frame */}
+                <div className="w-full flex justify-center">
+                  {current.isMobileScreen ? (
+                    <div className="max-w-[260px] sm:max-w-[280px] rounded-[32px] border-[6px] border-slate-900 bg-slate-900 shadow-2xl overflow-hidden">
+                      <div className="bg-slate-900 pt-1 pb-1">
+                        <div className="mx-auto h-3 w-16 rounded-full bg-slate-800" />
+                      </div>
+                      <img
+                        src={current.image}
+                        alt={current.label}
+                        className="w-full h-auto block"
+                        loading="lazy"
+                      />
+                    </div>
+                  ) : (
+                    <div className="w-full overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xl">
+                      <div className="flex h-9 items-center justify-between border-b border-slate-100 bg-slate-50 px-4">
+                        <div className="flex items-center gap-1.5">
+                          <span className="h-2 w-2 rounded-full bg-rose-400" />
+                          <span className="h-2 w-2 rounded-full bg-amber-400" />
+                          <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                        </div>
+                        <span className="text-[11px] font-medium text-slate-500">{current.label}</span>
+                        <div className="w-8" />
+                      </div>
+                      <div className="overflow-x-auto">
+                        <img
+                          src={current.image}
+                          alt={current.label}
+                          className="w-full h-auto block"
+                          loading="lazy"
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <p className="mt-6 text-center text-xs text-slate-400">
+                {current.caption}
+              </p>
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -824,26 +891,30 @@ function ProductDemoSection({ onStartFree }) {
 
 /* ══════════════════════════════════════════════
    SECTION 6 – PRICING AND FINAL CTA
+   "Don't take our word for it. Try it first."
 ══════════════════════════════════════════════ */
 function PricingAndFinalCTA({ onStartFree, onNavigate }) {
   return (
     <section className="py-16 lg:py-24 px-4 sm:px-6 lg:px-12 bg-white border-t border-slate-100">
       <div className="max-w-[1240px] mx-auto">
-        {/* Header */}
+        {/* Trust-First Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
           <span className="px-3.5 py-1.5 text-xs font-bold text-[#5B4DFF] bg-indigo-50 border border-indigo-100 rounded-full uppercase tracking-wider">
-            Honest Commercials
+            Trust-First Preparation
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-4xl font-extrabold text-slate-950 tracking-tight mt-4 leading-tight">
-            Simple preparation. <span className="text-[#5B4DFF]">Transparent pricing.</span>
+            Don&apos;t take our word for it. <span className="text-[#5B4DFF]">Try it first.</span>
           </h2>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Begin with CAT Explorer for free. Upgrade to CAT Focuser anytime with a single, transparent one-time payment.
+            Explore TESTRIGHTNOW without paying anything. Experience the learning journey, understand how it works and decide whether it fits your preparation.
+          </p>
+          <p className="mt-2 text-slate-500 text-sm leading-relaxed max-w-xl mx-auto">
+            If it works for you, we&apos;re here when you&apos;re ready to go further. If it doesn&apos;t, there&apos;s absolutely no pressure to pay.
           </p>
         </div>
 
         {/* Two Pricing Cards */}
-        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-16">
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-14">
           {/* Plan 1: CAT Explorer */}
           <div className="rounded-3xl border border-slate-200/80 bg-[#F8FAFC] p-8 sm:p-10 flex flex-col justify-between shadow-sm">
             <div>
@@ -852,11 +923,11 @@ function PricingAndFinalCTA({ onStartFree, onNavigate }) {
               </span>
               <h3 className="text-2xl font-black text-slate-900 mt-4">CAT Explorer</h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
-                Start learning right now. Explore the platform interface, roadmap, and initial milestones at zero cost.
+                Start learning right now. Explore the platform interface, roadmap, and initial foundation milestones at zero cost.
               </p>
               <div className="mb-6 pb-6 border-b border-slate-200/60">
-                <span className="text-4xl font-black text-slate-950">FREE</span>
-                <span className="text-xs text-slate-400 ml-2 font-medium">No payment info needed</span>
+                <span className="text-4xl font-black text-slate-950">₹0</span>
+                <span className="text-xs text-slate-400 ml-2 font-medium">Free forever · No card needed</span>
               </div>
               <ul className="space-y-3 mb-8 text-sm text-slate-700">
                 <li className="flex items-center gap-3">
@@ -881,14 +952,14 @@ function PricingAndFinalCTA({ onStartFree, onNavigate }) {
               onClick={onStartFree}
               className="w-full h-12 rounded-xl bg-slate-200/80 hover:bg-slate-300 text-slate-900 text-sm font-bold transition-all"
             >
-              Start Free
+              Start Exploring
             </button>
           </div>
 
           {/* Plan 2: CAT Focuser */}
           <div className="rounded-3xl border-2 border-[#5B4DFF] bg-white p-8 sm:p-10 flex flex-col justify-between shadow-xl relative overflow-hidden">
             <div className="absolute top-0 right-0 bg-[#5B4DFF] text-white text-[10px] font-black uppercase px-4 py-1.5 rounded-bl-xl tracking-wider">
-              Complete Preparation
+              No-Pressure Upgrade
             </div>
             <div>
               <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-[#5B4DFF]">
@@ -896,7 +967,7 @@ function PricingAndFinalCTA({ onStartFree, onNavigate }) {
               </span>
               <h3 className="text-2xl font-black text-slate-900 mt-4">CAT Focuser</h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-2 mb-6">
-                Complete access to all 10 milestones across 4 stages, all session activities, practice sets, and diagnostics.
+                Complete access to all 10 milestones across 4 stages, all session activities, deliberate practice sets, and diagnostics.
               </p>
               <div className="mb-6 pb-6 border-b border-slate-100">
                 <span className="text-4xl font-black text-[#5B4DFF]">₹1,000</span>
@@ -929,9 +1000,19 @@ function PricingAndFinalCTA({ onStartFree, onNavigate }) {
               onClick={onStartFree}
               className="w-full h-12 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.3)] transition-all flex items-center justify-center gap-2"
             >
-              Get CAT Focuser <ArrowRight size={16} />
+              Upgrade When You&apos;re Ready <ArrowRight size={16} />
             </button>
           </div>
+        </div>
+
+        {/* Additional Trust Message Box */}
+        <div className="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-6 text-center max-w-3xl mx-auto mb-14 text-sm text-slate-700 leading-relaxed">
+          <p className="font-bold text-slate-900 mb-1">
+            No payment required to get started.
+          </p>
+          <p>
+            Upgrade only when you feel TESTRIGHTNOW is right for your preparation. No automatic renewals, no surprise debits, and no fake discounts.
+          </p>
         </div>
 
         {/* Final Conversion Statement Banner */}
@@ -949,7 +1030,7 @@ function PricingAndFinalCTA({ onStartFree, onNavigate }) {
                 onClick={onStartFree}
                 className="h-12 px-8 rounded-xl bg-[#5B4DFF] hover:bg-[#4F42F0] text-white text-sm font-bold shadow-[0_6px_20px_rgba(91,77,255,0.35)] hover:scale-[1.02] transition-all flex items-center gap-2"
               >
-                Start Free <ArrowRight size={16} />
+                Start Exploring <ArrowRight size={16} />
               </button>
               <button
                 onClick={() => onNavigate("pricing")}
