@@ -39,6 +39,8 @@ const ContactPage = lazy(() =>
 const LearningJourneyPage = lazy(() =>
   import("./components/ExtendedSections").then((m) => ({ default: m.LearningJourneyPage }))
 );
+const FreeResourcesPage = lazy(() => import("./components/free-resources/FreeResourcesPage"));
+const FreeMockPage = lazy(() => import("./components/free-resources/FreeMockPage"));
 const PrivacyPolicyPage = lazy(() =>
   import("./components/LegalPages").then((m) => ({ default: m.PrivacyPolicyPage }))
 );
@@ -245,6 +247,8 @@ export default function App() {
             }
           />
           <Route path="/colleges" element={<CollegesPage />} />
+          <Route path="/free-resources" element={<FreeResourcesPage />} />
+          <Route path="/free-mock/:slug" element={<FreeMockPage />} />
           <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           <Route path="/terms-of-service" element={<TermsOfServicePage />} />
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
@@ -256,7 +260,8 @@ export default function App() {
         onNavigatePage={handleNavigatePage}
       />
 
-      <StickyHelpButton />
+      {/* Keep the floating help button off the exam screen so it never covers exam controls. */}
+      {!location.pathname.startsWith("/free-mock/") && <StickyHelpButton />}
 
       {isTheatreActive && (
         <Suspense fallback={null}>

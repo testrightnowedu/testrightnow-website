@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Menu, X, ArrowRight } from "lucide-react";
 import logo from "../assets/logo.png";
 import { STUDENT_APP_URL } from "../constants";
@@ -77,6 +78,16 @@ export default function SiteHeader({ currentPage, onNavigateHomeSection, onNavig
               {item.label}
             </button>
           ))}
+          <Link
+            to="/free-resources"
+            onClick={() => trackMarketingEvent("nav_link_clicked", "Navigation", "Free Resources")}
+            aria-current={currentPage === "free-resources" ? "page" : undefined}
+            className={`text-[14px] font-semibold transition-colors ${
+              currentPage === "free-resources" ? "text-[#7542E8]" : "text-[#252E4B]/80 hover:text-[#7542E8]"
+            }`}
+          >
+            Free Resources
+          </Link>
         </nav>
 
         {/* Actions */}
@@ -125,6 +136,20 @@ export default function SiteHeader({ currentPage, onNavigateHomeSection, onNavig
                 {item.label}
               </button>
             ))}
+            <Link
+              to="/free-resources"
+              onClick={() => {
+                setMenuOpen(false);
+                trackMarketingEvent("nav_link_clicked", "Navigation", "Free Resources");
+              }}
+              className={`text-left px-3.5 py-3 rounded-xl text-[15px] font-semibold transition-colors ${
+                currentPage === "free-resources"
+                  ? "bg-[#F5F3FF] text-[#7542E8]"
+                  : "text-[#252E4B] hover:bg-[#F7F8FC] hover:text-[#7542E8]"
+              }`}
+            >
+              Free Resources
+            </Link>
             <button
               type="button"
               onClick={() => {
