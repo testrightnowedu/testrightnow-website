@@ -2,7 +2,7 @@ import { STATUS } from "./examConstants";
 
 export function StatusLegend({ counts }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-3 gap-y-2.5 text-[12px] text-[#252E4B]/75">
+    <ul className="grid grid-cols-2 gap-x-3 gap-y-3 text-[12.5px] text-[#252E4B]/65">
       {Object.entries(STATUS).map(([key, s]) => (
         <li key={key} className={`flex items-center gap-2 ${key === "answeredMarked" ? "col-span-2" : ""}`}>
           <span className={`inline-flex h-7 w-7 shrink-0 items-center justify-center text-[12px] font-bold ${s.className}`}>
@@ -25,10 +25,10 @@ export default function QuestionPalette({ questions, statuses, currentIndex, onJ
   });
 
   return (
-    <nav aria-label="Question palette" className="space-y-4">
+    <nav aria-label="Question palette" className="space-y-5">
       {groups.map((g, gi) => (
         <div key={`${g.section}-${gi}`}>
-          <p className="mb-2 text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#252E4B]/55">{g.section}</p>
+          <p className="mb-2.5 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#252E4B]/45">{g.section}</p>
           <div className="grid grid-cols-5 gap-2">
             {g.items.map((i) => {
               const status = statuses[i];

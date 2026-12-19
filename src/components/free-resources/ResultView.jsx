@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2, XCircle, MinusCircle, Target, Clock, RotateCcw, ArrowRight, ChevronDown } from "lucide-react";
-import { ContentText, SectionBadge, DemoNotice } from "./shared";
-import { TYPE_LABELS, formatAnswer } from "./examConstants";
+import { RotateCcw, ArrowRight, ChevronDown } from "lucide-react";
+import { ContentText, DemoNotice } from "./shared";
+import { formatAnswer } from "./examConstants";
 import { formatDuration } from "../../utils/mockScoring";
 import { navigateToStudentApp } from "../../utils/analytics";
 
@@ -10,111 +10,97 @@ const FILTERS = [
   { key: "all", label: "All" },
   { key: "correct", label: "Correct" },
   { key: "incorrect", label: "Incorrect" },
-  { key: "unanswered", label: "Unanswered" },
+  { key: "unanswered", label: "Skipped" },
 ];
 
 const STATUS_STYLE = {
-  correct: { icon: CheckCircle2, label: "Correct", className: "text-emerald-700 bg-emerald-50" },
-  incorrect: { icon: XCircle, label: "Incorrect", className: "text-rose-700 bg-rose-50" },
-  unanswered: { icon: MinusCircle, label: "Not answered", className: "text-slate-600 bg-slate-100" },
+  correct: { label: "Correct", dot: "bg-emerald-500" },
+  incorrect: { label: "Incorrect", dot: "bg-rose-500" },
+  unanswered: { label: "Skipped", dot: "bg-slate-300" },
 };
 
-function Stat({ icon: Icon, label, value, tone = "text-[#252E4B]" }) {
-  return (
-    <div className="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
-      <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#252E4B]/55">
-        <Icon size={14} aria-hidden="true" /> {label}
-      </p>
-      <p className={`mt-1.5 text-[24px] sm:text-[26px] font-bold tracking-tight ${tone}`}>{value}</p>
-    </div>
-  );
+function firstLine(text = "") {
+  return text.split("\n").find((l) => l.trim()) || "";
 }
 
-function SolutionCard({ item, index }) {
-  const [open, setOpen] = useState(item.status !== "correct");
+function SolutionRow({ item, index }) {
+  const [open, setOpen] = useState(false);
   const style = STATUS_STYLE[item.status];
-  const Icon = style.icon;
   const correctIds = Array.isArray(item.answer) ? item.answer : [item.answer];
   const responseIds = Array.isArray(item.response) ? item.response : [item.response];
+  const marks = item.marks > 0 ? `+${item.marks}` : `${item.marks}`;
 
   return (
-    <article className="rounded-2xl border border-slate-200/80 bg-white">
+    <li>
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-3 px-5 py-4 text-left"
+        className="flex w-full items-start gap-4 px-5 py-5 text-left transition-colors hover:bg-[#FCFCFE] sm:px-7"
         aria-expanded={open}
       >
-        <span className="text-[14px] font-bold text-[#252E4B]">Q{index + 1}</span>
-        <span className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[12px] font-semibold ${style.className}`}>
-          <Icon size={13} aria-hidden="true" /> {style.label}
+        <span className="w-6 shrink-0 pt-px text-[14px] font-semibold tabular-nums text-[#252E4B]/40">{index + 1}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[15px] text-[#252E4B]">{firstLine(item.text)}</span>
+          <span className="mt-1.5 flex flex-wrap items-center gap-x-2 text-[12.5px] text-[#252E4B]/50">
+            <span className="inline-flex items-center gap-1.5">
+              <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} aria-hidden="true" />
+              {style.label}
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>{item.section}</span>
+            <span aria-hidden="true">·</span>
+            <span className="tabular-nums">{marks}</span>
+          </span>
         </span>
-        <SectionBadge section={item.section} />
-        <span className="hidden sm:inline text-[12.5px] text-[#252E4B]/55">{item.topic}</span>
-        <span className="ml-auto text-[13px] font-semibold tabular-nums text-[#252E4B]/70">
-          {item.marks > 0 ? `+${item.marks}` : item.marks}
-        </span>
-        <ChevronDown size={17} className={`text-[#252E4B]/50 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+        <ChevronDown size={18} className={`mt-0.5 shrink-0 text-[#252E4B]/35 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
 
       {open && (
-        <div className="border-t border-slate-100 px-5 pb-5 pt-4">
+        <div className="px-5 pb-7 sm:pl-[68px] sm:pr-7">
           {item.passage && (
-            <details className="mb-4 rounded-xl bg-[#F7F8FC] p-4">
-              <summary className="cursor-pointer text-[13px] font-semibold text-[#7542E8]">{item.setTitle}</summary>
-              <ContentText text={item.passage} className="mt-3 text-[14px] leading-relaxed text-[#252E4B]/85" />
+            <details className="mb-5 rounded-2xl bg-[#FAFAFC] px-5 py-4">
+              <summary className="cursor-pointer text-[13.5px] font-medium text-[#7542E8]">{item.setTitle || "Show passage"}</summary>
+              <ContentText text={item.passage} className="mt-3 text-[14.5px] leading-relaxed text-[#252E4B]/80" />
             </details>
           )}
-          <ContentText text={item.text} className="text-[15px] leading-relaxed text-[#252E4B]" />
-          <p className="mt-2 text-[12px] font-medium text-[#252E4B]/50">{TYPE_LABELS[item.type]}</p>
+          <ContentText text={item.text} className="text-[15.5px] leading-[1.7] text-[#252E4B]" />
 
-          {item.options.length > 0 && (
-            <ol className="mt-4 grid gap-2">
+          {item.options.length > 0 ? (
+            <ol className="mt-5 grid gap-2">
               {item.options.map((o) => {
                 const isCorrect = correctIds.includes(o.id);
                 const isChosen = responseIds.includes(o.id);
                 return (
                   <li
                     key={o.id}
-                    className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-[14px] ${
-                      isCorrect
-                        ? "border-emerald-300 bg-emerald-50/70"
-                        : isChosen
-                          ? "border-rose-300 bg-rose-50/70"
-                          : "border-slate-200"
+                    className={`flex items-start gap-3 rounded-2xl border px-4 py-3 text-[14.5px] ${
+                      isCorrect ? "border-emerald-300 bg-emerald-50/60" : isChosen ? "border-rose-300 bg-rose-50/60" : "border-slate-200"
                     }`}
                   >
-                    <span className="font-semibold text-[#252E4B]/60">{o.id}.</span>
+                    <span className="font-medium text-[#252E4B]/35">{o.id}</span>
                     <span className="flex-1 text-[#252E4B]">{o.text}</span>
-                    {isChosen && <span className="text-[12px] font-semibold text-[#252E4B]/60">Your answer</span>}
+                    {isChosen && (
+                      <span className={`shrink-0 text-[12px] font-medium ${isCorrect ? "text-emerald-700" : "text-rose-600"}`}>Your answer</span>
+                    )}
                   </li>
                 );
               })}
             </ol>
+          ) : (
+            <p className="mt-5 text-[14.5px] text-[#252E4B]/70">
+              Your answer: <span className="font-semibold text-[#252E4B]">{formatAnswer(item, item.response)}</span>
+              <span className="mx-2 text-[#252E4B]/30">·</span>
+              Correct answer: <span className="font-semibold text-emerald-700">{formatAnswer(item, item.answer)}</span>
+            </p>
           )}
 
-          <dl className="mt-4 grid gap-2 sm:grid-cols-3 text-[13.5px]">
-            <div className="rounded-xl bg-[#F7F8FC] px-4 py-3">
-              <dt className="text-[#252E4B]/55">Your answer</dt>
-              <dd className="mt-0.5 font-semibold">{formatAnswer(item, item.response)}</dd>
-            </div>
-            <div className="rounded-xl bg-emerald-50/70 px-4 py-3">
-              <dt className="text-[#252E4B]/55">Correct answer</dt>
-              <dd className="mt-0.5 font-semibold text-emerald-700">{formatAnswer(item, item.answer)}</dd>
-            </div>
-            <div className="rounded-xl bg-[#F7F8FC] px-4 py-3">
-              <dt className="text-[#252E4B]/55">Time spent</dt>
-              <dd className="mt-0.5 font-semibold">{formatDuration(item.timeSpentSeconds)}</dd>
-            </div>
-          </dl>
-
-          <div className="mt-4">
-            <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-[#252E4B]/55">Explanation</p>
-            <p className="mt-1.5 text-[14.5px] leading-relaxed text-[#252E4B]/85">{item.explanation}</p>
+          <div className="mt-6 border-l-2 border-[#7542E8]/40 pl-4">
+            <p className="text-[14.5px] leading-relaxed text-[#252E4B]/80">{item.explanation}</p>
+            <p className="mt-2 text-[12.5px] text-[#252E4B]/45">Time spent: {formatDuration(item.timeSpentSeconds)}</p>
           </div>
         </div>
       )}
-    </article>
+    </li>
   );
 }
 
@@ -123,142 +109,145 @@ export default function ResultView({ mock, outcome, isDemo, demoNotice, onRetake
   const [filter, setFilter] = useState("all");
   const visible = solutions.filter((s) => filter === "all" || s.status === filter);
   const sectionEntries = Object.entries(result.sections);
+  const pct = result.maxScore > 0 ? Math.max(0, Math.min(100, (result.score / result.maxScore) * 100)) : 0;
+
+  const stats = [
+    { label: "Correct", value: result.correct, tone: "text-emerald-600" },
+    { label: "Incorrect", value: result.incorrect, tone: "text-rose-600" },
+    { label: "Unanswered", value: result.unanswered },
+    { label: "Accuracy", value: `${result.accuracy}%` },
+    { label: "Time taken", value: formatDuration(result.timeTakenSeconds) },
+  ];
 
   return (
-    <main className="pt-16 sm:pt-[74px] bg-[#F7F8FC] min-h-screen">
-      <div className="max-w-[980px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7542E8]">Result</p>
-        <h1 className="mt-2 text-[30px] sm:text-[38px] font-bold tracking-tight text-[#252E4B]">{mock.title}</h1>
-        {outcome.autoSubmitted && (
-          <p className="mt-2 text-[14px] text-[#252E4B]/65">Time ran out, so your test was submitted automatically.</p>
-        )}
-
-        {/* Score summary */}
-        <section aria-label="Score summary" className="mt-8 rounded-2xl bg-white border border-slate-200/80 p-6 sm:p-8">
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[13.5px] font-medium text-[#252E4B]/55">Total score</p>
-              <p className="mt-1 text-[48px] sm:text-[56px] font-bold leading-none tracking-tight text-[#252E4B]">
-                {result.score}
-                <span className="text-[22px] sm:text-[26px] font-semibold text-[#252E4B]/40"> / {result.maxScore}</span>
-              </p>
-            </div>
-            <p className="max-w-xs text-[13px] leading-relaxed text-[#252E4B]/55">
-              CAT marking: +3 for a correct answer, −1 for a wrong MCQ or multiple-select answer, no negative marks for TITA.
-            </p>
+    <main className="pt-16 sm:pt-[74px] bg-white min-h-screen">
+      <div className="max-w-[760px] mx-auto px-5 sm:px-6 py-12 sm:py-20">
+        {/* Score */}
+        <section aria-label="Score summary">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7542E8]">{mock.title}</p>
+          <p className="mt-6 text-[15px] text-[#252E4B]/55">Your score</p>
+          <p className="mt-1 text-[72px] sm:text-[88px] font-bold leading-none tracking-[-0.04em] text-[#252E4B] tabular-nums">
+            {result.score}
+            <span className="ml-2 text-[28px] sm:text-[32px] font-medium tracking-normal text-[#252E4B]/30">/ {result.maxScore}</span>
+          </p>
+          <div
+            className="mt-6 h-1.5 w-full overflow-hidden rounded-full bg-slate-100"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={result.maxScore}
+            aria-valuenow={result.score}
+            aria-label="Score"
+          >
+            <div className="h-full rounded-full bg-[#7542E8]" style={{ width: `${pct}%` }} />
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-            <Stat icon={CheckCircle2} label="Correct" value={result.correct} tone="text-emerald-700" />
-            <Stat icon={XCircle} label="Incorrect" value={result.incorrect} tone="text-rose-600" />
-            <Stat icon={MinusCircle} label="Unanswered" value={result.unanswered} />
-            <Stat icon={Target} label="Accuracy" value={`${result.accuracy}%`} />
-            <div className="col-span-2 md:col-span-1">
-              <Stat icon={Clock} label="Time taken" value={formatDuration(result.timeTakenSeconds)} />
-            </div>
-          </div>
-
-          {sectionEntries.length > 1 && (
-            <div className="mt-6 overflow-x-auto">
-              <table className="w-full min-w-[480px] text-left text-[14px]">
-                <caption className="sr-only">Section-wise performance</caption>
-                <thead>
-                  <tr className="border-b border-slate-200 text-[12.5px] text-[#252E4B]/55">
-                    <th className="py-2 font-medium">Section</th>
-                    <th className="py-2 font-medium">Score</th>
-                    <th className="py-2 font-medium">Correct</th>
-                    <th className="py-2 font-medium">Incorrect</th>
-                    <th className="py-2 font-medium">Unanswered</th>
-                    <th className="py-2 font-medium">Accuracy</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sectionEntries.map(([section, s]) => (
-                    <tr key={section} className="border-b border-slate-100 last:border-0">
-                      <td className="py-2.5 font-semibold">{section}</td>
-                      <td className="py-2.5 tabular-nums">{s.score} / {s.maxScore}</td>
-                      <td className="py-2.5 tabular-nums">{s.correct}</td>
-                      <td className="py-2.5 tabular-nums">{s.incorrect}</td>
-                      <td className="py-2.5 tabular-nums">{s.unanswered}</td>
-                      <td className="py-2.5 tabular-nums">{s.accuracy}%</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+          {outcome.autoSubmitted && (
+            <p className="mt-4 text-[14px] text-[#252E4B]/55">Time ran out, so your test was submitted automatically.</p>
           )}
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={onRetake}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-[14px] font-semibold text-[#252E4B] hover:border-[#7542E8] hover:text-[#7542E8]"
-            >
-              <RotateCcw size={15} aria-hidden="true" /> Retake test
-            </button>
-            <Link
-              to="/free-resources#quick-mocks"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 px-4 text-[14px] font-semibold text-[#252E4B] hover:border-[#7542E8] hover:text-[#7542E8]"
-            >
-              More free tests <ArrowRight size={15} aria-hidden="true" />
-            </Link>
+          <dl className="mt-12 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-5">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <dt className="text-[13px] text-[#252E4B]/50">{s.label}</dt>
+                <dd className={`mt-1 text-[24px] font-semibold tracking-tight tabular-nums ${s.tone || "text-[#252E4B]"}`}>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {sectionEntries.length > 1 && (
+          <section aria-labelledby="by-section" className="mt-16">
+            <h2 id="by-section" className="text-[16px] font-semibold text-[#252E4B]">By section</h2>
+            <ul className="mt-5 space-y-6">
+              {sectionEntries.map(([section, s]) => {
+                const w = s.maxScore > 0 ? Math.max(0, Math.min(100, (s.score / s.maxScore) * 100)) : 0;
+                return (
+                  <li key={section}>
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <span className="text-[15px] font-medium text-[#252E4B]">{section}</span>
+                      <span className="text-[13.5px] tabular-nums text-[#252E4B]/55">
+                        <span className="font-semibold text-[#252E4B]">
+                          {s.score} / {s.maxScore}
+                        </span>
+                        {" · "}
+                        {s.correct} correct · {s.accuracy}% accuracy
+                      </span>
+                    </div>
+                    <div className="mt-2.5 h-1 w-full overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-full rounded-full bg-[#252E4B]" style={{ width: `${w}%` }} />
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        <div className="mt-14 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          <button
+            type="button"
+            onClick={onRetake}
+            className="inline-flex h-12 items-center gap-2 rounded-full border border-slate-200 px-6 text-[15px] font-medium text-[#252E4B] transition-colors hover:border-[#7542E8] hover:text-[#7542E8]"
+          >
+            <RotateCcw size={16} aria-hidden="true" /> Retake test
+          </button>
+          <Link to="/free-resources#quick-mocks" className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#7542E8] hover:text-[#6331D8]">
+            More free tests <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </div>
+
+        {/* Solutions */}
+        <section aria-labelledby="solutions-title" className="mt-20">
+          <h2 id="solutions-title" className="text-[24px] font-bold tracking-tight text-[#252E4B]">Solutions</h2>
+          <div className="mt-5 flex gap-1.5 sm:gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filter solutions">
+            {FILTERS.map((f) => {
+              const count = f.key === "all" ? solutions.length : solutions.filter((s) => s.status === f.key).length;
+              const active = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setFilter(f.key)}
+                  className={`h-9 shrink-0 rounded-full px-3 sm:px-4 text-[13.5px] font-medium transition-colors ${
+                    active ? "bg-[#252E4B] text-white" : "bg-slate-100 text-[#252E4B]/65 hover:bg-slate-200/70"
+                  }`}
+                >
+                  {f.label} <span className={active ? "text-white/60" : "text-[#252E4B]/40"}>{count}</span>
+                </button>
+              );
+            })}
           </div>
+
+          {visible.length > 0 ? (
+            <ol className="mt-6 divide-y divide-slate-100 overflow-hidden rounded-3xl border border-slate-200">
+              {visible.map((item) => (
+                <SolutionRow key={item.id} item={item} index={solutions.indexOf(item)} />
+              ))}
+            </ol>
+          ) : (
+            <p className="mt-6 rounded-3xl border border-dashed border-slate-200 px-6 py-12 text-center text-[14px] text-[#252E4B]/55">
+              No questions in this category.
+            </p>
+          )}
         </section>
 
         {/* Conversion CTA */}
-        <section className="mt-6 rounded-2xl bg-[#252E4B] p-6 sm:p-8 text-white">
-          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-            <div className="max-w-xl">
-              <h2 className="text-[22px] sm:text-[26px] font-bold tracking-tight">Ready for a smarter CAT preparation journey?</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-white/70">
-                Explore Mission CAT 2027 and prepare with a clear daily plan built by IIM alumni.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => navigateToStudentApp("Free Mock Result", { intent: "start_free" })}
-              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#7542E8] px-6 text-[15px] font-bold text-white hover:bg-[#6331D8]"
-            >
-              Explore Mission CAT 2027 <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
+        <section className="mt-20 rounded-3xl bg-[#252E4B] px-6 py-12 text-center text-white sm:px-12 sm:py-14">
+          <h2 className="mx-auto max-w-md text-[24px] sm:text-[28px] font-bold leading-tight tracking-tight">Ready for a smarter CAT preparation journey?</h2>
+          <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-white/65">
+            Explore Mission CAT 2027 and prepare with a clear daily plan built by IIM alumni.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigateToStudentApp("Free Mock Result", { intent: "start_free" })}
+            className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-[#252E4B] transition-colors hover:bg-white/90"
+          >
+            Explore Mission CAT 2027 <ArrowRight size={16} aria-hidden="true" />
+          </button>
         </section>
 
-        {/* Solutions */}
-        <section aria-labelledby="solutions-title" className="mt-10">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <h2 id="solutions-title" className="text-[22px] font-bold tracking-tight text-[#252E4B]">Solutions</h2>
-            <div className="flex gap-1 rounded-xl bg-white p-1 border border-slate-200 overflow-x-auto" role="tablist" aria-label="Filter solutions">
-              {FILTERS.map((f) => {
-                const count = f.key === "all" ? solutions.length : solutions.filter((s) => s.status === f.key).length;
-                return (
-                  <button
-                    key={f.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={filter === f.key}
-                    onClick={() => setFilter(f.key)}
-                    className={`h-9 shrink-0 rounded-lg px-3 text-[13px] font-semibold ${
-                      filter === f.key ? "bg-[#252E4B] text-white" : "text-[#252E4B]/70 hover:bg-[#F7F8FC]"
-                    }`}
-                  >
-                    {f.label} ({count})
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-          {isDemo && <DemoNotice className="mt-4">{demoNotice}</DemoNotice>}
-          <div className="mt-4 grid gap-3">
-            {visible.map((item) => (
-              <SolutionCard key={item.id} item={item} index={solutions.indexOf(item)} />
-            ))}
-            {visible.length === 0 && (
-              <p className="rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-10 text-center text-[14px] text-[#252E4B]/60">
-                No questions in this category.
-              </p>
-            )}
-          </div>
-        </section>
+        {isDemo && <DemoNotice quiet className="mt-10 justify-center text-center">{demoNotice}</DemoNotice>}
       </div>
     </main>
   );

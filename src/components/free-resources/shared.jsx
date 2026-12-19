@@ -26,7 +26,15 @@ export function DifficultyBadge({ difficulty }) {
   );
 }
 
-export function DemoNotice({ children, className = "" }) {
+export function DemoNotice({ children, className = "", quiet = false }) {
+  if (quiet) {
+    return (
+      <p role="note" className={`flex items-start gap-2 text-[12.5px] leading-relaxed text-[#252E4B]/45 ${className}`}>
+        <Info size={14} className="mt-[3px] shrink-0" aria-hidden="true" />
+        <span>{children}</span>
+      </p>
+    );
+  }
   return (
     <div
       role="note"

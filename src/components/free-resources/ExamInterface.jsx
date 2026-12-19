@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Clock, LayoutGrid, X, ChevronLeft } from "lucide-react";
-import logo from "../../assets/logo.png";
+import { Clock, LayoutGrid, X, ChevronLeft, ChevronRight, Bookmark, Eraser } from "lucide-react";
 import ResponseInput from "./ResponseInput";
 import QuestionPalette, { StatusLegend } from "./QuestionPalette";
 import { ContentText } from "./shared";
@@ -59,14 +58,14 @@ function SubmitDialog({ counts, total, onCancel, onConfirm }) {
           <button
             type="button"
             onClick={onCancel}
-            className="h-12 rounded-xl border border-slate-200 text-[14.5px] font-semibold text-[#252E4B] hover:bg-slate-50"
+            className="h-12 rounded-full border border-slate-200 text-[14.5px] font-semibold text-[#252E4B] hover:bg-slate-50"
           >
             Back to test
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="h-12 rounded-xl bg-[#7542E8] text-[14.5px] font-bold text-white hover:bg-[#6331D8]"
+            className="h-12 rounded-full bg-[#7542E8] text-[14.5px] font-semibold text-white hover:bg-[#6331D8]"
           >
             Submit test
           </button>
@@ -182,20 +181,20 @@ export default function ExamInterface({ mock, questions, session, onPersist, onS
 
   const palettePanel = (
     <div className="flex h-full flex-col">
-      <div className="border-b border-slate-200 p-4">
+      <div className="border-b border-slate-100 p-5">
         <StatusLegend counts={counts} />
       </div>
-      <div className="flex-1 overflow-y-auto p-4">
+      <div className="flex-1 overflow-y-auto p-5">
         <QuestionPalette questions={questions} statuses={statuses} currentIndex={current} onJump={goTo} />
       </div>
-      <div className="border-t border-slate-200 p-4">
+      <div className="border-t border-slate-100 p-5">
         <button
           type="button"
           onClick={() => {
             setPaletteOpen(false);
             setConfirmOpen(true);
           }}
-          className="h-12 w-full rounded-xl bg-[#252E4B] text-[15px] font-bold text-white hover:bg-[#1B2238]"
+          className="h-12 w-full rounded-full bg-[#252E4B] text-[15px] font-semibold text-white transition-colors hover:bg-[#1B2238]"
         >
           Submit Test
         </button>
@@ -207,25 +206,22 @@ export default function ExamInterface({ mock, questions, session, onPersist, onS
     <div className="fixed inset-0 z-[100] flex flex-col bg-white text-[#252E4B]" role="application" aria-label={`${mock.title} examination`}>
       {/* Top bar */}
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 bg-[#252E4B] px-3 sm:px-5 text-white">
-        <div className="flex min-w-0 items-center gap-3">
-          <img src={logo} alt="" className="hidden sm:block h-7 w-auto rounded bg-white px-1.5 py-1" width="112" height="28" />
-          <p className="truncate text-[14px] sm:text-[15px] font-semibold">{mock.title}</p>
-        </div>
+        <p className="min-w-0 truncate text-[14px] sm:text-[15px] font-semibold">{mock.title}</p>
         <div className="flex items-center gap-2">
           <div
-            className={`flex items-center gap-2 rounded-lg px-3 py-1.5 tabular-nums ${lowTime ? "bg-[#E5484D]" : "bg-white/10"}`}
+            className={`flex h-9 items-center gap-2 rounded-full px-3.5 tabular-nums ${lowTime ? "bg-[#E5484D]" : "bg-white/10"}`}
             role="timer"
             aria-live={lowTime ? "assertive" : "off"}
             aria-label={`Time left ${formatClock(remaining)}`}
           >
             <Clock size={15} aria-hidden="true" />
             <span className="hidden sm:inline text-[12.5px] text-white/75">Time Left</span>
-            <span className="text-[16px] font-bold">{formatClock(remaining)}</span>
+            <span className="text-[15px] font-semibold">{formatClock(remaining)}</span>
           </div>
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="lg:hidden inline-flex h-9 items-center gap-1.5 rounded-lg bg-white/10 px-3 text-[13px] font-semibold"
+            className="lg:hidden inline-flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3.5 text-[13px] font-semibold"
             aria-label="Open question palette"
           >
             <LayoutGrid size={16} aria-hidden="true" /> {current + 1}/{questions.length}
@@ -234,23 +230,22 @@ export default function ExamInterface({ mock, questions, session, onPersist, onS
       </header>
 
       {/* Section tabs */}
-      <div className="flex h-11 shrink-0 items-center gap-1 overflow-x-auto border-b border-slate-200 bg-[#F7F8FC] px-3 sm:px-5">
+      <div className="flex h-12 shrink-0 items-stretch gap-6 overflow-x-auto border-b border-slate-200 bg-white px-4 sm:px-6">
         {sections.map((s) => (
           <button
             key={s}
             type="button"
             onClick={() => goTo(questions.findIndex((q) => q.section === s))}
-            className={`h-8 shrink-0 rounded-md px-3 text-[13px] font-semibold transition-colors ${
-              question.section === s ? "bg-[#7542E8] text-white" : "text-[#252E4B]/70 hover:bg-white"
+            aria-current={question.section === s ? "true" : undefined}
+            className={`-mb-px shrink-0 border-b-2 text-[14px] font-medium transition-colors ${
+              question.section === s ? "border-[#7542E8] text-[#252E4B]" : "border-transparent text-[#252E4B]/50 hover:text-[#252E4B]"
             }`}
           >
             {s}
           </button>
         ))}
-        <span className="ml-auto shrink-0 pl-3 text-[12.5px] text-[#252E4B]/60">
-          Marks: <span className="font-semibold text-emerald-700">+{scheme.marks}</span>
-          {" · "}
-          <span className="font-semibold text-rose-600">−{scheme.negativeMarks}</span>
+        <span className="ml-auto flex shrink-0 items-center pl-3 text-[13px] tabular-nums text-[#252E4B]/45" aria-label={`Marks: plus ${scheme.marks}, minus ${scheme.negativeMarks}`}>
+          +{scheme.marks} / −{scheme.negativeMarks}
         </span>
       </div>
 
@@ -280,83 +275,87 @@ export default function ExamInterface({ mock, questions, session, onPersist, onS
             {question.passage && (
               <section
                 aria-label={question.setTitle || "Passage"}
-                className={`${mobilePane === "passage" ? "block" : "hidden"} lg:block lg:overflow-y-auto border-slate-200 lg:border-r p-5 sm:p-7`}
+                className={`${mobilePane === "passage" ? "block" : "hidden"} min-h-full bg-[#FAFAFC] lg:block lg:overflow-y-auto border-slate-200 lg:border-r px-5 py-6 sm:px-8 lg:px-10 lg:py-10`}
               >
-                <p className="text-[12.5px] font-bold uppercase tracking-[0.08em] text-[#252E4B]/55">{question.setTitle}</p>
-                <ContentText text={question.passage} className="mt-3 text-[15px] leading-[1.75] text-[#252E4B]/90" />
+                <div className="mx-auto max-w-[680px]">
+                  <p className="text-[12.5px] font-semibold uppercase tracking-[0.1em] text-[#252E4B]/45">{question.setTitle}</p>
+                  <ContentText text={question.passage} className="mt-4 text-[16px] leading-[1.75] text-[#252E4B]/85" />
+                </div>
               </section>
             )}
 
             <section
               aria-label={`Question ${current + 1}`}
-              className={`${question.passage && mobilePane !== "question" ? "hidden" : "block"} lg:block lg:overflow-y-auto p-5 sm:p-7`}
+              className={`${question.passage && mobilePane !== "question" ? "hidden" : "block"} lg:block lg:overflow-y-auto px-5 py-6 sm:px-8 lg:px-10 lg:py-10`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                <h2 className="text-[16px] font-bold">Question {current + 1}</h2>
-                <span className="text-[12.5px] font-medium text-[#252E4B]/55">{TYPE_LABELS[question.type]}</span>
-              </div>
-              <ContentText text={question.text} className="mt-4 text-[15.5px] leading-[1.75]" />
-              <div className="mt-6">
-                <ResponseInput question={question} value={responses[question.id]} onChange={setResponse} />
+              <div className="mx-auto max-w-[680px]">
+                <h2 className="text-[13px] font-medium text-[#252E4B]/45">
+                  Question {current + 1} of {questions.length} · {TYPE_LABELS[question.type]}
+                </h2>
+                <ContentText text={question.text} className="mt-4 text-[17px] leading-[1.7] text-[#252E4B]" />
+                <div className="mt-8">
+                  <ResponseInput question={question} value={responses[question.id]} onChange={setResponse} />
+                </div>
               </div>
             </section>
           </div>
 
           {/* Action bar */}
-          <div className="shrink-0 border-t border-slate-200 bg-white px-3 py-3 sm:px-5">
-            <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center sm:justify-between">
-              <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex">
+          <div className="shrink-0 border-t border-slate-200 bg-white px-3 py-3 sm:px-6">
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => goTo(current - 1)}
+                disabled={current === 0}
+                aria-label="Previous question"
+                className="inline-flex h-11 w-11 shrink-0 items-center justify-center gap-1 rounded-full border border-slate-200 text-[14px] font-medium text-[#252E4B] transition-colors hover:bg-slate-50 disabled:opacity-40 sm:w-auto sm:pl-3 sm:pr-4"
+              >
+                <ChevronLeft size={17} aria-hidden="true" /> <span className="hidden sm:inline">Previous</span>
+              </button>
+              <button
+                type="button"
+                onClick={markAndNext}
+                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 sm:px-4 text-[14px] font-medium text-[#7542E8] transition-colors hover:bg-[#F5F3FF]"
+              >
+                <Bookmark size={16} aria-hidden="true" />
+                <span className="sm:hidden">Review</span>
+                <span className="hidden sm:inline">Mark for Review{isLast ? "" : " & Next"}</span>
+              </button>
+              <button
+                type="button"
+                onClick={clearResponse}
+                className="inline-flex h-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 sm:px-4 text-[14px] font-medium text-[#252E4B]/55 transition-colors hover:bg-slate-50 hover:text-[#252E4B]"
+              >
+                <Eraser size={16} aria-hidden="true" />
+                <span className="sm:hidden">Clear</span>
+                <span className="hidden sm:inline">Clear Response</span>
+              </button>
+              {isLast ? (
                 <button
                   type="button"
-                  onClick={markAndNext}
-                  className="h-11 rounded-lg border border-[#7542E8]/40 px-3 sm:px-4 text-[13px] sm:text-[13.5px] font-semibold text-[#7542E8] hover:bg-[#F5F3FF]"
+                  onClick={() => {
+                    setMarked((m) => ({ ...m, [question.id]: false }));
+                    setConfirmOpen(true);
+                  }}
+                  className="ml-1 inline-flex h-11 min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-[#252E4B] px-4 sm:ml-auto sm:flex-none sm:px-6 text-[14px] font-semibold text-white transition-colors hover:bg-[#1B2238]"
                 >
-                  Mark for Review{isLast ? "" : " & Next"}
+                  Save &amp; Submit
                 </button>
+              ) : (
                 <button
                   type="button"
-                  onClick={clearResponse}
-                  className="h-11 rounded-lg border border-slate-200 px-3 sm:px-4 text-[13px] sm:text-[13.5px] font-semibold text-[#252E4B] hover:bg-slate-50"
+                  onClick={saveAndNext}
+                  className="ml-1 inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-full bg-[#7542E8] pl-4 pr-3 sm:ml-auto sm:flex-none sm:pl-6 sm:pr-5 text-[14px] font-semibold text-white transition-colors hover:bg-[#6331D8]"
                 >
-                  Clear Response
+                  Save &amp; Next <ChevronRight size={17} aria-hidden="true" />
                 </button>
-              </div>
-              <div className="col-span-2 grid grid-cols-2 gap-2 sm:flex">
-                <button
-                  type="button"
-                  onClick={() => goTo(current - 1)}
-                  disabled={current === 0}
-                  className="inline-flex h-11 items-center justify-center gap-1 rounded-lg border border-slate-200 px-4 text-[13.5px] font-semibold text-[#252E4B] hover:bg-slate-50 disabled:opacity-40"
-                >
-                  <ChevronLeft size={16} aria-hidden="true" /> Previous
-                </button>
-                {isLast ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMarked((m) => ({ ...m, [question.id]: false }));
-                      setConfirmOpen(true);
-                    }}
-                    className="h-11 rounded-lg bg-[#252E4B] px-5 text-[13.5px] font-bold text-white hover:bg-[#1B2238]"
-                  >
-                    Save & Submit
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={saveAndNext}
-                    className="h-11 rounded-lg bg-[#2F9E5B] px-5 text-[13.5px] font-bold text-white hover:bg-[#278A4E]"
-                  >
-                    Save & Next
-                  </button>
-                )}
-              </div>
+              )}
             </div>
           </div>
         </main>
 
         {/* Desktop palette */}
-        <aside className="hidden w-[300px] shrink-0 border-l border-slate-200 bg-[#FBFBFD] lg:block">{palettePanel}</aside>
+        <aside className="hidden w-[320px] shrink-0 border-l border-slate-200 bg-white lg:block">{palettePanel}</aside>
       </div>
 
       {/* Mobile palette drawer */}

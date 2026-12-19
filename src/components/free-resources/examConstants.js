@@ -14,12 +14,12 @@ export const TYPE_LABELS = {
 };
 
 export const STATUS = {
-  notVisited: { label: "Not Visited", className: "bg-white text-[#252E4B] border border-slate-300 rounded-md" },
-  notAnswered: { label: "Not Answered", className: "bg-[#E5484D] text-white rounded-t-xl rounded-b-md" },
+  notVisited: { label: "Not visited", className: "bg-white text-[#252E4B] border border-slate-300 rounded-md" },
+  notAnswered: { label: "Not answered", className: "bg-[#E5484D] text-white rounded-t-xl rounded-b-md" },
   answered: { label: "Answered", className: "bg-[#2F9E5B] text-white rounded-b-xl rounded-t-md" },
-  marked: { label: "Marked for Review", className: "bg-[#7542E8] text-white rounded-full" },
+  marked: { label: "Marked for review", className: "bg-[#7542E8] text-white rounded-full" },
   answeredMarked: {
-    label: "Answered & Marked for Review (will be evaluated)",
+    label: "Answered & marked (evaluated)",
     className: "bg-[#7542E8] text-white rounded-full ring-2 ring-offset-1 ring-[#2F9E5B]",
   },
 };

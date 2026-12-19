@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Clock, ListChecks, ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Loader2 } from "lucide-react";
 import ExamInterface from "./ExamInterface";
 import ResultView from "./ResultView";
-import { DemoNotice, SectionBadge, DifficultyBadge } from "./shared";
-import { SECTION_LABELS, TYPE_LABELS } from "./examConstants";
+import { DemoNotice } from "./shared";
+import { SECTION_LABELS } from "./examConstants";
 import { getMockTest, getAttemptQuestions, submitAttempt, contentInfo } from "../../services/freeResourcesService";
 
 const storageKey = (slug) => `trn_free_mock:${slug}`;
@@ -27,29 +27,14 @@ function writeSaved(slug, value) {
   }
 }
 
-function Instructions({ mock }) {
+function beforeYouStart(mock) {
   const scheme = mock.markingScheme;
-  const items = [
-    `The test has ${mock.questionCount} questions and lasts ${Math.round(mock.durationSeconds / 60)} minutes. The timer in the top-right corner counts down, and the test is submitted automatically when it reaches zero.`,
-    `Marking: +${scheme.correct} for each correct answer. −${scheme.incorrectMcq} for a wrong single-correct answer${
-      mock.questionTypes.includes("MSQ") ? `, −${scheme.incorrectMsq} for a wrong multiple-select answer` : ""
-    }, and no negative marks for numerical (TITA) answers. Unanswered questions score zero.`,
-    "Use the question palette to move between questions. Its colours show which questions you have answered, left unanswered, not visited, or marked for review.",
-    "Questions marked for review that also have an answer are evaluated.",
-    "For reading passages and data sets, the passage stays on the left and the question on the right. On a phone, switch between them with the tabs.",
+  const hasMsq = mock.questionTypes.includes("MSQ");
+  return [
+    `+${scheme.correct} for a correct answer, −${scheme.incorrectMcq} for a wrong ${hasMsq ? "MCQ or multiple-select" : "MCQ"} answer, no negative marks for TITA.`,
+    "The timer starts when you begin and the test submits itself at zero.",
+    "Use the question palette to jump between questions or mark them for review.",
   ];
-  return (
-    <ol className="mt-4 space-y-3 text-[14.5px] leading-relaxed text-[#252E4B]/80">
-      {items.map((text, i) => (
-        <li key={i} className="flex gap-3">
-          <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#F5F3FF] text-[12px] font-bold text-[#7542E8]">
-            {i + 1}
-          </span>
-          <span>{text}</span>
-        </li>
-      ))}
-    </ol>
-  );
 }
 
 export default function FreeMockPage() {
@@ -210,61 +195,61 @@ export default function FreeMockPage() {
   }
 
   // Intro / instructions
+  const minutes = Math.round(mock.durationSeconds / 60);
   return (
-    <main className="pt-16 sm:pt-[74px] bg-[#F7F8FC] min-h-screen">
-      <div className="max-w-[860px] mx-auto px-4 sm:px-6 py-10 sm:py-14">
-        <Link to="/free-resources" className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#252E4B]/65 hover:text-[#7542E8]">
+    <main className="pt-16 sm:pt-[74px] bg-white min-h-screen">
+      <div className="max-w-[640px] mx-auto px-5 sm:px-6 py-12 sm:py-20">
+        <Link to="/free-resources" className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#252E4B]/55 hover:text-[#7542E8]">
           <ArrowLeft size={15} aria-hidden="true" /> Free Resources
         </Link>
 
-        <div className="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-9">
-          <div className="flex flex-wrap items-center gap-2">
-            <SectionBadge section={mock.section} />
-            <DifficultyBadge difficulty={mock.difficulty} />
-          </div>
-          <h1 className="mt-4 text-[30px] sm:text-[38px] font-bold tracking-tight text-[#252E4B]">{mock.title}</h1>
-          <p className="mt-3 text-[16px] leading-relaxed text-[#252E4B]/70">{mock.description}</p>
+        <p className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7542E8]">
+          {SECTION_LABELS[mock.section] || mock.section}
+        </p>
+        <h1 className="mt-3 text-[36px] sm:text-[48px] font-bold leading-[1.08] tracking-[-0.025em] text-[#252E4B]">{mock.title}</h1>
+        <p className="mt-4 text-[17px] leading-relaxed text-[#252E4B]/60">{mock.description}</p>
 
-          <dl className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {[
-              { label: "Duration", value: `${Math.round(mock.durationSeconds / 60)} minutes`, icon: Clock },
-              { label: "Questions", value: mock.questionCount, icon: ListChecks },
-              { label: "Section", value: SECTION_LABELS[mock.section] || mock.section },
-              { label: "Question types", value: mock.questionTypes.map((t) => TYPE_LABELS[t].split(" (")[0]).join(", ") },
-            ].map(({ label, value, icon: Icon }) => (
-              <div key={label} className="rounded-xl bg-[#F7F8FC] px-4 py-3">
-                <dt className="text-[12.5px] text-[#252E4B]/55">{label}</dt>
-                <dd className="mt-0.5 flex items-center gap-1.5 text-[14.5px] font-semibold text-[#252E4B]">
-                  {Icon && <Icon size={14} aria-hidden="true" />} {value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+        <dl className="mt-10 grid grid-cols-3 divide-x divide-slate-200 border-y border-slate-200 py-5">
+          {[
+            ["Duration", `${minutes} min`],
+            ["Questions", mock.questionCount],
+            ["Level", mock.difficulty],
+          ].map(([label, value]) => (
+            <div key={label} className="px-3 text-center">
+              <dt className="text-[12.5px] text-[#252E4B]/50">{label}</dt>
+              <dd className="mt-1 text-[18px] font-semibold text-[#252E4B]">{value}</dd>
+            </div>
+          ))}
+        </dl>
 
-          <h2 className="mt-8 text-[17px] font-bold text-[#252E4B]">Instructions</h2>
-          <Instructions mock={mock} />
+        <h2 className="mt-10 text-[16px] font-semibold text-[#252E4B]">Before you start</h2>
+        <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-[#252E4B]/70">
+          {beforeYouStart(mock).map((text) => (
+            <li key={text} className="flex gap-3">
+              <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-[#7542E8]/60" aria-hidden="true" />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
 
-          {contentInfo.isDemo && <DemoNotice className="mt-6">{contentInfo.notice}</DemoNotice>}
+        {error && (
+          <p className="mt-8 rounded-xl bg-rose-50 px-4 py-3 text-[14px] text-rose-700" role="alert">
+            {error}
+          </p>
+        )}
 
-          {error && (
-            <p className="mt-6 rounded-xl bg-rose-50 px-4 py-3 text-[14px] text-rose-700" role="alert">
-              {error}
-            </p>
-          )}
+        <button
+          type="button"
+          onClick={start}
+          disabled={phase === "starting"}
+          className="mt-10 inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#7542E8] text-[16px] font-semibold text-white shadow-[0_8px_24px_rgba(117,66,232,0.22)] transition-colors hover:bg-[#6331D8] disabled:opacity-70"
+        >
+          {phase === "starting" ? <Loader2 size={18} className="animate-spin" aria-hidden="true" /> : null}
+          Start Test
+        </button>
+        <p className="mt-3 text-center text-[13px] text-[#252E4B]/50">Free · No sign-up needed</p>
 
-          <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[13px] text-[#252E4B]/55">No sign-up needed. The timer starts when you click Start Test.</p>
-            <button
-              type="button"
-              onClick={start}
-              disabled={phase === "starting"}
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-[#7542E8] px-7 text-[15px] font-bold text-white shadow-[0_6px_18px_rgba(117,66,232,0.24)] hover:bg-[#6331D8] disabled:opacity-70"
-            >
-              {phase === "starting" ? <Loader2 size={17} className="animate-spin" aria-hidden="true" /> : null}
-              Start Test
-            </button>
-          </div>
-        </div>
+        {contentInfo.isDemo && <DemoNotice quiet className="mt-12">{contentInfo.notice}</DemoNotice>}
       </div>
     </main>
   );

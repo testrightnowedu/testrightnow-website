@@ -7,8 +7,8 @@ function OptionRow({ type, name, option, checked, onToggle }) {
   const inputType = type === "MSQ" ? "checkbox" : "radio";
   return (
     <label
-      className={`flex cursor-pointer items-start gap-3.5 rounded-xl border px-4 py-3.5 text-[15px] leading-relaxed transition-colors ${
-        checked ? "border-[#7542E8] bg-[#F5F3FF]" : "border-slate-200 hover:border-slate-300 hover:bg-[#FAFAFD]"
+      className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border px-5 py-4 text-[16px] leading-relaxed transition-colors ${
+        checked ? "border-[#7542E8] bg-[#FAF8FF]" : "border-slate-200 hover:border-slate-300 hover:bg-[#FCFCFE]"
       }`}
     >
       <input
@@ -16,9 +16,9 @@ function OptionRow({ type, name, option, checked, onToggle }) {
         name={name}
         checked={checked}
         onChange={onToggle}
-        className="mt-1 h-4 w-4 shrink-0 accent-[#7542E8]"
+        className="mt-[5px] h-4 w-4 shrink-0 accent-[#7542E8]"
       />
-      <span className="font-semibold text-[#252E4B]/60">{option.id}.</span>
+      <span className="font-medium text-[#252E4B]/35">{option.id}</span>
       <span className="text-[#252E4B]">{option.text}</span>
     </label>
   );
@@ -95,7 +95,7 @@ export default function ResponseInput({ question, value, onChange }) {
   return (
     <fieldset>
       <legend className="sr-only">{question.type === "MSQ" ? "Select all correct options" : "Select one option"}</legend>
-      <div className="grid gap-2.5" role={question.type === "MSQ" ? "group" : "radiogroup"}>
+      <div className="grid gap-3" role={question.type === "MSQ" ? "group" : "radiogroup"}>
         {question.options.map((o) => (
           <OptionRow
             key={o.id}

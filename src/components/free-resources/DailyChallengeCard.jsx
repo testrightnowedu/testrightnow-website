@@ -1,42 +1,30 @@
 import { Link } from "react-router-dom";
-import { CalendarDays, Clock, ListChecks, ArrowRight } from "lucide-react";
-import { DifficultyBadge } from "./shared";
+import { CalendarDays, ArrowRight } from "lucide-react";
 
 export default function DailyChallengeCard({ challenge }) {
-  const today = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" });
+  const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+  const minutes = Math.round(challenge.durationSeconds / 60);
   return (
-    <article className="rounded-2xl bg-[#252E4B] p-6 sm:p-8 text-white">
-      <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="max-w-xl">
-          <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-white/60">
-            <CalendarDays size={15} aria-hidden="true" /> Today's challenge · {today}
-          </p>
-          <h3 className="mt-3 text-[24px] sm:text-[28px] font-bold tracking-tight">{challenge.title}</h3>
-          <p className="mt-2 text-[15px] leading-relaxed text-white/70">{challenge.description}</p>
-          <dl className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 text-[14px]">
-            <div className="flex items-center gap-2">
-              <dt className="sr-only">Difficulty</dt>
-              <dd><DifficultyBadge difficulty={challenge.difficulty} /></dd>
-            </div>
-            <div className="flex items-center gap-1.5 text-white/85">
-              <dt className="sr-only">Questions</dt>
-              <ListChecks size={16} aria-hidden="true" />
-              <dd>{challenge.questionCount} questions</dd>
-            </div>
-            <div className="flex items-center gap-1.5 text-white/85">
-              <dt className="sr-only">Duration</dt>
-              <Clock size={16} aria-hidden="true" />
-              <dd>{Math.round(challenge.durationSeconds / 60)} minutes</dd>
-            </div>
-          </dl>
-        </div>
-        <Link
-          to={`/free-mock/${challenge.slug}`}
-          className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-6 text-[15px] font-bold text-[#252E4B] transition-colors hover:bg-[#F5F3FF] hover:text-[#7542E8]"
-        >
-          Start Challenge <ArrowRight size={16} aria-hidden="true" />
-        </Link>
+    <article
+      id="daily-challenge"
+      className="flex flex-col gap-4 rounded-2xl bg-gradient-to-r from-[#252E4B] to-[#3B2F7A] px-5 py-5 text-white sm:flex-row sm:items-center sm:px-6"
+    >
+      <span className="hidden sm:flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/10" aria-hidden="true">
+        <CalendarDays size={22} />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/55">Daily challenge · {today}</p>
+        <h2 className="mt-1 text-[17px] sm:text-[18px] font-bold tracking-tight">{challenge.title}</h2>
+        <p className="mt-0.5 text-[13.5px] text-white/65">
+          {challenge.questionCount} questions · {minutes} min · {challenge.difficulty}
+        </p>
       </div>
+      <Link
+        to={`/free-mock/${challenge.slug}`}
+        className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-5 text-[14px] font-bold text-[#252E4B] transition-colors hover:bg-[#F5F3FF] hover:text-[#7542E8]"
+      >
+        Take today's challenge <ArrowRight size={16} aria-hidden="true" />
+      </Link>
     </article>
   );
 }
