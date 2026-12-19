@@ -26,6 +26,14 @@ export function DifficultyBadge({ difficulty }) {
   );
 }
 
+export function DemoBadge({ className = "" }) {
+  return (
+    <span className={`inline-flex items-center h-6 px-2.5 rounded-md bg-slate-100 text-slate-600 text-[12px] font-semibold ${className}`}>
+      Demo test
+    </span>
+  );
+}
+
 export function DemoNotice({ children, className = "", quiet = false }) {
   if (quiet) {
     return (

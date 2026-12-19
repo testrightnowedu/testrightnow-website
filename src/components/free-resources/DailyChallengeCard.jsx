@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CalendarDays, ArrowRight } from "lucide-react";
+import { contentInfo } from "../../services/freeResourcesService";
 
 export default function DailyChallengeCard({ challenge }) {
   const today = new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short" });
@@ -13,7 +14,7 @@ export default function DailyChallengeCard({ challenge }) {
         <CalendarDays size={22} />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/55">Daily challenge · {today}</p>
+        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-white/55">{contentInfo.isDemo ? "Daily challenge · Demo test" : `Daily challenge · ${today}`}</p>
         <h2 className="mt-1 text-[17px] sm:text-[18px] font-bold tracking-tight">{challenge.title}</h2>
         <p className="mt-0.5 text-[13.5px] text-white/65">
           {challenge.questionCount} questions · {minutes} min · {challenge.difficulty}

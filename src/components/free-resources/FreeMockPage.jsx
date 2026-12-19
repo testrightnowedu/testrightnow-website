@@ -204,6 +204,7 @@ export default function FreeMockPage() {
         </Link>
 
         <p className="mt-10 text-[13px] font-semibold uppercase tracking-[0.14em] text-[#7542E8]">
+          {contentInfo.isDemo ? "Demo test · " : ""}
           {SECTION_LABELS[mock.section] || mock.section}
         </p>
         <h1 className="mt-3 text-[36px] sm:text-[48px] font-bold leading-[1.08] tracking-[-0.025em] text-[#252E4B]">{mock.title}</h1>

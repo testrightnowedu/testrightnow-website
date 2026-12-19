@@ -61,6 +61,13 @@ function toExamQuestion(q) {
 
 export const contentInfo = { isDemo: IS_DEMO_CONTENT, notice: DEMO_CONTENT_NOTICE };
 
+/**
+ * Feature switches for the public Free Resources page.
+ * pyqLibrary stays off until genuine, verified CAT previous-year questions come from the backend
+ * (Admin Question Bank entries tagged as PYQs). Turning it on shows the "Previous year questions" tab again.
+ */
+export const freeResourcesFeatures = { pyqLibrary: false };
+
 export async function listMockTests({ kind } = {}) {
   return DEMO_MOCK_TESTS.filter((m) => !kind || m.kind === kind).map(summarize);
 }
@@ -97,6 +104,7 @@ export async function submitAttempt({ slug, responses, timeSpent, timeTakenSecon
 }
 
 export async function listPyqItems() {
+  if (!freeResourcesFeatures.pyqLibrary) return [];
   return DEMO_PYQ_ITEMS.map((item) => {
     const q = questionById.get(item.questionId);
     if (!q) return null;

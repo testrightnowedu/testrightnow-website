@@ -4,12 +4,14 @@ import MockTestCard from "./MockTestCard";
 import DailyChallengeCard from "./DailyChallengeCard";
 import PyqLibrary from "./PyqLibrary";
 import { DemoNotice } from "./shared";
-import { listMockTests, listPyqItems, contentInfo } from "../../services/freeResourcesService";
+import { listMockTests, listPyqItems, contentInfo, freeResourcesFeatures } from "../../services/freeResourcesService";
 
-const TABS = [
+const ALL_TABS = [
   { id: "quick-mocks", label: "Mock tests", short: "Mocks", icon: Timer },
-  { id: "previous-year-questions", label: "Previous year questions", short: "PYQs", icon: BookOpenCheck },
+  { id: "previous-year-questions", label: "Previous year questions", short: "PYQs", icon: BookOpenCheck, feature: "pyqLibrary" },
 ];
+const TABS = ALL_TABS.filter((t) => !t.feature || freeResourcesFeatures[t.feature]);
+const SHOW_PYQS = TABS.some((t) => t.id === "previous-year-questions");
 
 const HIGHLIGHTS = ["CAT-style exam screen", "Instant scoring & solutions", "No sign-up needed"];
 
@@ -34,7 +36,7 @@ export default function FreeResourcesPage() {
   useEffect(() => {
     document.title = "Free CAT Mock Tests & Practice | TESTRIGHTNOW";
     let active = true;
-    Promise.all([listMockTests({ kind: "quick" }), listMockTests({ kind: "daily" }), listPyqItems()])
+    Promise.all([listMockTests({ kind: "quick" }), listMockTests({ kind: "daily" }), SHOW_PYQS ? listPyqItems() : []])
       .then(([mocks, daily, pyqs]) => {
         if (active) setState({ loading: false, error: null, mocks, daily: daily[0] || null, pyqs });
       })
@@ -64,7 +66,9 @@ export default function FreeResourcesPage() {
             Practice. Evaluate. Improve.
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-[16px] sm:text-[17px] leading-relaxed text-[#252E4B]/65">
-            Free CAT mock tests and previous-year questions, with a real exam-style interface.
+            {SHOW_PYQS
+              ? "Free CAT mock tests and previous-year questions, with a real exam-style interface."
+              : "Free CAT-style mock tests with a real exam-style interface."}
           </p>
           <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-[13.5px] font-medium text-[#252E4B]/70">
             {HIGHLIGHTS.map((h) => (
@@ -84,7 +88,8 @@ export default function FreeResourcesPage() {
           state.daily && <DailyChallengeCard challenge={state.daily} />
         )}
 
-        {/* Tabs */}
+        {/* Tabs (shown only when there is more than one resource type) */}
+        {TABS.length > 1 && (
         <div
           role="tablist"
           aria-label="Free resources"
@@ -114,16 +119,18 @@ export default function FreeResourcesPage() {
             })}
           </div>
         </div>
+        )}
 
-        {contentInfo.isDemo && <DemoNotice className="mt-4">{contentInfo.notice}</DemoNotice>}
+        {contentInfo.isDemo && <DemoNotice className={TABS.length > 1 ? "mt-4" : "mt-8"}>{contentInfo.notice}</DemoNotice>}
 
         {state.error ? (
           <div className="mt-6">
             <EmptyState title="Something went wrong" text={state.error} />
           </div>
-        ) : tab === "quick-mocks" ? (
+        ) : tab === "quick-mocks" || !SHOW_PYQS ? (
           <section id="quick-mocks" role="tabpanel" aria-labelledby="tab-quick-mocks" className="mt-6">
-            <p className="text-[14px] text-[#252E4B]/60">
+            {!SHOW_PYQS && <h2 className="text-[20px] font-bold tracking-tight text-[#252E4B]">Quick mock tests</h2>}
+            <p className={`${SHOW_PYQS ? "" : "mt-1 "}text-[14px] text-[#252E4B]/60`}>
               Timed tests with CAT marking: +3 correct, −1 wrong MCQ, no negative marks for TITA.
             </p>
             <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

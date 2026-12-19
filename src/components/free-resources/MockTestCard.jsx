@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Clock, ListChecks, ArrowRight } from "lucide-react";
-import { SectionBadge } from "./shared";
+import { SectionBadge, DemoBadge } from "./shared";
+import { contentInfo } from "../../services/freeResourcesService";
 
 const DIFFICULTY_DOT = { Easy: "bg-emerald-500", Medium: "bg-amber-500", Hard: "bg-rose-500" };
 
@@ -13,7 +14,10 @@ export default function MockTestCard({ mock }) {
       className="group flex flex-col rounded-2xl bg-white p-5 ring-1 ring-slate-200/70 transition-all duration-200 hover:-translate-y-0.5 hover:ring-[#7542E8]/40 hover:shadow-[0_12px_32px_rgba(37,46,75,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7542E8]"
     >
       <div className="flex items-center justify-between">
-        <SectionBadge section={mock.section} />
+        <span className="flex items-center gap-1.5">
+          <SectionBadge section={mock.section} />
+          {contentInfo.isDemo && <DemoBadge />}
+        </span>
         <span className="flex items-center gap-1.5 text-[12.5px] font-medium text-[#252E4B]/60">
           <span className={`h-1.5 w-1.5 rounded-full ${DIFFICULTY_DOT[mock.difficulty] || "bg-slate-400"}`} aria-hidden="true" />
           {mock.difficulty}
