@@ -298,7 +298,7 @@ export const DEMO_MOCK_TESTS = [
     slug: "5-minute-cat-challenge",
     kind: "quick",
     title: "5-Minute CAT Challenge",
-    description: "A short mixed sprint with one question from each section's core skill. Good for a quick warm-up.",
+    description: "Four quick questions across QA, DILR and VARC. Good for a short warm-up.",
     section: "Mixed",
     difficulty: "Easy",
     durationSeconds: 5 * 60,

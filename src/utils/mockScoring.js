@@ -19,7 +19,9 @@ export function getQuestionMarks(question, scheme) {
 export function isAnswered(response) {
   if (response === undefined || response === null) return false;
   if (Array.isArray(response)) return response.length > 0;
-  return String(response).trim() !== "";
+  const text = String(response).trim();
+  // A partly typed number ("-", ".", "-.") is not an answer.
+  return text !== "" && !/^[-.]+$/.test(text);
 }
 
 export function isResponseCorrect(question, response) {
