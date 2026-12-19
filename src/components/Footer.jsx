@@ -3,9 +3,23 @@ import { ExternalLink, AtSign, Send, Play } from 'lucide-react';
 import logo from '../assets/logo.png';
 
 const footerLinks = {
-  'Product': ['Features', 'Guided Learning', 'Pricing', 'How It Works'],
-  'Company': ['About Us', 'Contact Us'],
-  'Resources': ['CAT Guide', 'Preparation Strategy', 'Blog', 'Success Stories'],
+  'Product': [
+    { label: 'Features', page: 'features' },
+    { label: 'Guided Learning', page: 'guided-learning' },
+    { label: 'Pricing', page: 'pricing' },
+    { label: 'How It Works', page: 'how-it-works' },
+  ],
+  'Company': [
+    { label: 'About Us', page: 'about' },
+    { label: 'Contact Us', page: 'contact' },
+    { label: 'FAQ', page: 'faq' },
+  ],
+  'Resources': [
+    { label: 'The Preparation Problem', page: 'the-cat-preparation-problem' },
+    { label: 'CAT Guide', page: 'knowledge-hub' },
+    { label: 'Preparation Strategy', page: 'strategy' },
+    { label: 'Top B-Schools', page: 'colleges' },
+  ],
 };
 
 const socialLinks = [
@@ -45,14 +59,19 @@ export default function Footer({ setCurrentPage }) {
             <div key={section} className="col-span-1">
               <h4 className="text-white font-semibold text-[15px] mb-5">{section}</h4>
               <ul className="flex flex-col gap-3.5">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-slate-400 hover:text-white text-[14px] transition-colors duration-200"
+                {links.map((item) => (
+                  <li key={item.label}>
+                    <button
+                      onClick={() => {
+                        if (setCurrentPage && item.page) {
+                          setCurrentPage(item.page);
+                          window.scrollTo(0, 0);
+                        }
+                      }}
+                      className="text-left text-slate-400 hover:text-white text-[14px] transition-colors duration-200"
                     >
-                      {link}
-                    </a>
+                      {item.label}
+                    </button>
                   </li>
                 ))}
               </ul>

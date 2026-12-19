@@ -1,0 +1,127 @@
+/* ═══════════════════════════════════════════════════════════════
+   TESTRIGHTNOW — Animated Story System keyframes
+   All classes prefixed `tsa-` (TestRightNow Story Animation).
+   Rotating limb groups are drawn from their joint at local (0,0).
+   ═══════════════════════════════════════════════════════════════ */
+
+.tsa-root * { transform-box: view-box; transform-origin: 0 0; }
+.tsa-fill { transform-box: fill-box !important; transform-origin: center !important; }
+.tsa-fill-bottom { transform-box: fill-box !important; transform-origin: 50% 100% !important; }
+
+/* ── Walk cycle ── */
+.tsa-walk .tsa-leg-a { animation: tsaLegA 0.86s ease-in-out infinite; }
+.tsa-walk .tsa-leg-b { animation: tsaLegA 0.86s ease-in-out infinite; animation-delay: -0.43s; }
+.tsa-walk .tsa-leg-a .tsa-shin,
+.tsa-walk .tsa-leg-b .tsa-shin { animation: tsaShin 0.86s ease-in-out infinite; }
+.tsa-walk .tsa-leg-b .tsa-shin { animation-delay: -0.43s; }
+.tsa-walk .tsa-arm-a { animation: tsaArm 0.86s ease-in-out infinite; animation-delay: -0.43s; }
+.tsa-walk .tsa-arm-b { animation: tsaArm 0.86s ease-in-out infinite; }
+.tsa-walk .tsa-bob { animation: tsaBob 0.43s ease-in-out infinite; }
+
+@keyframes tsaLegA { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(22deg); } }
+@keyframes tsaShin { 0%, 100% { transform: rotate(4deg); } 25% { transform: rotate(26deg); } 50% { transform: rotate(2deg); } 75% { transform: rotate(8deg); } }
+@keyframes tsaArm { 0%, 100% { transform: rotate(-20deg); } 50% { transform: rotate(20deg); } }
+@keyframes tsaBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+
+/* ── Idle breathing / typing / scrolling ── */
+.tsa-breathe { animation: tsaBreathe 3.2s ease-in-out infinite; }
+@keyframes tsaBreathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.4px); } }
+
+.tsa-type-a { animation: tsaType 0.34s ease-in-out infinite alternate; }
+.tsa-type-b { animation: tsaType 0.34s ease-in-out infinite alternate; animation-delay: -0.17s; }
+@keyframes tsaType { from { transform: rotate(0deg); } to { transform: rotate(-9deg); } }
+
+.tsa-write { animation: tsaWrite 0.9s ease-in-out infinite; }
+@keyframes tsaWrite { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
+
+.tsa-scroll-thumb { animation: tsaThumb 1.6s ease-in-out infinite; }
+@keyframes tsaThumb { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-7deg); } }
+
+.tsa-cheer { animation: tsaCheer 0.7s ease-in-out infinite alternate; }
+@keyframes tsaCheer { from { transform: rotate(0deg); } to { transform: rotate(-12deg); } }
+
+.tsa-nod { animation: tsaNod 2.4s ease-in-out infinite; }
+@keyframes tsaNod { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
+
+/* ── Face ── */
+.tsa-blink { animation: tsaBlink 4.2s infinite; }
+@keyframes tsaBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.08); } }
+
+.tsa-ponytail { animation: tsaPony 0.86s ease-in-out infinite alternate; }
+@keyframes tsaPony { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+
+/* ── Environment ── */
+.tsa-sway { animation: tsaSway 4.5s ease-in-out infinite alternate; }
+@keyframes tsaSway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+
+.tsa-drift { animation: tsaDrift 26s linear infinite; }
+.tsa-drift-slow { animation: tsaDrift 46s linear infinite; }
+@keyframes tsaDrift { from { transform: translateX(0); } to { transform: translateX(-800px); } }
+
+.tsa-scroll-fast { animation: tsaDrift 3.2s linear infinite; }
+.tsa-scroll-mid { animation: tsaDrift 9s linear infinite; }
+.tsa-scroll-slow { animation: tsaDrift 22s linear infinite; }
+
+.tsa-road-dash { animation: tsaDash 0.6s linear infinite; }
+@keyframes tsaDash { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+
+.tsa-bounce { animation: tsaBounce 0.42s ease-in-out infinite alternate; }
+@keyframes tsaBounce { from { transform: translateY(0); } to { transform: translateY(-2.2px); } }
+
+.tsa-rumble { animation: tsaRumble 0.9s ease-in-out infinite; }
+@keyframes tsaRumble { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(0.6px, -0.8px); } 75% { transform: translate(-0.6px, 0.6px); } }
+
+.tsa-twinkle { animation: tsaTwinkle 2.6s ease-in-out infinite alternate; }
+@keyframes tsaTwinkle { from { opacity: 0.25; } to { opacity: 1; } }
+
+.tsa-steam { animation: tsaSteam 2.6s ease-out infinite; }
+.tsa-steam-2 { animation: tsaSteam 2.6s ease-out infinite; animation-delay: -1.3s; }
+@keyframes tsaSteam { 0% { opacity: 0; transform: translateY(0) scaleX(1); } 30% { opacity: 0.7; } 100% { opacity: 0; transform: translateY(-22px) scaleX(1.5); } }
+
+.tsa-glow { animation: tsaGlow 3s ease-in-out infinite alternate; }
+@keyframes tsaGlow { from { opacity: 0.55; } to { opacity: 0.9; } }
+
+.tsa-float { animation: tsaFloat 2.8s ease-in-out infinite alternate; }
+.tsa-float-2 { animation: tsaFloat 3.4s ease-in-out infinite alternate; animation-delay: -1.2s; }
+.tsa-float-3 { animation: tsaFloat 2.4s ease-in-out infinite alternate; animation-delay: -0.6s; }
+@keyframes tsaFloat { from { transform: translateY(0) rotate(-2deg); } to { transform: translateY(-9px) rotate(2deg); } }
+
+.tsa-clock-min { animation: tsaSpin 6s linear infinite; }
+.tsa-clock-hr { animation: tsaSpin 72s linear infinite; }
+@keyframes tsaSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.tsa-head-bob { animation: tsaHeadBob 1.8s ease-in-out infinite alternate; }
+.tsa-head-bob-2 { animation: tsaHeadBob 2.3s ease-in-out infinite alternate; animation-delay: -0.8s; }
+@keyframes tsaHeadBob { from { transform: translateY(0); } to { transform: translateY(-2.5px); } }
+
+.tsa-write-line { stroke-dasharray: 160; stroke-dashoffset: 160; animation: tsaDraw 2.4s ease-out forwards; }
+@keyframes tsaDraw { to { stroke-dashoffset: 0; } }
+
+.tsa-flip { animation: tsaFlip 2.6s ease-in-out infinite; }
+@keyframes tsaFlip { 0%, 40% { transform: scaleX(1); } 50% { transform: scaleX(0.02); } 60%, 100% { transform: scaleX(1); } }
+
+.tsa-pop { animation: tsaPop 0.5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes tsaPop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.tsa-fill-bar { animation: tsaFillBar 2.2s ease-out both; }
+@keyframes tsaFillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tsa-rise-bar { animation: tsaRiseBar 1.4s ease-out both; }
+@keyframes tsaRiseBar { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+.tsa-fade-out { animation: tsaFadeOut 2.4s ease-in forwards; }
+@keyframes tsaFadeOut { 0%, 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px) scale(0.85); } }
+
+.tsa-highlight { animation: tsaHighlight 2.4s ease-out both; }
+@keyframes tsaHighlight { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.tsa-segment-fill { transform-origin: left center; animation-name: tsaSegment; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes tsaSegment { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Pause every story animation when the player is paused or off-screen */
+.tsa-paused, .tsa-paused * { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tsa-root *, .tsa-root { animation: none !important; transition: none !important; }
+  .tsa-write-line { stroke-dashoffset: 0; }
+}

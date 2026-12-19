@@ -1,16 +1,68 @@
 @import "tailwindcss";
 
+:root {
+  --trn-purple: #7542E8;
+  --trn-purple-hover: #6331D8;
+  --trn-purple-soft: #F5F3FF;
+  --trn-purple-border: #DDD6FE;
+  --trn-navy: #252E4B;
+  --trn-navy-deep: #12172A;
+  --trn-surface: #F7F8FC;
+  --trn-white: #FFFFFF;
+  --trn-slate-body: #475569;
+  --trn-slate-muted: #64748B;
+  --trn-border: #E2E8F0;
+
+  /* Canonical Self-Reward Category Palette */
+  --reward-food: #F45B69;
+  --reward-food-soft: #FFF1F2;
+  --reward-entertainment: #7542E8;
+  --reward-entertainment-soft: #F5F3FF;
+  --reward-relaxation: #10B981;
+  --reward-relaxation-soft: #ECFDF5;
+  --reward-wellness: #0EA5E9;
+  --reward-wellness-soft: #F0F9FF;
+  --reward-experience: #D97706;
+  --reward-experience-soft: #FFFBEB;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
   }
+
   body {
     margin: 0;
-    font-family: 'Inter', sans-serif;
-    background: #f8fafc;
-    color: #0f172a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--trn-white);
+    color: var(--trn-navy);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--trn-purple);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
@@ -21,6 +73,7 @@
 
   .custom-scrollbar::-webkit-scrollbar {
     width: 4px;
+    height: 4px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-track {
@@ -28,15 +81,20 @@
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(37, 46, 75, 0.16);
     border-radius: 10px;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.2);
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
-  /* Hide scrollbar visually, keep scroll functional */
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .section-padding {
+    padding-top: clamp(3.5rem, 6vw, 6rem);
+    padding-bottom: clamp(3.5rem, 6vw, 6rem);
+  }
 }

@@ -13,9 +13,21 @@ let app, db, auth, setDoc, doc, serverTimestamp, getDoc, onAuthStateChanged;
 // --- 1. Bot Filtering ---
 const BOT_REGEX = /GoogleBot|BingBot|Ahrefs|Semrush|YandexBot|DuckDuckBot|Crawler|Spider/i;
 
+// Queue early CTA/conversion events so deferring Firebase SDK never drops attribution.
+const _queuedEvents = [];
+if (typeof window !== "undefined" && typeof window.trackEvent !== "function") {
+  window.trackEvent = (...args) => {
+    _queuedEvents.push(args);
+    bootstrapAnalytics();
+  };
+}
+
+let _analyticsBooted = false;
 async function bootstrapAnalytics() {
+  if (_analyticsBooted) return;
+  _analyticsBooted = true;
+
   if (BOT_REGEX.test(navigator.userAgent)) {
-    console.log("[Analytics] Bot detected. Tracking disabled.");
     return;
   }
 
@@ -36,24 +48,32 @@ async function bootstrapAnalytics() {
     onAuthStateChanged = authMod.onAuthStateChanged;
 
     initTracker();
+    // Flush any events queued before Firebase SDK finished loading
+    while (_queuedEvents.length > 0) {
+      const args = _queuedEvents.shift();
+      if (typeof window.trackEvent === "function") {
+        try { window.trackEvent(...args); } catch { /* non-blocking analytics fallback */ }
+      }
+    }
   } catch (e) {
     console.error("[Analytics] Core analytics initialization failed:", e);
   }
 }
 
-const idleCallback = window.requestIdleCallback || function(cb) {
-  const start = Date.now();
-  return setTimeout(function() {
-    cb({
-      didTimeout: false,
-      timeRemaining: function() { return Math.max(0, 50 - (Date.now() - start)); }
-    });
-  }, 1);
-};
-
-idleCallback(() => {
+// Defer non-critical Firebase analytics SDK download (~148 KB) until first user interaction
+// or 5.5s post-load idle fallback so initial mobile FCP, LCP, and TBT remain unblocked.
+const _startOnInteraction = () => {
+  ["pointerdown", "keydown", "scroll"].forEach((evt) =>
+    window.removeEventListener(evt, _startOnInteraction, { passive: true })
+  );
   bootstrapAnalytics();
-}, { timeout: 2000 });
+};
+["pointerdown", "keydown", "scroll"].forEach((evt) =>
+  window.addEventListener(evt, _startOnInteraction, { passive: true, once: true })
+);
+window.addEventListener("load", () => {
+  setTimeout(bootstrapAnalytics, 5500);
+}, { once: true });
 
 function initTracker() {
   // --- 1.5. Internal Traffic Filtering ---

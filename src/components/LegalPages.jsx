@@ -34,7 +34,7 @@ export function PrivacyPolicyPage() {
           <p>Welcome to TestRightNow. Your privacy is critically important to us. This Privacy Policy explains how we collect, use, and protect your personal information when you use our website, mobile application, and educational services.</p>
           
           <h3 className="text-xl font-bold text-slate-900 mt-8 mb-4">1. Information We Collect</h3>
-          <p>We only collect information about you if we have a reason to do so—for example, to provide our Services, to communicate with you, or to make our Services better.</p>
+          <p>We only collect information about you if we have a reason to do so, for example, to provide our Services, to communicate with you, or to make our Services better.</p>
           <ul className="list-disc pl-5 space-y-2 my-4">
             <li><strong>Basic Account Information:</strong> To set up your account, we require basic information like your name, phone number, and email address.</li>
             <li><strong>Usage Information:</strong> We collect information about your usage of our Services, such as your study progress, learning milestones, and interactions with the platform to support structured daily preparation.</li>
