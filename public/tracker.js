@@ -8,7 +8,7 @@ const firebaseConfig = {
   appId: "1:886273790862:web:308ed4030f157f7e9b4adf",
 };
 
-let app, db, auth, setDoc, doc, serverTimestamp, getDoc, onAuthStateChanged;
+let app, db, auth, setDoc, updateDoc, doc, serverTimestamp, getDoc, onAuthStateChanged;
 
 // --- 1. Bot Filtering ---
 const BOT_REGEX = /GoogleBot|BingBot|Ahrefs|Semrush|YandexBot|DuckDuckBot|Crawler|Spider/i;
@@ -31,6 +31,7 @@ async function bootstrapAnalytics() {
     auth = authMod.getAuth(app);
     doc = firestoreMod.doc;
     setDoc = firestoreMod.setDoc;
+    updateDoc = firestoreMod.updateDoc;
     serverTimestamp = firestoreMod.serverTimestamp;
     getDoc = firestoreMod.getDoc;
     onAuthStateChanged = authMod.onAuthStateChanged;
@@ -93,6 +94,7 @@ function initTracker() {
   let lastActive = Number(localStorage.getItem("tr_session_last_active") || 0);
   const now = Date.now();
   let isNewSession = false;
+  let pageViews = Number(localStorage.getItem("tr_session_page_views") || 0);
 
   // --- Configuration Management ---
   const DEFAULT_CONFIG = {
@@ -144,6 +146,8 @@ function initTracker() {
     localStorage.setItem("tr_session_last_active", String(now));
     sessionStartTime = now;
     localStorage.setItem("tr_session_start_time", String(sessionStartTime));
+    pageViews = 1;
+    localStorage.setItem("tr_session_page_views", "1");
     isNewSession = true; // Flag to check location and create initial record
   } else if (!sessionId || (now - lastActive > SESSION_TIMEOUT)) {
     // Generate new session ID
@@ -152,10 +156,16 @@ function initTracker() {
     localStorage.setItem("tr_session_last_active", String(now));
     sessionStartTime = now;
     localStorage.setItem("tr_session_start_time", String(sessionStartTime));
+    pageViews = 1;
+    localStorage.setItem("tr_session_page_views", "1");
     isNewSession = true;
   } else {
     // Keep existing session, update last active
     localStorage.setItem("tr_session_last_active", String(now));
+    if (pageViews < 1) {
+      pageViews = 1;
+      localStorage.setItem("tr_session_page_views", "1");
+    }
   }
 
   // Determine origin (marketing vs app)
@@ -332,7 +342,7 @@ function initTracker() {
       sessionEnd: null,
       isPaidUser,
       isInternalTraffic,
-      pageViews: 1,
+      pageViews: pageViews || 1,
       durationSeconds: 0,
       createdAt: serverTimestamp()
     };
@@ -371,6 +381,11 @@ function initTracker() {
   function trackPageView(isLanding = false) {
     const page = window.location.pathname + window.location.hash;
     
+    if (!isLanding) {
+      pageViews += 1;
+      localStorage.setItem("tr_session_page_views", String(pageViews));
+    }
+
     // Only track milestone pages
     const isMeaningful = page === "/" || page.includes("/pricing") || page.includes("/signup") || 
                          page.includes("/login") || page.includes("/dashboard") || 
@@ -394,9 +409,9 @@ function initTracker() {
   let lastHeartbeatTime = Date.now();
   let lastHeartbeatPage = window.location.pathname + window.location.hash;
 
-  function updateSessionActivity(force = false) {
+  async function updateSessionActivity(force = false, isExit = false) {
     const now = Date.now();
-    const durationSeconds = Math.round((now - sessionStartTime) / 1000);
+    const durationSeconds = Math.max(0, Math.round((now - sessionStartTime) / 1000));
     const currentPage = window.location.pathname + window.location.hash;
     const intervalMs = analyticsConfig.heartbeat?.intervalMs || 180000;
     
@@ -407,20 +422,39 @@ function initTracker() {
       
       localStorage.setItem("tr_session_last_active", String(now));
       
+      const updateData = {
+        lastActive: serverTimestamp ? serverTimestamp() : new Date(),
+        currentPage: currentPage,
+        durationSeconds: durationSeconds,
+        pageViews: pageViews
+      };
+      if (isExit) {
+        updateData.sessionEnd = serverTimestamp ? serverTimestamp() : new Date();
+      }
+
       try {
-        setDoc(doc(db, "website_sessions", sessionId), {
-          lastActive: serverTimestamp(),
-          currentPage: currentPage,
-          durationSeconds: durationSeconds
-        }, { merge: true });
+        if (updateDoc) {
+          await updateDoc(doc(db, "website_sessions", sessionId), updateData);
+        } else if (setDoc) {
+          await setDoc(doc(db, "website_sessions", sessionId), updateData, { merge: true });
+        }
       } catch(e) {
-        console.error("[Analytics] Failed to update session:", e);
+        // If document doesn't exist yet, fallback to creating full session document
+        if (e && (e.code === 'not-found' || (e.message && e.message.includes('No document to update')))) {
+          try {
+            await createSessionRecord();
+          } catch (createErr) {
+            console.warn("[Analytics] Session creation fallback failed:", createErr);
+          }
+        } else {
+          console.warn("[Analytics] Failed to update session:", e);
+        }
       }
     }
   }
 
   function handlePageExit() {
-    updateSessionActivity(true);
+    updateSessionActivity(true, true);
   }
 
   // --- Utilities ---
@@ -458,7 +492,6 @@ function initTracker() {
   function interceptHistory() {
     const pushState = history.pushState;
     history.pushState = function() {
-      handlePageExit();
       pushState.apply(this, arguments);
       trackPageView(false);
       updateSessionActivity(true);
@@ -466,7 +499,6 @@ function initTracker() {
 
     const replaceState = history.replaceState;
     history.replaceState = function() {
-      handlePageExit();
       replaceState.apply(this, arguments);
       trackPageView(false);
       updateSessionActivity(true);
